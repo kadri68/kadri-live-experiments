@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ar-DZ" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>الاهتزازات الميكانيكية الحرة | الأستاذ محمد قادري</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffd178;--mint:#61e3d0;--line:#314357;--dim:#c0cede}
+body{margin:0;background:radial-gradient(ellipse at top,#172b42,transparent 720px),#080f19;color:#f5f7fc;font:18px/1.7 Tahoma,Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1340px,96%);margin:auto;padding-bottom:36px}
+nav,.row,.head,.actions,.labels{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav{padding:15px 0;border-bottom:1px solid var(--line);color:var(--gold);font-size:22px;font-weight:bold}
+.brand{display:flex;align-items:center;gap:10px}
+header{text-align:center;padding:22px 0 26px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4vw,48px);color:var(--gold);line-height:1.4}
+header p{font-size:clamp(19px,2vw,24px)}header strong{color:var(--mint)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+article,section,dialog{background:#101d2d;border:1px solid #405268;border-radius:21px;padding:clamp(13px,1.6vw,24px);box-shadow:0 14px 35px #0003;min-width:0}
+article{--accent:var(--gold);border-top:3px solid var(--accent)}#spring{--accent:var(--mint)}
+h2{font-size:clamp(23px,2vw,28px);color:var(--accent,var(--gold));line-height:1.5}
+h3{font-size:21px;color:var(--accent,var(--gold));margin:16px 0 8px}
+.head{justify-content:flex-start}.num{color:var(--accent);border:1px solid currentColor;border-radius:11px;padding:1px 9px;font-weight:bold}
+.intro{color:var(--dim);margin:8px 0 12px;min-height:3.4em}
+bdi,output,.math,.num{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:Arial,sans-serif}
+button{font:700 18px Tahoma,Arial,sans-serif;border:1px solid #49617c;border-radius:12px;background:#21364e;color:white;padding:11px 17px;cursor:pointer;min-height:47px;max-width:100%}
+button:hover{filter:brightness(1.16)}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid white;outline-offset:3px}
+nav button{color:var(--gold);background:#101c2d;border-color:#846c42;padding:7px 23px}
+.stage,.plot{background-color:#091421;background-image:linear-gradient(#7da7cc0a 1px,transparent 1px),linear-gradient(90deg,#7da7cc0a 1px,transparent 1px);background-size:26px 26px;border:1px solid var(--line);border-radius:15px;overflow:hidden}
+canvas{display:block;width:100%;height:260px}.plot canvas{height:164px}
+.labels{padding:7px 12px;background:#162639;border-top:1px solid var(--line);color:var(--accent);font-size:18px}
+.actions{margin:12px 0 17px}.actions button{flex:1 1 165px}.toggle{background:var(--accent);color:#091525;border-color:transparent}
+label{display:block;margin:8px 0}output{color:var(--accent);font-weight:bold;background:#081421;border-radius:8px;padding:1px 10px}
+input{display:block;width:100%;direction:ltr;margin:2px 0;height:26px;accent-color:var(--accent);cursor:pointer}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:8px;margin:16px 0}
+.result{background:#192b40;border:1px solid var(--line);border-radius:12px;text-align:center;padding:9px 3px;font-size:17px}
+.result bdi{display:block;color:var(--accent);font-size:20px;font-weight:bold}
+.formula{border-bottom:1px solid var(--line);padding:9px 0}.math{display:block;text-align:center;color:var(--accent);font-size:21px;overflow-wrap:anywhere}
+.note{margin-top:16px;background:#19293a;border-right:4px solid var(--accent,var(--gold));border-radius:10px;padding:12px}
+section{margin-top:22px}.qa{padding:15px 0;border-bottom:1px solid var(--line)}.qa:last-child{border:0;padding-bottom:0}.qa p{margin-top:10px;color:var(--mint)}.qa button{color:var(--gold)}
+dialog{width:min(460px,93%);color:white;text-align:center;border-color:var(--gold);overflow-wrap:anywhere}dialog::backdrop{background:#020712d9}dialog button{margin-top:18px;color:var(--gold)}
+@media(max-width:900px){.pair{grid-template-columns:1fr}main{max-width:660px}.intro{min-height:0}}
+@media(max-width:480px){body{font-size:17px}.actions{gap:6px}.actions button{font-size:17px;padding:10px 3px;flex-basis:125px}.math{font-size:19px}.labels{font-size:17px;padding:7px}.results{grid-template-columns:1fr}.result{display:flex;justify-content:space-around;flex-wrap:wrap;align-items:center}.result bdi{font-size:18px}canvas{height:232px}.head{gap:6px}h2{font-size:22px}}
+</style>
+</head>
+<body>
+<main>
+<nav><div class="brand"><svg width="50" height="35" viewBox="0 0 50 35" aria-hidden="true"><path d="M1 18H49" stroke="#627386"/><path d="M1 18Q7 -11 13 18T25 18T37 18T49 18" fill="none" stroke="currentColor" stroke-width="3"/></svg>قادري برو</div><button id="about">حول</button></nav>
+<header>
+<h1>الاهتزازات الميكانيكية الحرة</h1>
+<p>النواس البسيط والنواس المرن - السنة الثالثة ثانوي</p>
+<strong>من إعداد الأستاذ محمد قادري</strong>
+</header>
+<div class="pair">
+<article id="simple">
+<div class="head"><span class="num">01</span><h2>النواس البسيط</h2></div>
+<p class="intro">كرية معلّقة بخيط مهمل الكتلة وغير قابل للامتطاط، تتأرجح حول الشاقول. تسارع الجاذبية <bdi dir="ltr">g = 9.8 m/s²</bdi>.</p>
+<div class="lab"></div>
+<div class="formula">الدور الذاتي، التواتر الذاتي، النبض الذاتي<span class="math">T₀ = 2π√(l/g) &nbsp;·&nbsp; f₀ = 1/T₀</span><span class="math">ω₀ = 2π/T₀ = √(g/l)</span></div>
+<div class="formula">المعادلة التفاضلية للاهتزازات الصغيرة<span class="math">d²θ/dt² + (g/l) θ = 0</span></div>
+<div class="formula">المعادلة الزمنية<span class="math">θ(t) = θₘ cos(2πt/T₀)</span></div>
+<p class="note"><strong>تواقت الاهتزازات الصغيرة:</strong> لا يتعلق الدور الذاتي بكتلة الكرية ولا بالسعة في الاهتزازات الصغيرة. العلاقة دقيقة للسعات الصغيرة فقط. يعتمد الرسم هذا التقريب حتى عند اختيار <bdi dir="ltr">30°</bdi>، حيث يزداد الفرق عن الحركة الفعلية.</p>
+</article>
+<article id="spring">
+<div class="head"><span class="num">02</span><h2>النواس المرن (اهتزاز النابض)</h2></div>
+<p class="intro">جسم صلب مربوط بنابض ذي حلقات غير متلاصقة، يتحرك على مستوٍ أفقي دون احتكاك.</p>
+<div class="lab"></div>
+<div class="formula">الدور الذاتي، التواتر الذاتي، النبض الذاتي<span class="math">T₀ = 2π√(m/k) &nbsp;·&nbsp; f₀ = 1/T₀</span><span class="math">ω₀ = 2π/T₀ = √(k/m)</span></div>
+<div class="formula">المعادلة التفاضلية<span class="math">d²x/dt² + (k/m) x = 0</span></div>
+<div class="formula">المعادلة الزمنية للفاصلة <bdi dir="ltr">x(t)</bdi><span class="math">x(t) = Xₘ cos(2πt/T₀)</span></div>
+<div class="formula">السرعة العظمى والطاقة الميكانيكية<span class="math">vₘₐₓ = ω₀ Xₘ &nbsp;·&nbsp; E = ½ k Xₘ²</span></div>
+<p class="note">عند وضع التوازن تنعدم استطالة النابض. يتجه توتر النابض نحو وضع التوازن، فهو قوة الإرجاع: <bdi dir="ltr">Fₓ = −kx</bdi>. نحسب الطاقة الميكانيكية بعد تحويل السعة من <bdi dir="ltr">cm</bdi> إلى <bdi dir="ltr">m</bdi>.</p>
+</article>
+</div>
+<section><h2>جرّب ثم أجب</h2>
+<p>غيّر قيمة واحدة في كل مرة وراقب الدور الذاتي. تبدأ الحركة من السعة الموجبة دون سرعة ابتدائية، فتكون الصفحة الابتدائية <bdi dir="ltr">φ = 0</bdi>. عند تغيير أي قيمة تبدأ التجربة من <bdi dir="ltr">t = 0</bdi>.</p>
+<div id="questions"></div></section>
+</main>
+<dialog id="info" aria-label="حول"><p>المطور: الأستاذ محمد قادري / الإيميل للتواصل: <bdi dir="ltr">kadri68@gmail.com</bdi></p><form method="dialog"><button aria-label="إغلاق">×</button></form></dialog>
+<script>
+'use strict';
+const pi=Math.PI, g=9.8, tau=2*pi;
+document.getElementById('about').onclick=()=>document.getElementById('info').showModal();
+const questions=[
+ ['ماذا يحدث للدور الذاتي للنواس البسيط إذا أصبح طول الخيط أربعة أمثاله؟','يتضاعف الدور الذاتي لأنّه يتناسب مع الجذر التربيعي لطول الخيط. جرّب الانتقال من <bdi dir="ltr">0.40 m</bdi> إلى <bdi dir="ltr">1.60 m</bdi>.'],
+ ['هل تؤثر الكتلة في الدور الذاتي لكل نواس؟','لا تؤثر كتلة الكرية في الدور الذاتي للنواس البسيط. أمّا في النواس المرن فيزداد الدور الذاتي بزيادة كتلة الجسم الصلب عند ثبات ثابت مرونة النابض.'],
+ ['كيف يتغيّر الدور الذاتي للنواس المرن بزيادة ثابت مرونة النابض؟','ينقص عند ثبات الكتلة. إذا انتقل ثابت مرونة النابض من <bdi dir="ltr">20 N/m</bdi> إلى <bdi dir="ltr">80 N/m</bdi> صار الدور الذاتي نصف قيمته.'],
+ ['متى تكون السرعة عظمى ومتى تكون معدومة؟','في الحالتين تكون قيمة السرعة عظمى عند المرور بوضع التوازن، وتنعدم عند طرفي الحركة حيث يتغيّر اتجاهها.'],
+ ['كيف تتبادل الطاقة الحركية والطاقة الكامنة في الاهتزازات الحرة غير المتخامدة؟','تتبادل الطاقة الحركية مع الطاقة الكامنة الثقالية في النواس البسيط، ومع الطاقة الكامنة المرونية في النواس المرن. عند طرفي الحركة تنعدم الطاقة الحركية وتكون الطاقة الكامنة عظمى. عند الاقتراب من وضع التوازن تتناقص الطاقة الكامنة وتزداد الطاقة الحركية، ويحدث العكس عند الابتعاد عنه. يبقى مجموع الطاقتين، أي الطاقة الميكانيكية، ثابتًا في غياب التخامد.']
+];
+questions.forEach(([q,a],i)=>{
+ const item=document.createElement('div');item.className='qa';
+ item.innerHTML=`<div class="row"><strong>${i+1}. ${q}</strong><button aria-expanded="false" aria-controls="a${i}">إظهار الجواب</button></div><p id="a${i}" hidden>${a}</p>`;
+ const btn=item.querySelector('button'),answer=item.querySelector('p');
+ btn.onclick=()=>{answer.hidden=!answer.hidden;btn.textContent=answer.hidden?'إظهار الجواب':'إخفاء الجواب';btn.setAttribute('aria-expanded',String(!answer.hidden))};
+ document.getElementById('questions').append(item);
+});
+function prepare(canvas){
+ const w=canvas.clientWidth,h=canvas.clientHeight,d=window.devicePixelRatio||1;
+ const c=canvas.getContext('2d');
+ if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){
+  canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
+ }
+ c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);c.font='17px Tahoma, Arial';c.textBaseline='middle';c.direction='ltr';
+ return {c,w,h};
+}
+function line(c,x,y,u,v,color,width=2,dash=[]){
+ c.beginPath();c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.moveTo(x,y);c.lineTo(u,v);c.stroke();c.setLineDash([]);
+}
+function text(c,s,x,y,color='#d6e2ef',align='center'){
+ c.fillStyle=color;c.textAlign=align;c.fillText(s,x,y);
+}
+function dot(c,x,y,r,color){c.beginPath();c.arc(x,y,r,0,tau);c.fillStyle=color;c.fill()}
+function pendulum(view,l,m,amp,value,color){
+ const {c,w,h}=view,x=w/2,y=22,r=10+8*Math.sqrt(m),L=Math.min(h-79,w*.8)*Math.sqrt(l/2),a=value*pi/180,A=amp*pi/180;
+ const X=x+L*Math.sin(a),Y=y+L*Math.cos(a);
+ line(c,x-58,12,x+58,12,'#7790a9',7);line(c,x,12,x,y,'#7790a9',5);
+ line(c,x,y,x,h-35,'#9ab2cb',1.6,[6,5]);
+ c.beginPath();c.arc(x,y,L,pi/2-A,pi/2+A);c.strokeStyle='#997c47';c.lineWidth=2;c.stroke();
+ const radius=Math.min(68,L*.61);
+ c.beginPath();c.moveTo(x,y);c.arc(x,y,radius,pi/2,pi/2-a,a>0);c.closePath();c.fillStyle='#ffd17835';c.fill();
+ c.beginPath();c.arc(x,y,radius,pi/2,pi/2-a,a>0);c.strokeStyle=color;c.stroke();
+ text(c,'θ',x+(a>=0?1:-1)*(radius*Math.abs(Math.sin(a))+15),y+radius*.65,color);
+ line(c,x,y,X,Y,'#f4e6c9',2.5);dot(c,x,y,6,'#e8eff9');
+ const grad=c.createRadialGradient(X-r*.35,Y-r*.4,1,X,Y,r);
+ grad.addColorStop(0,'#fff9dc');grad.addColorStop(.5,color);grad.addColorStop(1,'#ba741f');dot(c,X,Y,r,grad);
+ text(c,'وضع التوازن',x,h-18);
+}
+function coil(view,m,value,color){
+ const {c,w,h}=view,eq=w*.57,y=h*.49,b=18+9*Math.sqrt(m),X=eq+value*Math.min(w*.019,Math.max(0,(eq-b-85)/15)),end=X-b;
+ line(c,14,y-57,14,y+b+2,'#8297ae',7);line(c,13,y+b+3,w-8,y+b+3,'#8297ae',5);
+ for(let j=23;j<w-6;j+=16)line(c,j,y+b+6,j-8,y+b+15,'#506680',1.5);
+ line(c,18,y,30,y,color,3);
+ const span=end-42;
+ c.beginPath();c.moveTo(30,y);
+ for(let i=0;i<=440;i++){
+  const u=i/440,p=tau*11*u;
+  c.lineTo(30+span*u+5*(1-Math.cos(p)),y+15*Math.sin(p));
+ }
+ c.lineTo(end,y);c.strokeStyle=color;c.lineWidth=2.4;c.stroke();
+ const grad=c.createLinearGradient(X-b,y-b,X+b,y+b);grad.addColorStop(0,'#affff1');grad.addColorStop(1,'#179d98');
+ c.fillStyle=grad;c.fillRect(X-b,y-b,2*b,2*b);text(c,'m',X,y,'#062c34');
+ line(c,eq,44,eq,h-37,'#e3edf9',1.6,[5,5]);text(c,'وضع التوازن',eq,h-18);
+ const top=y-49;
+ line(c,eq,top,X,top,color,2.5);line(c,X,top-5,X,top+5,color,2.5);
+ text(c,'x(t)',(eq+X)/2,top-19,color);
+}
+function plot(view,T,amp,t,simple,color){
+ const {c,w,h}=view,left=49,right=w-17,mid=81,r=44,dx=right-left;
+ const cycles=w<370?1:2;
+ for(const n of [-1,0,1]){
+  const y=mid-n*r;line(c,left,y,right,y,n?'#34485e':'#889eb7',1);
+  text(c,String(n*amp),left-7,y,'#cfdeee','right');
+ }
+ for(let j=0;j<=cycles*2;j++){
+  let x=left+dx*j/(cycles*2);line(c,x,29,x,133,'#52657b',1,[4,4]);
+  text(c,j?(T*j/2).toFixed(2):'0',x,148,'#cfdeee',j===cycles*2?'right':'center');
+ }
+ text(c,simple?'θ (°)':'x (cm)',left,14,color,'left');text(c,'t (s)',right,14,'#cfdeee','right');
+ c.beginPath();for(let j=0;j<=360;j++)c.lineTo(left+dx*j/360,mid-r*Math.cos(tau*cycles*j/360));
+ c.lineWidth=2.5;c.strokeStyle=color;c.stroke();
+ const x=left+dx*((t/T)%cycles)/cycles,y=mid-r*Math.cos(tau*t/T);
+ line(c,x,mid,x,y,'#f7faff',1.5,[3,3]);dot(c,x,y,7,color);dot(c,x,y,3,'white');
+}
+function lab(id,simple){
+ const root=document.getElementById(id),color=getComputedStyle(root).getPropertyValue('--accent').trim();
+ const mass=[simple?'كتلة الكرية':'كتلة الجسم','m',.05,1,.01,.25,'kg'];
+ const fields=simple? [['طول الخيط','l',.2,2,.01,1,'m'],mass,['السعة الزاوية','θₘ',5,30,1,10,'°']]:[mass,['ثابت مرونة النابض','k',5,100,1,10,'N/m'],['السعة','Xₘ',2,15,1,10,'cm']];
+ const names=['الدور الذاتي','التواتر الذاتي','النبض الذاتي'];if(!simple)names.push('السرعة العظمى','الطاقة الميكانيكية');
+ root.querySelector('.lab').innerHTML=`<div class="stage"><canvas role="img" aria-label="${simple?'تأرجح الكرية حول الشاقول':'حركة الجسم الصلب على مستو أفقي'}"></canvas><div class="labels" dir="ltr"><bdi></bdi><bdi></bdi></div></div>
+ <div class="actions"><button class="toggle">إيقاف مؤقت</button><button class="reset">إعادة من جديد</button></div>
+ ${fields.map(([name,s,min,max,step,v],i)=>`<label><span class="row"><span>${name} <bdi dir="ltr">${s}</bdi></span><output for="${id+i}"></output></span><input id="${id+i}" type="range" min="${min}" max="${max}" step="${step}" value="${v}"></label>`).join('')}
+ <div class="results">${names.map(n=>`<div class="result">${n}<bdi></bdi></div>`).join('')}</div>
+ <h3>${simple?'الزاوية <bdi dir="ltr">θ(t)</bdi>':'الفاصلة <bdi dir="ltr">x(t)</bdi>'} بدلالة الزمن</h3>
+ <div class="plot"><canvas role="img" aria-label="منحنى الحركة بدلالة الزمن"></canvas></div>`;
+ const all=s=>root.querySelectorAll(s),inputs=all('input'),outputs=all('output'),results=all('.result bdi'),labels=all('.labels bdi'),canvases=all('canvas'),toggle=root.querySelector('.toggle');
+ let running=true,start=performance.now(),elapsed=0,T,amp,m,l;
+ function time(){return elapsed+(running?(performance.now()-start)/1000:0)}
+ function draw(){
+  const t=time(),value=amp*Math.cos(tau*t/T),view=prepare(canvases[0]);
+  if(simple)pendulum(view,l,m,amp,value,color);else coil(view,m,value,color);
+  labels[0].textContent='t = '+t.toFixed(2)+' s';labels[1].textContent=(simple?'θ = ':'x = ')+value.toFixed(2)+(simple?'°':' cm');
+  plot(prepare(canvases[1]),T,amp,t,simple,color);
+ }
+ function reset(){elapsed=0;start=performance.now();draw()}
+ function update(){
+  const values=Array.from(inputs,(el,i)=>{
+   const v=Number(el.value);outputs[i].textContent=v.toFixed(fields[i][4]<1?2:0)+' '+fields[i][6];return v;
+  });
+  l=values[0];m=values[simple?1:0];amp=values[2];const k=values[1],X=amp/100;
+  T=tau*Math.sqrt(simple?l/g:m/k);const omega=tau/T;
+  const data=['T₀ = '+T.toFixed(3)+' s','f₀ = '+(1/T).toFixed(3)+' Hz','ω₀ = '+omega.toFixed(3)+' rad/s'];
+  if(!simple)data.push('vₘₐₓ = '+(omega*X).toFixed(3)+' m/s','E = '+Number((.5*k*X*X).toFixed(6))+' J');
+  results.forEach((el,i)=>el.textContent=data[i]);reset();
+ }
+ toggle.onclick=()=>{
+  elapsed=time();start=performance.now();running=!running;toggle.textContent=running?'إيقاف مؤقت':'تشغيل';draw();
+ };
+ root.querySelector('.reset').onclick=reset;inputs.forEach(el=>el.oninput=update);
+ window.addEventListener('resize',draw);update();
+ function frame(){if(running)draw();requestAnimationFrame(frame)}requestAnimationFrame(frame);
+}
+lab('simple',true);lab('spring',false);
+</script>
+</body>
+</html>
