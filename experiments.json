@@ -1,1 +1,34 @@
-{"levels":[{"experiments":[],"id":"year-1","title":"تجارب السنة الأولى ثانوي"},{"experiments":[],"id":"year-2","title":"تجارب السنة الثانية ثانوي"},{"experiments":[{"added":"2026-12-30","file":"year-3/pendulum-and-spring.html","title":"النواس البسيط واهتزاز النابض","topic":"الاهتزازات الميكانيكية الحرة"}],"id":"year-3","title":"تجارب السنة الثالثة ثانوي"}],"title":"التجارب الحية"}
+{
+  "levels": [
+    {
+      "experiments": [
+        {
+          "added": "2026-12-30",
+          "file": "year-1/force-and-rectilinear-motion.html",
+          "title": "القوة والحركات المستقيمة",
+          "topic": "مجال الميكانيك — الوحدة 2"
+        }
+      ],
+      "id": "year-1",
+      "title": "تجارب السنة الأولى ثانوي"
+    },
+    {
+      "experiments": [],
+      "id": "year-2",
+      "title": "تجارب السنة الثانية ثانوي"
+    },
+    {
+      "experiments": [
+        {
+          "added": "2026-12-30",
+          "file": "year-3/pendulum-and-spring.html",
+          "title": "النواس البسيط واهتزاز النابض",
+          "topic": "الاهتزازات الميكانيكية الحرة"
+        }
+      ],
+      "id": "year-3",
+      "title": "تجارب السنة الثالثة ثانوي"
+    }
+  ],
+  "title": "التجارب الحية"
+}

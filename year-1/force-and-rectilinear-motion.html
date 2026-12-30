@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>القوة والحركات المستقيمة | السنة الأولى ثانوي</title>
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{color-scheme:dark;--gold:#ffcf70;--blue:#52e1ee;--red:#ff917c;--purple:#c3a2ff;--line:#2c4056;--dim:#b6c6da}
+body{margin:0;background:radial-gradient(ellipse at top right,#132940,transparent 55%) #080f1a;color:#f3f7ff;font:17px/1.65 Tahoma,Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+main{width:min(1400px,96%);margin:auto;padding:22px 0 60px}
+header,.row,label,.actions,.key{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,40px);line-height:1.4}h2{font-size:21px}h3{font-size:18px}small,.hint{color:var(--dim);font-size:15px}
+header small,b,output,summary::marker{color:var(--gold)}
+button,select{font:700 16px Tahoma,Arial;line-height:1.5;padding:10px 16px;border:1px solid #39516b;border-radius:11px;background:#1b2d43;color:inherit;cursor:pointer;max-width:100%}
+button:hover,select:hover{border-color:var(--gold);filter:brightness(1.13)}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[aria-pressed=true]{color:var(--gold);background:#362f23;border-color:#bc934a}
+nav,.layout,.plots,.pair,.metrics{display:grid;gap:14px;margin-top:16px}
+nav{grid-template-columns:repeat(4,1fr);gap:8px}nav button{padding:10px 6px}
+.layout{grid-template-columns:minmax(260px,1fr) 3fr;align-items:start}
+.panel,dialog{background:#101d2e;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 12px 36px #0002}
+aside label{border-top:1px solid var(--line);padding-top:12px;margin-top:12px;gap:5px;font-weight:bold}
+output{font:700 17px Arial;background:#0a1422;border-radius:7px;padding:4px 8px}
+input{width:100%;margin:0;accent-color:var(--gold);height:30px;cursor:pointer;direction:ltr}
+aside p{margin-top:10px}.stage{padding:14px}.stage .row button{font-size:15px;padding:8px 12px}
+canvas{width:100%;display:block;height:232px;direction:ltr}
+#road{margin:12px 0;height:254px;background:linear-gradient(#091422,#11263a);border-radius:12px}
+.key{justify-content:center;gap:6px 22px;font-weight:700;font-size:15px}.key span:first-child,.cyan{color:var(--blue)}.key span:nth-child(2){color:var(--red)}.key span:last-child,.purple{color:var(--purple)}
+#scale{text-align:center;margin:4px auto 12px}.actions{justify-content:center;gap:8px}.actions>*{flex:1 1 auto}
+#play{background:var(--gold);color:#211805;border-color:transparent}#pause{background:#205471}#reset{background:#303951}
+.metrics{grid-template-columns:repeat(5,1fr);gap:7px}.metrics div{background:#091524;text-align:center;border-radius:11px;padding:7px 2px;color:var(--dim);font-size:15px}
+strong{display:block;font:700 clamp(19px,1.7vw,26px)/1.5 Arial;color:white}strong small{font:14px Arial}
+.result{border-right:3px solid var(--gold);padding:4px 12px;margin-top:14px}.result p{color:#d1deed;font-size:16px}
+.plots{grid-template-columns:repeat(3,1fr)}.plots article{padding:12px;text-align:center}.pair{grid-template-columns:1fr 1fr}
+.scroll{max-height:360px;overflow:auto;margin:12px 0}table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:center;font:16px/1.5 Arial}
+th,td{padding:8px 1px;border-bottom:1px solid var(--line);direction:ltr}th{position:sticky;top:0;background:#20344b;color:var(--gold)}td:last-child{color:var(--purple)}tr:last-child{background:#183249}
+.law p{margin:8px 0}.eq{display:block;text-align:center;background:#081422;color:var(--blue);font:19px/1.9 Arial;padding:6px;border-radius:10px}
+.quiz{margin-top:16px}details{border-top:1px solid var(--line);padding:12px 0;margin-top:8px}summary{cursor:pointer;font-weight:bold}summary::after{content:'إظهار الجواب';display:inline-block;color:var(--gold);font-size:15px;background:#26364b;padding:6px 12px;border-radius:8px;margin:4px 10px}details[open] summary::after{content:'إخفاء الجواب'}details p{padding:8px;color:#bfece7}
+dialog{color:white;text-align:center;line-height:2.2;max-width:94vw}dialog::backdrop{background:#030915cf}dialog button{display:block;margin-right:auto}
+@media(max-width:960px){.layout,.pair{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}aside h2{grid-column:1/-1}.stage{grid-row:1}nav{grid-template-columns:1fr 1fr}.plots{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}}
+@media(max-width:620px){main{padding-top:12px}.panel{padding:10px}header{gap:5px}header button{padding:7px 14px}nav button{font-size:15px}.metrics{grid-template-columns:repeat(6,1fr)}.metrics div{grid-column:span 2}.metrics div:nth-child(n+4){grid-column:span 3}.actions>*{flex:1 1 45%;padding-inline:4px}aside{display:block}.key{gap:2px 12px}table{font-size:14px}.eq{font-size:17px}.stage .row{gap:5px}h2{font-size:19px}}
+</style>
+<main>
+<header><div><small>السنة الأولى ثانوي — منهاج الجزائر</small><h1>القوة والحركات المستقيمة</h1><p class="hint">جذع مشترك علوم وتكنولوجيا · الميكانيك · الوحدة 2: القوة والحركات المستقيمة</p></div><button id="about">ⓘ حول</button></header>
+<nav aria-label="وضعيات جاهزة"><button>مبدأ العطالة: مجموع القوى معدوم</button><button>قوة في جهة الحركة</button><button>قوة عكس جهة الحركة</button><button>الانطلاق من السكون</button></nav>
+<div class="layout">
+<aside class="panel"><h2>ضبط التجربة</h2>
+<label>القوة المطبقة <output dir="ltr"></output><input aria-label="القوة المطبقة" type="range" min="-10" max="10" step="0.5"></label>
+<label>الكتلة <output dir="ltr"></output><input aria-label="الكتلة" type="range" min="1" max="10" step="0.5"></label>
+<label>السرعة الابتدائية <output dir="ltr"></output><input aria-label="السرعة الابتدائية" type="range" min="-8" max="8" step="0.5"></label>
+<label>المجال الزمني <output dir="ltr"></output><input aria-label="المجال الزمني" type="range" min="0.25" max="2" step="0.25"></label>
+<label>قوة الاحتكاك <output dir="ltr"></output><input aria-label="قوة الاحتكاك" type="range" min="0" max="10" step="0.5"></label>
+<p class="hint">الجهة الموجبة نحو اليمين. تحدّد الإشارة الجهة، وتحدّد القيمة المطلقة الشدة. تغيير أي قيمة يعيد التجربة.</p>
+</aside>
+<section class="stage panel">
+<div class="row"><h2>التصوير المتعاقب</h2><button id="toggle" aria-pressed="true">إخفاء المواضع</button></div>
+<canvas id="road" aria-label="عربة على مسار مستقيم أفقي والمواضع المتتالية"></canvas>
+<div class="key"><span>شعاع السرعة اللحظية <bdi dir="ltr">v</bdi></span><span>شعاع القوة <bdi dir="ltr">F</bdi></span><span>شعاع تغير السرعة <bdi dir="ltr">Δv</bdi></span></div>
+<p id="scale" class="hint">سلم الرسم: <bdi dir="ltr" id="ratio"></bdi></p>
+<div class="actions"><button id="play">▶ تشغيل</button><button id="pause">Ⅱ إيقاف مؤقت</button><button id="reset">↺ إعادة</button><select id="speed" aria-label="سرعة العرض"><option value="1">سرعة عادية</option><option value="0.25">سرعة بطيئة</option></select></div>
+<div class="metrics">
+<div>الزمن <bdi>t</bdi><strong dir="ltr"><span></span> <small>s</small></strong></div>
+<div>الفاصلة <bdi>x</bdi><strong dir="ltr"><span></span> <small>m</small></strong></div>
+<div>السرعة <bdi>v</bdi><strong dir="ltr"><span class="cyan"></span> <small>m/s</small></strong></div>
+<div>التسارع <bdi>a</bdi><strong dir="ltr"><span></span> <small>m/s²</small></strong></div>
+<div>مجموع القوى <bdi dir="ltr">ΣF</bdi><strong dir="ltr"><span></span> <small>N</small></strong></div>
+</div>
+<div class="result" aria-live="polite"><b id="nature"></b><p id="reason"></p><p id="event"></p></div>
+</section></div>
+<section class="plots">
+<article class="panel"><h3>بيان الفاصلة بدلالة الزمن</h3><b dir="ltr">x = f(t)</b><canvas id="gx"></canvas></article>
+<article class="panel"><h3>بيان السرعة بدلالة الزمن</h3><b class="cyan" dir="ltr">v = f(t)</b><canvas id="gv"></canvas></article>
+<article class="panel"><h3>بيان تغير السرعة بدلالة الزمن</h3><b class="purple" dir="ltr">Δv = f(t)</b><canvas id="gd"></canvas><p class="hint">النقاط المصمتة للمواضع الوسطى. الخط المتقطع والدائرة تقدير من القوانين إلى أن يتوفر الموضع التالي، ابتداءً من <bdi dir="ltr">t = τ</bdi>.</p></article>
+</section>
+<div class="pair"><section class="panel"><h2>جدول المواضع المتتالية</h2>
+<div class="scroll"><table><thead><tr><th>الموضع</th><th>t (s)</th><th>x (m)</th><th>v (m/s)</th><th>Δv (m/s)</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="hint">تظهر آخر 100 موضع. لا نحسب تغير السرعة عند الطرفين. القيم المعروضة مقربة بعد الحساب. عند تقارب المواضع أو تطابقها تظهر بعض التسميات فقط.</p></section>
+<section class="panel law"><h2>القوانين وتفسير الحركة</h2>
+<p><b>مبدأ العطالة · القانون الأول لنيوتن</b><br>يحافظ كل جسم على سكونه أو حركته المستقيمة المنتظمة إذا لم تتدخل قوة لتغيير حالته الحركية.</p>
+<p><b>القانون الثاني لنيوتن</b> · في المرجع الأرضي، يتعادل الثقل وفعل السطح العمودي. نحسب مجموع القوى على المسار الأفقي.</p>
+<div class="eq" dir="ltr">ΣF = m·a &nbsp; | &nbsp; a = ΣF/m<br>v = v₀ + a·t<br>x = x₀ + v₀·t + (1/2)·a·t²</div>
+<p>نحسب الزمن من بداية كل جزء ثابت التسارع. تعاكس قوة الاحتكاك جهة الحركة، وعند السكون تعادل القوة المطبقة حتى الحد المضبوط.</p>
+<div class="eq" dir="ltr">v<sub>i</sub> = M<sub>i−1</sub>M<sub>i+1</sub>/(2τ)<br>Δv<sub>i</sub> = v<sub>i+1</sub> − v<sub>i−1</sub> = 2τ·a</div>
+<p>عند ثبات التسارع، نستعمل الفواصل الجبرية لحساب السرعة مع إشارتها. شعاع تغير السرعة <bdi dir="ltr">Δv</bdi> له نفس حامل وجهة مجموع القوى المؤثرة إذا كان هذا المجموع غير معدوم وثابتًا.</p>
+<p><b>مبدأ الأفعال المتبادلة:</b> يؤثر كل جسم في الآخر بقوة لها نفس الحامل ونفس الشدة وجهة معاكسة.</p></section></div>
+<section class="quiz panel"><h2>جرّب ثم أجب</h2>
+<details><summary>1. ماذا يحدث عند انعدام مجموع القوى؟</summary><p>تبقى العربة ساكنة إذا انطلقت التجربة من السكون، وإلا تحافظ على حركتها المستقيمة المنتظمة.</p></details>
+<details><summary>2. قارن جهة شعاع تغير السرعة بجهة شعاع السرعة اللحظية في الحركتين المتسارعة والمتباطئة.</summary><p>لهما نفس الجهة في الحركة المستقيمة المتسارعة بانتظام، وجهتان متعاكستان في الحركة المستقيمة المتباطئة بانتظام.</p></details>
+<details><summary>3. إذا كان <bdi dir="ltr">M₀M₂ = 6 m</bdi> نحو اليمين و<bdi dir="ltr">τ = 1 s</bdi>، فما السرعة اللحظية عند <bdi dir="ltr">M₁</bdi> عند ثبات التسارع؟</summary><p dir="ltr">v₁ = 6/(2 × 1) = 3 m/s</p></details>
+<details><summary>4. ما أثر مضاعفة الكتلة مع ثبات مجموع القوى؟</summary><p>يصبح التسارع نصف قيمته لأن <bdi dir="ltr">a = ΣF/m</bdi>.</p></details>
+<details><summary>5. كيف تعرف طبيعة الحركة من بيان <bdi dir="ltr">v = f(t)</bdi>؟</summary><p>المستقيم الأفقي يدل على سرعة ثابتة، والسكون إذا كانت معدومة. إذا كان البيان مستقيمًا مائلًا فالحركة مستقيمة متغيرة بانتظام: متسارعة إذا زادت القيمة المطلقة للسرعة، ومتباطئة إذا نقصت.</p></details>
+</section></main>
+<dialog id="info"><form method="dialog"><button aria-label="إغلاق">×</button></form>النسخة 1.0<br>المطور: الأستاذ محمد قادري<br>الإيميل للتواصل: <bdi dir="ltr">kadri68@gmail.com</bdi></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), all=s=>Array.from(document.querySelectorAll(s));
+const sliders=all('input'),outputs=all('output'),presets=all('nav button'),meters=all('strong span');
+const cases=[[0,2,2,1,0],[1,2,2,1,0],[-1,2,5,1,1],[2,2,0,1,0]];
+const gold='#ffcf70',blue='#52e1ee',red='#ff917c',purple='#c3a2ff',grey='#bfcee1';
+let F,m,u,tau,f,A,B,stop,turn,t=0,n=-1,running=false,stamp=null,frame=0,visibleMarks=true,lastRead=-1;
+function configure(values){
+ [F,m,u,tau,f]=values;
+ B=Math.sign(F)*Math.max(0,Math.abs(F)-f)/m;
+ A=u===0?B:(F-Math.sign(u)*f)/m;
+ stop=A*u<0?-u/A:Infinity;
+ turn=Number.isFinite(stop)?u*stop/2:0;
+}
+function state(s){
+ if(s>=stop){const d=s-stop;return {x:turn+B*d*d/2,v:B*d,a:B}}
+ return {x:u*s+A*s*s/2,v:u+A*s,a:A};
+}
+const delta=s=>state(s+tau).v-state(s-tau).v;
+const fmt=(z,d=2)=>Math.abs(z)>=1e6?z.toExponential(2):String(+z.toFixed(d));
+function text(el,val){if(el.textContent!==val)el.textContent=val}
+function readings(q){
+ [t,q.x,q.v,q.a,q.a*m].forEach((v,i)=>text(meters[i],fmt(v,i===3?3:2)));
+ const constant=q.a===0,after=t>=stop;
+ text($('nature'),constant?(q.v?'الحركة المستقيمة المنتظمة':'سكون'):q.v*q.a<0?'الحركة المستقيمة المتباطئة بانتظام':'الحركة المستقيمة المتسارعة بانتظام');
+ text($('reason'),constant?'شرط مبدأ العطالة محقّق: مجموع القوى معدوم، فلا تتغير السرعة.':'شرط مبدأ العطالة غير محقّق: مجموع القوى غير معدوم، فتتغير السرعة.');
+ text($('event'),Number.isFinite(stop)?(after?'توقفت العربة':'تتوقف العربة')+' عند ⁦t = '+fmt(stop,3)+' s⁩، '+(B?'ثم تنطلق في الجهة المعاكسة لأن شدة القوة المطبقة تفوق قوة الاحتكاك.':'وتبقى ساكنة لأن قوة الاحتكاك تكفي لمعادلة القوة المطبقة.'):'');
+}
+function sample(k){
+ const body=$('rows'),box=body.parentElement,follow=box.scrollHeight-box.clientHeight-box.scrollTop<15;
+ if(k-n>100){body.replaceChildren();n=k-100}
+ while(n<k){
+  ++n;const s=n*tau,q=state(s);
+  if(n>1&&body.lastElementChild)body.lastElementChild.cells[4].textContent=fmt(delta(s-tau),3);
+  const row=body.insertRow();
+  for(const v of ['M'+n,fmt(s),fmt(q.x,3),fmt(q.v,3),'—'])row.insertCell().textContent=v;
+  if(body.rows.length>100)body.deleteRow(0);
+ }
+ if(follow)box.scrollTop=box.scrollHeight;
+}
+const boards=all('canvas').map(el=>({el,c:el.getContext('2d'),w:0,h:0}));
+function resize(){
+ const r=Math.min(2,window.devicePixelRatio||1);
+ for(const b of boards){
+  const {el,c}=b;b.w=el.clientWidth;b.h=el.clientHeight;
+  el.width=Math.round(b.w*r);el.height=Math.round(b.h*r);c.setTransform(r,0,0,r,0,0);c.direction='ltr';
+ }
+ paint(true);
+}
+function line(c,x,y,X,Y,color,width=1){c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.strokeStyle=color;c.lineWidth=width;c.stroke()}
+function dot(c,x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
+function label(c,s,x,y,color=grey,align='center',max=110){c.fillStyle=color;c.textAlign=align;c.font='bold 14px Arial';c.fillText(s,x,y,max)}
+function arrow(c,x,y,l,color){
+ if(Math.abs(l)<1e-8)return;
+ const end=x+l,h=Math.min(10,Math.abs(l)*.55),base=end-Math.sign(l)*h;
+ line(c,x,y,base,y,color,3);c.beginPath();c.moveTo(end,y);c.lineTo(base,y-h*.56);c.lineTo(base,y+h*.56);c.closePath();c.fillStyle=color;c.fill();
+}
+function nice(z){const p=10**Math.floor(Math.log10(z));return p*(z<=p?1:z<=2*p?2:z<=5*p?5:10)}
+function road(q){
+ const {w,h,c}=boards[0];c.clearRect(0,0,w,h);
+ const span=Math.max(6,Math.abs(q.v)*tau*6,Math.abs(q.a)*tau*tau*5),px=w/span;
+ const x=w*.5+Math.tanh(q.x/span*4)*w*.095,at=z=>x+(z-q.x)*px;
+ const gap=nice((Math.abs(q.x)>9999?88:55)/px),first=Math.floor((q.x-x/px)/gap);
+ for(let i=0;i<w/(gap*px)+2;i++){
+  const a=(first+i)*gap,X=at(a);line(c,X,8,X,155,'#20374b');line(c,X,141,X,156,grey,2);
+  for(let j=1;j<5;j++){const xx=X+j*gap*px/5;line(c,xx,142,xx,149,'#7289a1')}
+  if(X>23&&X<w-24)label(c,fmt(a),X,174,grey,'center',Math.min(gap*px-6,2*X-4,2*(w-X)-4));
+ }
+ label(c,'x (m)  →',w-12,24,gold,'right');line(c,0,139,w,139,'#95adc3',3);line(c,0,144,w,144,'#56687c');
+ const paint=c.createLinearGradient(0,81,0,125);paint.addColorStop(0,'#ffe6a1');paint.addColorStop(1,'#d58924');
+ c.fillStyle=paint;c.beginPath();c.roundRect(x-35,82,70,41,8);c.fill();
+ for(const d of [-21,21]){dot(c,x+d,128,11,'#040b12');dot(c,x+d,128,7,'#708196');dot(c,x+d,128,3,gold)}
+ line(c,x,40,x,113,'#8aa5bf',1);dot(c,x,104,4,'#071624');
+ const unit=(z,limit)=>40/Math.max(1,nice(Math.max(.01,40*Math.abs(z)/limit)));
+ const vs=unit(q.v,w*.36),fs=unit(F,w*.36);
+ let peak=0,marks=[];
+ for(let i=n;i>=Math.max(0,n-100);i--){
+  const X=at(state(i*tau).x);if(X<0||X>w)continue;
+  const dv=i&&i<n?delta(i*tau):0;peak=Math.max(peak,Math.abs(dv));marks.push({i,X,dv});
+ }
+ const ds=unit(peak,Math.min(30,w*.1));
+ arrow(c,x,43,q.v*vs,blue);arrow(c,x,104,F*fs,red);
+ label(c,'v',x,30,blue);label(c,'F',x,73,red);
+ if(visibleMarks){
+  line(c,0,196,w,196,'#344f68');const used=[];
+  for(const {i,X,dv} of marks){
+   dot(c,X,196,3.5,gold);
+   const center=Math.max(20,Math.min(w-20,X));
+   if(used.some(z=>Math.abs(z-center)<Math.max(34,('M'+i).length*10)))continue;
+   used.push(center);label(c,'M'+i,center,242,gold,'center',38);
+   if(dv){line(c,X,201,X,214,'#79699e');arrow(c,X,214,dv*ds,purple)}
+  }
+ }
+ text($('ratio'),`40 px ↔ v: ${fmt(40/vs)} m/s · F: ${fmt(40/fs)} N · Δv: ${fmt(40/ds)} m/s`);
+}
+function graph(board,key,title,color){
+ const {c,w,h}=board,D=key==='d',start=D?tau:0,end=Math.max(5,Math.ceil(t/5)*5),L=62,R=w-24,H=h-46;
+ c.clearRect(0,0,w,h);const value=s=>D?delta(s):state(s)[key];
+ const knots=[start,t,...(D?[stop-tau,stop+tau]:[stop])].filter(s=>s>=start&&s<=t).sort((a,b)=>a-b);
+ const vals=[0,...knots.map(value)],lo=Math.min(...vals),hi=Math.max(...vals),step=nice(Math.max(.05,(hi-lo)/4));
+ const bottom=Math.floor(lo/step),top=Math.max(bottom+2,Math.ceil(hi/step));
+ const X=s=>L+s/end*(R-L),Y=v=>H-(v/step-bottom)*(H-35)/(top-bottom);
+ for(let i=bottom;i<=top;i++){const y=Y(i*step);line(c,L,y,R,y,i?'#2b4057':'#8396aa');label(c,fmt(i*step,3),L-7,y+5,grey,'right',52)}
+ const count=w<340?3:5;
+ for(let i=0;i<=count;i++){const s=end*i/count,x=X(s);line(c,x,30,x,H,i?'#293d53':'#8396aa');label(c,fmt(s,1),x,H+19,grey,'center',Math.min(44,(R-L)/count-2))}
+ label(c,title,L,18,color,'left');label(c,'t (s)',R,h-4,grey,'right');
+ if(t<start)return;
+ const done=(n-1)*tau;
+ function curve(a,b,dashed){
+  if(b<=a)return;
+  c.setLineDash(dashed?[5,4]:[]);c.strokeStyle=color;c.lineWidth=2.5;c.beginPath();c.moveTo(X(a),Y(value(a)));
+  let prev=a;
+  for(const s of [...knots,b]){
+   if(s<=prev||s>b)continue;
+   if(key==='x')c.quadraticCurveTo(X((prev+s)/2),Y(value(prev)+state(prev).v*(s-prev)/2),X(s),Y(value(s)));
+   else c.lineTo(X(s),Y(value(s)));
+   prev=s;
+  }
+  c.stroke();c.setLineDash([]);
+ }
+ if(D){curve(start,done,false);curve(Math.max(start,done),t,true)}else curve(0,t,false);
+ const stride=Math.max(1,Math.ceil(n/65));
+ for(let i=D?1:0;i<=(D?n-1:n);i+=stride)dot(c,X(i*tau),Y(value(i*tau)),3,color);
+ dot(c,X(t),Y(value(t)),5,color);dot(c,X(t),Y(value(t)),2.7,D?'#101d2e':'white');
+}
+function paint(force=false){
+ if(document.hidden||!boards[0].w)return;
+ const q=state(t),k=Math.floor(t/tau);
+ if(k!==n){sample(k);force=true}
+ road(q);
+ if(force||t-lastRead>=.04*Number($('speed').value)){
+  readings(q);lastRead=t;
+  graph(boards[1],'x','x (m)',gold);graph(boards[2],'v','v (m/s)',blue);graph(boards[3],'d','Δv (m/s)',purple);
+ }
+}
+function tick(now){
+ if(!running||document.hidden)return;
+ if(stamp!==null)t+=(now-stamp)*.001*Number($('speed').value);
+ stamp=now;paint();frame=requestAnimationFrame(tick);
+}
+function schedule(){cancelAnimationFrame(frame);stamp=null;if(running&&!document.hidden)frame=requestAnimationFrame(tick)}
+function reset(){
+ running=false;schedule();t=0;n=-1;$('rows').replaceChildren();
+ const values=sliders.map(e=>Number(e.value));configure(values);
+ outputs.forEach((e,i)=>text(e,['F','m','v₀','τ','f'][i]+' = '+values[i]+' '+['N','kg','m/s','s','N'][i]));
+ presets.forEach((b,i)=>b.setAttribute('aria-pressed',cases[i].every((v,j)=>v===values[j])));paint(true);
+}
+presets.forEach((b,i)=>b.onclick=()=>{sliders.forEach((e,j)=>e.value=cases[i][j]);reset()});
+sliders.forEach(e=>e.oninput=reset);
+$('play').onclick=()=>{if(!running){running=true;schedule()}};
+$('pause').onclick=()=>{running=false;schedule();paint(true)};
+$('reset').onclick=reset;
+$('toggle').onclick=function(){visibleMarks=!visibleMarks;this.setAttribute('aria-pressed',visibleMarks);text(this,visibleMarks?'إخفاء المواضع':'إظهار المواضع');paint(true)};
+$('about').onclick=()=>$('info').showModal();
+document.addEventListener('visibilitychange',()=>{schedule();if(!document.hidden)resize()});
+window.addEventListener('resize',resize);
+presets[1].click();resize();
+</script>
+</html>
