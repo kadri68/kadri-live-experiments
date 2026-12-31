@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>السقوط الشاقولي في مائع | قادري برو</title>
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:radial-gradient(ellipse at top right,#122838,transparent 750px),#080f19;color:#eef5ff;font:18px/1.65 Tahoma,Arial,sans-serif;--gold:#ffcf70;--mint:#58e2cc;--dim:#b4c6da;--line:#293e54;overflow-wrap:anywhere}
+main,header{width:min(1450px,96%);margin:auto}header,.row,nav,.bar,.options{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row{justify-content:space-between}header{padding:14px 0;border-bottom:1px solid var(--line)}.brand{font-weight:bold;color:var(--gold);font-size:21px;display:flex;align-items:center;gap:10px}svg{width:39px;height:39px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,40px);line-height:1.4}h2,summary{font-size:21px;font-weight:bold}h3{font-size:19px;color:var(--mint)}p{margin:6px 0}small,.muted,header{color:var(--dim);font-size:16px}.intro{padding:19px 0 10px}bdi,[dir=ltr],input[type=number]{direction:ltr;unicode-bidi:isolate;font-family:Arial,sans-serif;font-variant-numeric:tabular-nums}bdi{display:inline-block;max-width:100%}strong,.gold{color:var(--gold)}.mint{color:var(--mint)}button,select,input{font:inherit;color:inherit;max-width:100%;accent-color:var(--mint)}button,select,input[type=number]{background:#0b1623;border:1px solid #39516b;padding:5px 10px;border-radius:9px;min-height:40px}button,select,summary,input[type=range],label{cursor:pointer}button{background:#213953;font-weight:bold}button:hover,summary:hover{filter:brightness(1.25);color:white}button:disabled{opacity:.55;cursor:default}button.active,#play{color:#0a1b24;background:var(--mint);border-color:transparent}#play{min-width:115px}#reset{color:#ffb2aa;background:#392636;border-color:#673e4a}#about,.answer{color:var(--gold);border-color:#846538;background:#30291f}input[type=range]{width:100%;margin:0;height:24px;direction:ltr;display:block}input[type=checkbox]{width:19px;height:19px;vertical-align:middle}input:invalid{outline:2px solid salmon}nav{margin:5px 0 16px}nav button{font-size:16px}section,details,dialog{background:#101d2d;border:1px solid var(--line);border-radius:16px;padding:16px;color:inherit}section{box-shadow:0 10px 30px #0002}.bar{margin-bottom:12px}.bar button{font-size:16px;flex:auto}.lab{display:grid;grid-template-columns: minmax(285px,1fr) minmax(260px,.95fr) minmax(370px,1.72fr);gap:12px}.panel{display:flex;flex-direction:column;gap:10px}.control{font-size:16px}.control input[type=number]{width:94px;color:var(--gold);padding:3px 6px;font-size:17px}.control .row{gap:4px}.control label{flex:1}.control+.control{margin-top:6px}.panel h2{border-bottom:1px solid var(--line);padding-bottom:8px}.tag{font-size:16px;border-radius:8px;padding:4px 9px;color:var(--mint);background:#143539}.warn{background:#432e24;color:#ffcf8b}canvas{width:100%;display:block;direction:ltr}#tube{height:380px}#plot{height:320px}.options{font-size:16px;gap:4px 12px}.metrics,.cards{display:grid;gap:9px;grid-template-columns:repeat(2,1fr)}.metrics{grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr));margin:12px 0}.metrics div,article,.box{background:#0b1624;border:1px solid var(--line);border-radius:11px;padding:10px}.metrics div{text-align:center;color:var(--dim);font-size:16px}.metrics bdi{display:block;font-size:19px;color:white;font-weight:bold}.results{margin:auto 0 0;grid-template-columns:repeat(3,1fr)}.results bdi{color:var(--gold)}.transport{margin-top:12px;padding:12px 16px}.transport input{flex:1 1 150px}.transport bdi{color:var(--gold)}#phase{color:var(--mint)}details{margin:10px 0;scroll-margin-top:8px}summary{color:var(--gold);cursor:pointer}details[open] summary{margin-bottom:13px;border-bottom:1px solid var(--line);padding-bottom:10px}.eq{color:var(--mint);background:#091522;padding:9px;text-align:center;border-radius:8px;margin:8px 0;font-size:20px}table{width:100%;border-collapse:collapse;text-align:center;table-layout:fixed}td,th{padding:7px 2px;border-bottom:1px solid var(--line)}th{color:var(--gold)}dialog{width:min(440px,94%);background:#132337;color:#fff}dialog::backdrop{background:#020712c9}article select{width:100%;margin:8px 0}footer{text-align:center;padding:20px}#lesson{margin-top:20px}#lesson h2{margin:15px 0}#presets{scroll-margin:8px}.key{display:inline-block;width:22px;vertical-align:middle;border-top:3px solid var(--mint)}
+@media(max-width:1010px){.lab{grid-template-columns:1fr 1fr}.chart{grid-column:1/-1}.results{margin-top:0}}
+@media(max-width:650px){.lab,.cards{grid-template-columns:1fr}.lab{gap:9px}section,details{padding:11px}.panel{gap:7px}.metrics{grid-template-columns:1fr 1fr;gap:6px}.results div:last-child{grid-column:1/-1}.metrics div{padding:6px}.bar,nav{gap:6px}nav button,.bar button{padding:5px 8px}.transport{position:sticky;bottom:0;z-index:1;background:#142437;gap:6px;padding:7px}.transport select{padding:3px;width:77px}.transport input{order:5;flex-basis:45%}.transport label{font-size:0}.transport select{font-size:16px}.transport bdi{font-size:16px}#play{min-width:91px}#tube{height:355px}#plot{height:290px}td,th{font-size:15px}.eq{font-size:18px}header{gap:5px}.intro{padding-top:12px}header .unit{order:3;width:100%}.control input[type=number]{width:87px}.bar button{flex-basis:45%}}
+@media(max-width:650px){.transport select{width:90px}.transport button{font-size:16px;padding:4px 7px}}
+</style></head><body>
+<header><div class="brand"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="1" width="38" height="38" rx="11"/><path d="M8 27Q13 23 20 27T32 27M20 6V16m-4-4 4 4 4-4"/><circle cx="20" cy="21" r="3" fill="currentColor"/></svg>قادري برو</div><span class="unit">السنة الثالثة ثانوي · وحدة تطور جملة ميكانيكية</span><button id="about">حول</button></header>
+<main><div class="intro"><h1>السقوط الشاقولي في مائع</h1><p>كيف تستقر سرعة الكرية رغم استمرار الثقل؟ تتبّع القوى واقرأ السرعة الحدية وثابت الزمن من المنحنى.</p><div class="muted">المحور الشاقولي <bdi>Oz</bdi> موجب نحو الأسفل، مبدؤه موضع الانطلاق. نترك الكرية من السكون: <bdi>z(0) = 0 ، v(0) = 0</bdi>.</div></div>
+<nav id="nav"></nav>
+<div id="presets" class="bar"><strong>اختر تجربة</strong></div>
+<div class="lab">
+<section class="panel"><h2>مقادير التجربة</h2><div id="controls"></div><div class="box muted" id="volume"></div><small>كل تعديل يعيد الكرية إلى السكون. القيم تعليمية مضبوطة للملاحظة؛ يلخّص <bdi>k</bdi> أثر اللزوجة والشكل والأبعاد.</small></section>
+<section class="panel"><h2>الحركة والقوى</h2><div id="direction" class="tag" role="status"></div><canvas id="tube" aria-label="أنبوب المائع وأسهم القوى والمواضع المتتالية"></canvas><div class="options"><label><input id="dots" type="checkbox" checked> المواضع المتتالية</label><bdi id="interval"></bdi></div><small id="scale"></small></section>
+<section class="panel chart"><h2 class="row">منحنى السرعة <bdi>v(t)</bdi><span id="phase" class="tag"></span></h2>
+<div class="options"><span><i class="key"></i> طريقة أولر</span><label class="gold"><input type="checkbox" id="guides" checked> المماس والمقارب و<bdi>τ</bdi></label><label style="color:#ff9baf"><input type="checkbox" id="free"> السقوط الحر</label></div>
+<canvas id="plot" aria-label="السرعة بدلالة الزمن محسوبة بطريقة أولر"></canvas><div class="muted" id="reading"></div>
+<div class="metrics results"><div>السرعة الحدية<bdi id="lim"></bdi></div><div>ثابت الزمن<bdi id="tau"></bdi></div><div>التسارع الابتدائي<bdi id="initial"></bdi></div></div></section>
+</div>
+<section class="row transport"><button id="play">▶ تشغيل</button><button id="reset">↺ إعادة</button><label>سرعة العرض <select id="speed" aria-label="سرعة العرض" dir="ltr"><option>0.01×</option><option>0.05×</option><option selected>0.1×</option><option>0.25×</option><option>0.5×</option><option>1×</option><option>2×</option></select></label><input type="range" id="time" min="0" max="6000" step="1" value="0" aria-label="الزمن"><bdi id="clock"></bdi></section>
+<div class="metrics" id="meters"></div>
+<div id="lesson"><h2>من الملاحظة إلى التفسير</h2>
+<details><summary>القوى المؤثرة</summary><p>الجملة الميكانيكية هي الكرية المغمورة كليًا في مائع ساكن ومتجانس. ندرسها في المرجع الأرضي الذي نعدّه غاليليًا، بعيدًا عن القاع والسطح.</p>
+<p><strong>الثقل</strong> نحو الأسفل: <bdi>P = m·g</bdi>. <span style="color:#69baff">دافعة أرخميدس</span> نحو الأعلى: نرمز لشدتها بـ <bdi>Π = ρf·V·g</bdi>، وهي ثقل المائع المزاح، حجمه حجم الكرية.</p>
+<p class="mint">قوة الاحتكاك المائع تعاكس الحركة وتزداد شدتها بازدياد مقدار السرعة. عند السقوط <bdi>f = k·v</bdi>؛ عمومًا شدتها <bdi>f = k·|v|</bdi> وإسقاطها <bdi>−k·v</bdi>.</p><p>نستعمل النموذج الخطي. يتعلّق المعامل <bdi>k</bdi> بشكل الجسم وأبعاده ويزداد بازدياد اللزوجة عند ثباتهما. وحدته <bdi>kg/s</bdi>.</p></details>
+<details><summary>المعادلة التفاضلية</summary><p>بتطبيق القانون الثاني لنيوتن ثم الإسقاط على <bdi>Oz</bdi> نحصل على:</p>
+<div class="eq" dir="ltr">ΣFz = m·a = P − Π − k·v<br>m·dv/dt = m·g − ρf·V·g − k·v</div>
+نقسم على الكتلة وننقل حد الاحتكاك إلى الطرف الأول:
+<div class="eq" dir="ltr">dv/dt + (k/m)·v = g·(1 − ρf·V/m)</div>
+بما أن الكتلة الحجمية للجسم <bdi>ρs = m/V</bdi> فإن <bdi>V/m = 1/ρs</bdi>، فنجد الصيغة المكافئة:
+<div class="eq" dir="ltr">dv/dt + (k/m)·v = g·(1 − ρf/ρs)</div></details>
+<details><summary>النظامان والسرعة الحدية</summary><div class="cards"><article><h3>النظام الانتقالي</h3>عند بدء السقوط ينعدم الاحتكاك ويكون التسارع أعظميًا. تزداد السرعة بسرعة ثم يقوى الاحتكاك فتتناقص المحصلة والتسارع. يقلّ ميل المنحنى وتتزايد المسافات بين المواضع المتتالية خلال أزمنة متساوية.</article><article><h3>النظام الدائم</h3>يقترب المنحنى من مستقيم أفقي، وتصبح المسافات متساوية عمليًا. في الحدّ ينعدم التسارع وتتوازن القوى: <bdi>P = Π + f</bdi> عند السقوط. نعدّ الحركة منتظمة تقريبًا بعد <bdi>5τ</bdi>.</article></div>
+<p>نضع <bdi>dv/dt = 0</bdi> فنحصل على <bdi>k·v_lim = P − Π</bdi>، ومنه:</p><div dir="ltr" class="eq" id="limitFormula"></div>
+إذا كان <bdi>ρf·V &gt; m</bdi> تصعد الكرية وتكون السرعة الحدية سالبة والاحتكاك نحو الأسفل، وفي الحدّ <bdi>Π = P + f</bdi>. عند التساوي تبقى ساكنة.</details>
+<details><summary>ثابت الزمن وطريقة أولر</summary>
+<p>يقيس <bdi>τ = m/k</bdi> مدة استجابة السرعة. معادلة المماس عند المبدأ <bdi>v = a(0)·t</bdi>؛ ولأن <bdi>v_lim = a(0)·τ</bdi> فإن فاصلة تقاطعه مع المقارب <bdi>v = v_lim</bdi> هي ثابت الزمن عندما توجد حركة.</p>
+<div class="eq" dir="ltr">v(t) = v_lim·(1 − e<sup>−t/τ</sup>)</div><p>يعطي الحل التحليلي نحو <bdi>63.2%</bdi> من السرعة الحدية عند <bdi>τ</bdi>، و<bdi>95%</bdi> عند <bdi>3τ</bdi>، و<bdi>99.3%</bdi> عند <bdi>5τ</bdi>.</p>
+<h3>بناء المنحنى خطوة بخطوة</h3>نقسّم الزمن إلى فواصل صغيرة متساوية ونقرّب التسارع بثابته في بداية كل خطوة. ننطلق من السكون ونكرّر:
+<div class="eq" dir="ltr">a(n) = (P − Π − k·v(n))/m<br>v(n+1) = v(n) + a(n)·Δt</div>
+<p>الخطوة الأولى بالقيم الحالية (الأعداد المعروضة مقربة):</p><div class="eq" dir="ltr" id="example"></div>
+<table dir="ltr"><thead><tr><th>t (s)</th><th>v (m/s)</th><th>a (m/s²)</th><th>f (N)</th></tr></thead><tbody id="steps"></tbody></table><p id="accuracy"></p></details>
+<details><summary>تأثير المقادير</summary><p>ابدأ بكرية الماء وغيّر منزلقًا واحدًا في كل مرة مع تثبيت سائر المقادير المستقلة، بما فيها <bdi>g</bdi>.</p><div class="cards">
+<article><h3>زيادة الكتلة <bdi>m</bdi></h3>مع ثبات <bdi>V، k، ρf</bdi> يزداد الثقل وحده من القوتين الثابتتين، فتزداد السرعة الحدية الموقّعة ويزداد ثابت الزمن.</article>
+<article><h3>زيادة الحجم <bdi>V</bdi></h3>عند ثبات <bdi>m، k، ρf</bdi> يزداد حجم المائع المزاح فتزداد الدافعة وتنقص السرعة الحدية الموقّعة، ويبقى ثابت الزمن نفسه.</article>
+<article><h3>زيادة الكتلة الحجمية للمائع <bdi>ρf</bdi></h3>مع ثبات <bdi>m، V، k</bdi> تزداد الدافعة وتنقص السرعة الحدية الموقّعة وقد تنعكس الحركة. لا يتغير ثابت الزمن.</article>
+<article><h3>زيادة اللزوجة</h3>نزيد <bdi>k</bdi> مع ثبات <bdi>m، V، ρf</bdi> والشكل. تتوازن القوى عند مقدار سرعة أصغر لأن الاحتكاك أشد عند السرعة نفسها. ينقص <bdi>τ</bdi> فنقترب من النظام الدائم في وقت أقصر.</article></div></details>
+<details><summary>مقارنة بالسقوط الحر</summary>فعّل السقوط الحر والمواضع المتتالية. في الخلاء يؤثر الثقل وحده: <bdi>a = g</bdi> و<bdi>v = g·t</bdi>، فتتزايد الفواصل باستمرار. في المائع تكون <bdi>a(0) = g·(1 − ρf·V/m) &lt; g</bdi> ما دامت دافعة أرخميدس موجودة، ثم تظهر قوة الاحتكاك المائع مع الحركة. قارن عند الزمن نفسه:<div id="comparison" dir="ltr" class="eq"></div></details>
+<details><summary>جرّب ثم أجب</summary><p>توقّع أولًا، ثم نفّذ التجربة المقترحة من إعداد كرية الماء وارجع للتحقق.</p><div class="cards" id="quiz"></div></details>
+<details><summary>ما يجب أن أتذكره</summary>إشارة <bdi>P − Π</bdi> تحدّد اتجاه الانطلاق. الميل يعطي التسارع، والمقارب يعطي <bdi>v_lim = (P − Π)/k</bdi>. يحدّد <bdi>τ = m/k</bdi> سرعة الاقتراب من التوازن. في النظام الدائم تنعدم محصلة القوى وتثبت السرعة.</details>
+</div><footer><button id="back">↑ العودة إلى التجربة</button></footer></main>
+<dialog id="info"><h2 class="gold">السقوط الشاقولي في مائع</h2><p>السنة الثالثة ثانوي<br>وحدة تطور جملة ميكانيكية<br>النسخة <bdi>1.0</bdi></p><p>المطور: الأستاذ محمد قادري<br>الإيميل للتواصل: <bdi>kadri68@gmail.com</bdi></p><button id="close">إغلاق</button></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),text=(id,s)=>{const el=$(id);if(el.textContent!==s)el.textContent=s};
+function fmt(n,d=5){return n===0?'0':Math.abs(n)<.0001||Math.abs(n)>=100000?n.toExponential(d-1):String(+n.toPrecision(d))}
+const presets=[['كرية في الماء',.2,100,1000,.5],['كرية في الزيت',.2,100,850,.8],['كرية في الجليسرين',.2,100,1260,2],['جسم خفيف في الهواء',.02,200,1.2,.05],['صعود في الماء',.08,100,1000,.4]];
+const fields=[['الكتلة','m (kg)',.01,.5,.001],['الحجم','V (cm³)',1,400,1],['الكتلة الحجمية للمائع','ρf (kg/m³)',.1,2000,.1],['معامل الاحتكاك','k (kg/s)',.02,3,.01],['شدة الثقالة','g (m/s²)',1,15,.01]];
+const N=1000,end=6*N,values=[];let m,V,rho,k,g,P,B,drive,lim,tau,a0,dt,curve,step=0,playing=false,frame,previous;
+fields.forEach(([name,s,min,max,inc],i)=>{
+ const div=document.createElement('div');div.className='control';div.innerHTML=`<div class="row"><label for="n${i}">${name} <bdi>${s}</bdi></label><input type="number" id="n${i}" dir="ltr"></div><input type="range" aria-label="${name}" id="r${i}">`;$('controls').append(div);
+ const n=$('n'+i),r=$('r'+i);
+ for(const el of [n,r]){Object.assign(el,{min,max,step:inc});el.oninput=()=>{if(!el.value||!el.validity.valid)return;values[i]=+el.value;(el===r?n:r).value=el.value;rebuild()}}
+ n.onblur=()=>{n.value=values[i]};
+});
+function preset(i){values.splice(0,5,...presets[i].slice(1),9.81);values.forEach((v,j)=>$('n'+j).value=$('r'+j).value=v);rebuild()}
+presets.forEach(([name],i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>preset(i);$('presets').append(b)});
+const meterNames=['الموضع','السرعة','التسارع','الثقل','دافعة أرخميدس','شدة الاحتكاك','المحصلة على <bdi style="display:inline;font-size:16px">Oz</bdi>'];
+$('meters').innerHTML=meterNames.map((s,i)=>`<div>${s}<bdi id="d${i}"></bdi></div>`).join('');
+function rebuild(){
+ [m,V,rho,k,g]=values;V/=1e6;P=m*g;B=rho*V*g;drive=Math.abs(P-B)<1e-13?0:P-B;lim=drive/k;tau=m/k;a0=drive/m;dt=tau/N;
+ curve=new Float64Array(end+1);let error=0;
+ for(let i=1;i<=end;i++){const v=curve[i-1];curve[i]=v+(drive-k*v)/m*dt;error=Math.max(error,Math.abs(curve[i]-lim*(1-Math.exp(-i/N))))}
+ document.querySelectorAll('#presets button').forEach((b,i)=>{const same=values.every((x,j)=>x===[...presets[i].slice(1),9.81][j]);b.classList.toggle('active',same);b.setAttribute('aria-pressed',same)});
+ $('volume').innerHTML=`<bdi>1 cm³ = 10⁻⁶ m³</bdi><br><bdi>V = ${fmt(V)} m³</bdi><br>الكتلة الحجمية للجسم<br><bdi>ρs = ${fmt(m/V)} kg/m³</bdi>`;
+ $('direction').className='tag'+(lim<=0?' warn':'');$('direction').innerHTML=lim>0?'↓ سقوط · الثقل أكبر من الدافعة':lim<0?'↑ صعود · الدافعة أكبر من الثقل، والسرعة سالبة':'توازن · الدافعة تساوي الثقل، فتبقى الكرية ساكنة';
+ text('lim',fmt(lim,6)+' m/s');text('tau',fmt(tau)+' s');text('initial',fmt(a0,6)+' m/s²');text('interval','Δt = τ/2 = '+fmt(tau/2)+' s');
+ text('limitFormula',`v_lim = (m·g − ρf·V·g)/k = ${fmt(lim,6)} m/s`);
+ $('example').innerHTML=`Δt = τ/1000 = ${fmt(dt)} s<br>a(0) = (${fmt(P,7)} − ${fmt(B,7)})/${m} ≈ ${fmt(a0)} m/s²<br>v(1) ≈ 0 + (${fmt(a0)}) × ${fmt(dt)} ≈ ${fmt(curve[1])} m/s`;
+ $('steps').innerHTML=Array.from({length:6},(_,i)=>`<tr>${[i*dt,curve[i],(drive-k*curve[i])/m,k*Math.abs(curve[i])].map(v=>`<td>${fmt(v,5)}</td>`).join('')}</tr>`).join('');
+ $('accuracy').innerHTML=`عند <bdi>τ</bdi> تعطي طريقة أولر <bdi>${fmt(curve[N],6)} m/s</bdi> والحل التحليلي <bdi>${fmt(lim*(1-Math.exp(-1)),6)} m/s</bdi>. أكبر فرق مطلق على نقاط الرسم: <bdi>${fmt(error,3)} m/s</bdi>.`;
+ reset();
+}
+function pause(){playing=false;cancelAnimationFrame(frame);text('play',step===end?'▶ تكرار':step?'▶ متابعة':'▶ تشغيل')}
+function reset(){step=0;pause();render()}
+function tick(now){step=Math.min(end,step+(now-previous)*.001*parseFloat($('speed').value)/dt);previous=now;render();if(step===end)pause();else frame=requestAnimationFrame(tick)}
+$('play').onclick=()=>{if(playing)return pause();if(step===end)step=0;playing=true;previous=performance.now();text('play','Ⅱ إيقاف مؤقت');frame=requestAnimationFrame(tick)};
+$('reset').onclick=reset;$('time').oninput=()=>{step=+$('time').value;pause();render()};
+for(const id of ['dots','guides','free'])$(id).onchange=render;
+const gold='#ffcf70',mint='#58e2cc',pink='#ff9baf',blue='#69baff',ink='#e1edfc';
+function surface(id){const el=$(id),w=el.clientWidth,h=el.clientHeight,d=Math.min(devicePixelRatio||1,2),c=el.getContext('2d');if(el.width!==Math.round(w*d)||el.height!==Math.round(h*d)){el.width=Math.round(w*d);el.height=Math.round(h*d)}c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);c.lineJoin='round';return {w,h,c,
+ line(x,y,X,Y,color,width=1,dash=[]){c.beginPath();c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.moveTo(x,y);c.lineTo(X,Y);c.stroke();c.setLineDash([])},
+ dot(x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fill()},
+ label(s,x,y,color=ink,align='center',size=16,max=w){c.font=`${size}px Arial`;c.textAlign=align;c.textBaseline='middle';c.fillStyle=color;c.fillText(s,x,y,max)}
+}}
+function graph(i,v){
+ const {w,h,c,line,dot,label}=surface('plot'),free=$('free').checked,guide=$('guides').checked&&lim!==0;
+ const L=w<350?61:74,R=w-20,T=50,D=h-46,high=Math.max(lim,free?6*g*tau:0,lim===0?1:0),low=Math.min(lim,0),span=high-low;
+ const X=u=>L+(R-L)*u/6,Y=s=>T+(D-T)*(high-s)/span;
+ c.fillStyle='#57e6c812';c.fillRect(X(5),T,R-X(5),D-T);
+ label('v (m/s)',2,14,ink,'left',15);label('t (s)',R,h-9,ink,'right',15);
+ for(let j=0;j<=6;j++){const x=X(j);line(x,T,x,D,'#263b51');if(w>430||j%2===0||j===1)label(fmt(j*tau,3),x,D+16,j===1&&guide?gold:ink,'center',14,Math.min(54,(R-L)/6-2))}
+ for(let j=0;j<=4;j++){let s=low+j*span/4;line(L,Y(s),R,Y(s),'#263b51');label(fmt(s,4),L-7,Y(s),ink,'right',15,L-8)}
+ line(L,T-9,L,D,ink);line(L,Y(0),R+8,Y(0),ink);
+ if(free)line(L,Y(0),R,Y(6*g*tau),pink,2.5);
+ if(guide){line(L,Y(lim),R,Y(lim),gold,1.8,[7,5]);line(L,Y(0),X(1),Y(lim),gold,2);line(X(1),Y(0),X(1),Y(lim),gold,1.4,[4,4]);dot(X(1),Y(lim),4,gold);label('τ',X(1),h-10,gold);label('v_lim',R-3,Y(lim)-15,gold,'right');}
+ c.beginPath();c.moveTo(L,Y(0));for(let j=1;j<=end;j++)c.lineTo(X(j/N),Y(curve[j]));c.strokeStyle=mint;c.lineWidth=3;c.stroke();
+ if(guide){dot(X(1),Y(curve[N]),5,gold);label('63.2%',X(1)+8,Y(curve[N])+(lim>0?15:-15),gold,'left',15)}
+ const x=X(i/N);line(x,T,x,D,'#ffffff80',1,[3,4]);dot(x,Y(v),7,'white');dot(x,Y(v),4,'#008573');if(free)dot(x,Y(g*i*dt),4,pink);
+ if(lim)label('الانتقالي',X(2.55),12,ink,'center',16);if(lim)label('الدائم',X(5.5),10,mint,'center',16);
+}
+// Integrate the linear interpolation between successive Euler velocities.
+function position(i){const n=Math.floor(i),r=i-n;return lim*(n*dt)-tau*curve[n]+dt*(curve[n]*(.5+r)+.5*r*r*((curve[n+1]??curve[n])-curve[n]))}
+function tube(i,v,z){
+ const {w,h,c,line,dot,label}=surface('tube'),free=$('free').checked,trail=$('dots').checked;
+ const width=free?w*.66:w,x=width*.53,other=(w+width)/2,top=88,bottom=h-89,origin=lim<0?bottom:top,travel=bottom-top;
+ const gradient=c.createLinearGradient(18,0,width-5,0);['#20496a','#10304a','#0a243b','#1b4562'].forEach((s,j)=>gradient.addColorStop(j/3,s));
+ c.fillStyle=gradient;c.fillRect(19,25,width-25,h-37);c.strokeStyle='#5885a6';c.lineWidth=2;c.strokeRect(19,25,width-25,h-37);
+ for(let j=0;j<12;j++)line(20,34+j*(h-56)/11,26,34+j*(h-56)/11,'#75a5c5');
+ label('المائع',x,11,blue);line(9,origin,9,h-26,ink);line(5,h-32,9,h-26,ink);line(13,h-32,9,h-26,ink);label('z',9,h-12);label('O',9,origin-12);line(17,origin,width-5,origin,'#aac7df',1,[4,4]);
+ const last=Math.abs(position(end))||1,y=origin+travel*z/last,fy=u=>top+travel*(u/end)**2;
+ if(free){label('حر',other,11,pink);line(other,top,other,bottom,'#784055',1,[5,5]);dot(other,fy(i),9,pink);label(fmt(.5*g*(i*dt)**2,4)+' m',other,h-37,pink,'center',15,w-width-2)}
+ if(trail)for(let j=0;j<=i;j+=N/2){dot(x-12,origin+travel*position(j)/last,3.6,'#ecf8ff');if(free)dot(other-12,fy(j),3.6,pink)}
+ const ball=c.createRadialGradient(x-5,y-6,1,x,y,15);ball.addColorStop(0,'#fffbe1');ball.addColorStop(.45,'#ffd16a');ball.addColorStop(1,'#b36212');dot(x,y,15,ball);
+ function arrow(offset,force,name,color){if(!force)return;const X=x+offset,dy=force/Math.max(P,B)*45,Y=y+dy,s=Math.sign(force),a=Math.min(7,Math.abs(dy)*.55);line(X,y,X,Y,color,3);line(X-a*.65,Y-s*a,X,Y,color,3);line(X+a*.65,Y-s*a,X,Y,color,3);label(name,X,Y+s*13,color,'center',18)}
+ arrow(0,P,'P',gold);arrow(-11,-B,'Π',blue);arrow(11,-k*v,'f',mint);
+}
+function render(){const i=Math.round(step),t=i*dt,v=curve[i],z=position(i),net=drive-k*v;
+ $('time').value=i;text('clock','t = '+fmt(t,5)+' s');text('phase',!lim?'سكون':i>=5*N?'دائم تقريبًا':'انتقالي');
+ [z,v,net/m,P,B,k*Math.abs(v),net].forEach((a,j)=>text('d'+j,['z','v','a','P','Π','f','ΣFz'][j]+' = '+fmt(a,6)+' '+(['m','m/s','m/s²'][j]||'N')));
+ text('scale',$('free').checked?'سُلّمان مستقلان للمسافة لتمييز المواضع؛ قارن القيم بالمتر.':'يتكيف طول الأنبوب مع المسافة المقطوعة. الأسهم بمقياس مشترك للقوى.');
+ const reading=!lim?'المنحنى أفقي عند الصفر؛ لا يمكن قراءة ثابت الزمن من حركة ساكنة.':$('guides').checked?`تقاطع المماس مع المقارب عند <bdi>t = ${fmt(tau)} s</bdi>. على المنحنى: <bdi>v(τ) ≈ ${fmt(curve[N])} m/s</bdi>.`:'يمثّل الشريط المظلّل بداية النظام الدائم تقريبًا.';
+ if($('reading').innerHTML!==reading)$('reading').innerHTML=reading;
+ text('comparison',`v = ${fmt(v)} m/s   |   g·t = ${fmt(g*t)} m/s`);graph(i,v);tube(i,v,z)
+}
+const questions=[
+ ['كيف تتغير السرعة الحدية وثابت الزمن بزيادة اللزوجة؟',['يزدادان','ينقصان','تنقص السرعة ويزداد الزمن'],1,'ضاعف معامل الاحتكاك وحده واقرأ القيمتين.','كلا المقدارين يتناسب عكسيًا مع معامل الاحتكاك عند السقوط.'],
+ ['ماذا يحدث للسرعة الحدية إذا زادت الكتلة الحجمية للمائع؟',['تزداد','لا تتغير','تنقص'],2,'ارفع الكتلة الحجمية للمائع إلى 1200 وراقب الدافعة.','تزداد الدافعة فينقص الفرق بين الثقل والدافعة.'],
+ ['ما أثر زيادة الكتلة وحدها في ثابت الزمن؟',['يزداد','ينقص','لا يتغير'],0,'اجعل الكتلة 0.3 بالكيلوغرام وقارن ثابت الزمن.','الكتلة في بسط عبارة ثابت الزمن، ومعامل الاحتكاك ثابت.'],
+ ['أين نقرأ ثابت الزمن على محور الزمن؟',['عند نهاية الرسم','تحت تقاطع المماس والمقارب','عند نصف السرعة الحدية'],1,'فعّل المماس وغيّر الكتلة ثم اقرأ فاصلة التقاطع.','ميل المماس هو التسارع الابتدائي؛ بقسمة السرعة الحدية عليه نحصل على ثابت الزمن.'],
+ ['ما شرط النظام الدائم؟',['انعدام كل قوة','انعدام السرعة','انعدام المحصلة'],2,'حرّك شريط الزمن إلى النهاية وراقب القوى والمحصلة.','تتوازن القوى وتبقى غير معدومة. المحصلة في نهاية الرسم قريبة جدًا من الصفر.'],
+ ['أي التسارعين أكبر لحظة الترك؟',['تسارع السقوط الحر','تسارع المائع','متساويان'],0,'فعّل السقوط الحر وقارن ميلي المنحنيين عند المبدأ.','تؤثر الدافعة منذ البداية فتقلّل التسارع في المائع حتى قبل ظهور الاحتكاك.']
+];
+questions.forEach(([q,choices,correct,task,why],i)=>{const a=document.createElement('article');a.innerHTML=`<h3>${i+1}. ${q}</h3><select aria-label="${q}"><option value="">اختر توقعك</option>${choices.map((s,j)=>`<option value="${j}">${s}</option>`).join('')}</select><p hidden>${task}</p><button class="answer" disabled>إظهار الجواب</button><p class="mint" hidden></p>`;$('quiz').append(a);
+ const [sel,tip,b,out]=Array.from(a.children).slice(1);sel.onchange=()=>{b.disabled=tip.hidden=sel.value==='';out.hidden=true;b.textContent='إظهار الجواب'};b.onclick=()=>{out.hidden=!out.hidden;b.textContent=out.hidden?'إظهار الجواب':'إخفاء الجواب';out.textContent=(+sel.value===correct?'توقّع صحيح. ':'راجع توقّعك. ')+choices[correct]+': '+why}});
+document.querySelectorAll('details').forEach((el,i)=>{const b=document.createElement('button');b.textContent=['القوى','المعادلة','النظامان','ثابت الزمن وأولر','تأثير المقادير','السقوط الحر','جرّب ثم أجب','الخلاصة'][i];b.onclick=()=>{el.open=true;el.scrollIntoView()};$('nav').append(b)});
+$('back').onclick=()=>$('presets').scrollIntoView();$('about').onclick=()=>$('info').showModal();$('close').onclick=()=>$('info').close();
+preset(0);window.addEventListener('resize',render);
+</script></body></html>

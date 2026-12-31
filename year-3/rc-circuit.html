@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الدارة RC | شحن وتفريغ المكثفة</title>
+<style>
+:root{color-scheme:dark;--gold:#ffda83;--mint:#53ebd0;--line:#665537;--muted:#bdcbdb;--ink:#08121e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#162639,transparent 750px),#070e18;color:#f6f9ff;font:18px/1.7 Tahoma,Arial,sans-serif}main,header{width:min(1320px,95%);margin:auto}header,.row,nav,.tabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:21px 0;justify-content:space-between}h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,2.2vw,34px);line-height:1.4}h2{font-size:23px}h3{font-size:20px;color:var(--gold)}small,.hint{font-size:16px;color:var(--muted)}.brand{display:grid;place-items:center;border:1px solid var(--gold);border-radius:16px;width:58px;height:58px;background:#ffda830c}nav{gap:4px}a,button,select,input[type=number]{background:#1b3047;border:1px solid #405570;border-radius:10px;color:white;text-decoration:none;font:bold 17px/1.5 Tahoma,Arial;padding:8px 14px;cursor:pointer}a{background:none;border-color:transparent;padding:7px 9px}button:hover,a:hover,select:hover{border-color:var(--gold);background:#31455a}button:disabled{opacity:.48;cursor:default}button[aria-pressed=true],.gold,.gold:hover{background:var(--gold);border-color:var(--gold);color:#211900}.outline{border-color:#9f834a;color:var(--gold);background:#29271f}.start,.start:hover{background:var(--mint);color:#062721;border-color:var(--mint);min-width:110px}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #9ad4ff;outline-offset:2px}
+section{scroll-margin-top:12px;margin-bottom:26px}.panel,article,dialog{background:linear-gradient(125deg,#142236,#0e1929);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 8px 26px #0002}.lab{display:grid;grid-template-columns:39% 1fr;gap:14px}.between{justify-content:space-between}.tabs{gap:5px;background:var(--ink);padding:4px;border-radius:12px}.tabs button{flex:1;white-space:nowrap;background:transparent;border-color:transparent;color:#cfdbeb;padding:6px 13px}.tabs button[aria-pressed=true]{background:#244e54;color:var(--mint);border-color:#358a83}.tabs button[data-mode][aria-pressed=true]{background:var(--gold);color:#201703;border-color:var(--gold)}bdi,.num,output,svg,input,td,.eq{direction:ltr;unicode-bidi:isolate;font-family:Arial,sans-serif;font-variant-numeric:tabular-nums}bdi{display:inline-block}svg{display:block;width:100%;overflow:visible}svg text{fill:#e2eefa;font-weight:bold}#circuit{max-height:243px;margin:6px auto;cursor:pointer}#arm{transform-origin:200px 45px;transition:transform .28s}#circuit.dis #arm{transform:rotate(-42deg)}.field{display:grid;grid-template-columns: minmax(116px,auto) 1fr 85px 36px;align-items:center;gap:9px;margin-top:11px;font-weight:bold}input[type=range]{width:100%;margin:0;cursor:pointer;accent-color:var(--gold);min-width:0;height:28px}input[type=number]{cursor:text;min-width:0;width:100%;background:#081321;padding:6px;text-align:center;font-size:19px}input:invalid{border-color:salmon}.unit{color:var(--gold);font-size:16px}.rule{border-top:1px solid #324156;padding-top:12px;margin-top:12px}.graph{min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:10px}#plot{height:273px;touch-action:pan-y;cursor:crosshair}#plot text{font-size:15px}#methodInfo{color:#d5e0ef;font-size:16px}.methods{gap:6px}.methods button{padding:6px 12px}#time{accent-color:var(--mint);flex:1;min-width:120px}.timebox{color:var(--mint);font-size:21px;font-weight:bold}#reference{color:var(--gold)}.stats{display:grid;grid-template-columns:repeat(7,1fr);margin:14px 0;padding:14px 0;gap:10px 0}.stats div{text-align:center;border-left:1px solid #35445a}.stats div:last-child{border:0}output{display:block;font-size:clamp(20px,1.75vw,26px);font-weight:bold;color:var(--mint)}.stats div:nth-child(n+6) output{color:var(--gold)}.stats span{font-size:16px;color:#d4deea}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:center}th,td{padding:7px 12px;border-bottom:1px solid #2d4056}th{color:var(--gold)}tbody tr:nth-child(2){background:#53ebd00c;color:var(--mint)}.title{margin:26px 0 12px;border-right:4px solid var(--gold);padding-right:12px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}article p{margin:8px 0}article{min-width:0}.eq{color:var(--mint);background:#07121f;border:1px solid #36525b;border-radius:10px;padding:9px;text-align:center;font-size:19px;line-height:1.8;margin-top:9px;overflow-wrap:anywhere}.quiz button{margin:5px 0 0 6px}.yes{color:var(--mint)}.no{color:#ffac97}dialog{color:white;width:min(440px,94%)}dialog::backdrop{background:#020813cc}dialog p{margin:14px 0}#quiz{padding-bottom:30px}
+@media(max-width:1080px){.lab{grid-template-columns:42% 1fr}.field{grid-template-columns:110px 1fr 73px 30px;gap:5px;font-size:16px}.panel{padding:13px}.stats{grid-template-columns:repeat(4,1fr)}.tabs button{padding:6px 10px}.graph{gap:7px}#plot{height:248px}}
+@media(max-width:850px){.lab,.cards{grid-template-columns:1fr}.brand{display:none}.field{grid-template-columns:120px 1fr 84px 34px}header{padding:12px 0}nav{width:100%}a{font-size:16px;padding:6px}.stats{grid-template-columns:repeat(3,1fr)}#plot{height:280px}.stats div:last-child{grid-column:span 3}.tabs{flex-grow:1}.stats span{font-size:14px}}
+@media(max-width:490px){.field{grid-template-columns:1fr 76px 30px}.field input[type=range]{grid-row:2;grid-column:1/-1}.row{gap:6px}.panel,article{padding:11px}button,select{font-size:16px;padding:7px 9px}.stats{grid-template-columns:1fr 1fr}.stats div:last-child{grid-column:span 2}h2{font-size:20px}.eq{font-size:17px}.methods button{padding:6px 8px}.tabs button{padding:7px 8px}}
+[data-method]{direction:ltr}#flow{transition:opacity .08s linear}#plot text{font-variant-numeric:tabular-nums}
+</style>
+<header><div class="row"><div class="brand"><svg viewBox="0 0 60 60" fill="none" stroke="#ffda83" stroke-width="3"><path d="M7 30H25M25 14V46M35 14V46M35 30H53"/></svg></div><div><h1>الدارة <bdi>RC</bdi> · شحن وتفريغ المكثفة</h1><small>السنة الثالثة ثانوي · دراسة الظواهر الكهربائية</small></div></div>
+<nav><a href="#lab">المحاكاة</a><a href="#lesson">الدرس</a><a href="#energy">الطاقة والتأثيرات</a><a href="#quiz">جرّب ثم أجب</a><button class="outline" id="about">حول</button></nav></header>
+<main>
+<section id="lab">
+<div class="lab">
+<div class="panel">
+<div class="row between"><h2>ثنائي القطب <bdi>RC</bdi></h2><div class="tabs"><button data-mode="0">1 · الشحن</button><button data-mode="1">2 · التفريغ</button></div></div>
+<svg id="circuit" viewBox="0 0 440 242" role="button" tabindex="0" aria-label="تبديل وضع البادلة">
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path fill="#ffda83" d="M0 0L6 3 0 6Z"/></marker></defs>
+<g fill="none" stroke="#c5d6e6" stroke-width="3.5" stroke-linejoin="round">
+<path d="M60 105V45H140M60 161V214H365V147M155 85H123V214M200 45H245M325 45H365V120"/>
+<circle cx="60" cy="133" r="28" fill="#172a41"/><path d="M51 120H69M60 111V129M51 146H69"/>
+<rect x="245" y="31" width="80" height="28" rx="3" fill="#20354b" stroke="#ffda83"/>
+<path id="arm" d="M200 45H140" stroke="#ffda83" stroke-width="6" stroke-linecap="round"/>
+<g fill="#0a1726" stroke="#ffda83"><circle cx="140" cy="45" r="5"/><circle cx="155" cy="85" r="5"/><circle cx="200" cy="45" r="5"/></g>
+<path stroke="#53ebd0" stroke-width="6" d="M323 120H407M323 147H407"/>
+<g stroke="#ffda83" stroke-width="2.3" marker-end="url(#tip)"><path d="M326 16H244"/><path d="M306 166V101"/></g>
+</g>
+<g font-size="20" text-anchor="middle"><text x="21" y="139">E</text><text x="138" y="29">1</text><text x="174" y="94">2</text><text x="285" y="52">R</text><text x="221" y="21">uR</text><text x="281" y="140">uC</text><text x="423" y="140">C</text>
+<g id="charges" font-size="22"><text x="365" y="111" style="fill:#ffdb88">+ + + +</text><text x="365" y="172" style="fill:#70eaff">− − − −</text></g>
+<text x="223" y="79" style="fill:#53ebd0">i</text></g>
+<g id="flow" fill="#53ebd0" stroke="#061e25" stroke-width="1"><path id="flowTop" d="M211 35L231 45 211 55Z"/><path id="flowLow" d="M255 204L235 214 255 224Z"/></g>
+<circle cx="123" cy="214" r="5" fill="#d6e7fa"/></svg>
+<div class="row between"><span class="hint" id="state"></span><button id="defaults">القيم الأصلية</button></div>
+<div class="rule" id="inputs"></div>
+</div>
+<div class="panel graph">
+<div class="row between"><h2 id="quantity"></h2><div class="tabs num" id="tabs"></div></div>
+<svg id="plot" role="img" aria-label="منحنى التطور بدلالة الزمن"></svg>
+<div class="row methods"><strong>تعيين <bdi>τ</bdi> بيانيًا</strong><button data-method="1">المماس</button><button data-method="2">63%</button><button data-method="3">37%</button></div>
+<div id="methodInfo"></div>
+<div class="row"><button class="outline" id="save">حفظ منحنى للمقارنة</button><button id="clear" disabled>مسح المرجع</button><small id="reference"></small></div>
+<div class="rule"><div class="row"><output class="timebox" id="clock"></output><input id="time" type="range" aria-label="الزمن" min="0" max="6" step="0.001" value="0"><bdi id="end"></bdi></div>
+<div class="row between"><div class="row"><button class="start" id="play">▶ تشغيل</button><button id="reset">↺ إعادة</button></div><label>السرعة <select id="speed" dir="ltr"><option>0.25×</option><option>0.5×</option><option selected>1×</option><option>2×</option><option>4×</option></select></label></div></div>
+</div></div>
+<div id="stats" class="panel stats"></div>
+<div class="panel"><div class="row between"><h2 id="tableTitle"></h2><small>اختر سطرًا لعرض اللحظة على المنحنى</small></div>
+<div class="scroll"><table dir="ltr"><thead><tr><th>t</th><th>t (ms)</th><th>uC (V)</th><th>uR (V)</th><th>i (mA)</th><th>q (µC)</th><th>Ec (mJ)</th></tr></thead><tbody id="values"></tbody></table></div>
+<p class="hint">يمتد العرض حتى <bdi>6τ</bdi>. عند السرعة <bdi>1×</bdi> تمرّ مدة <bdi>τ</bdi> كل ثانيتين على الشاشة. عند تغيير عناصر الدارة تبقى النسبة <bdi>t/τ</bdi> ثابتة.</p></div>
+</section>
+<section id="lesson"><h2 class="title">الدرس · الشحن والتفريغ</h2><div class="cards">
+<article><h3>1 · سعة المكثفة واتفاقية الإشارات</h3><p>تتكون المكثفة من لبوسين ناقلين يفصل بينهما عازل. يحمل العلوي الشحنة <bdi>q</bdi> والسفلي <bdi>−q</bdi>. تقيس السعة الشحنة اللازمة لرفع التوتر بينهما بفولط واحد. وحدتها الفاراد.</p><div class="eq">q = C·uC &nbsp; ; &nbsp; 1 F = 1 C/V<br>1 µF = 10⁻⁶ F</div><p>نقيس <bdi>uC</bdi> من اللبوس السفلي إلى العلوي. نختار الاتجاه الموجب للتيار الاصطلاحي من القطب الموجب للمولد عبر المقاومة نحو اللبوس العلوي. سهم <bdi>uR</bdi> معاكس لهذا الاتجاه وفق اتفاقية المستقبل.</p><div class="eq">i = dq/dt = C·duC/dt</div></article>
+<article><h3>2 · الشحن في الوضع 1</h3><p>نصل المولد ذا القوة المحركة الكهربائية <bdi>E</bdi> بالمقاومة والمكثفة غير المشحونة. نطبق قانون جمع التوترات، ثم نعوض بقانون أوم وعلاقة شدة التيار:</p><div class="eq">E = uR + uC<br>uR = R·i &nbsp; ⇒ &nbsp; E = R·i + uC<br>E = R·C·duC/dt + uC</div><p>بوضع <bdi>τ = RC</bdi> نحصل على المعادلة التفاضلية وحلها بشرط البداية:</p><div class="eq">τ·duC/dt + uC = E &nbsp; ; &nbsp; uC(0) = 0<br>uC(t) = E(1 − exp(−t/τ))<br>i(t) = (E/R)·exp(−t/τ)<br>q(t) = C·E(1 − exp(−t/τ))</div></article>
+<article><h3>3 · التفريغ في الوضع 2</h3><p>نبدأ بمكثفة مشحونة تحت التوتر <bdi>E</bdi>. تعزل البادلة المولد وتغلق الدارة عبر المقاومة. نحتفظ بالاتجاه المرجعي نفسه:</p><div class="eq">uR + uC = 0 &nbsp; ⇒ &nbsp; R·i + uC = 0<br>τ·duC/dt + uC = 0 &nbsp; ; &nbsp; uC(0) = E<br>uC(t) = E·exp(−t/τ)<br>i(t) = −(E/R)·exp(−t/τ)<br>q(t) = C·E·exp(−t/τ)</div><p>تتناقص الشحنة فتكون شدة التيار سالبة؛ التيار الفعلي عكس الاتجاه المختار، كما تبيّن الأسهم المتحركة في الدارة. في التفريغ لا ينعدم <bdi>i</bdi> و<bdi>uC</bdi> نظريًا إلا عند <bdi>t → ∞</bdi>.</p></article>
+<article><h3>4 · ثابت الزمن والنظامان</h3><p>يحدد ثابت الزمن سرعة التطور خلال النظام الانتقالي. كلما زاد طال بلوغ النظام الدائم. وحدته الثانية:</p><div class="eq">τ = R·C &nbsp; ; &nbsp; Ω·F = (V/A)·(A·s/V) = s</div><p>مماس منحنى <bdi>uC</bdi> عند البداية ميله <bdi>+E/τ</bdi> في الشحن و<bdi>−E/τ</bdi> في التفريغ. يقطع المستقيم المقارب عند <bdi>t = τ</bdi>.</p><div class="eq">1 − e⁻¹ ≈ 0.632 &nbsp; ; &nbsp; e⁻¹ ≈ 0.368</div><p>بعد نحو <bdi>5τ</bdi> يبقى أقل من <bdi>0.7%</bdi> من الفرق الابتدائي عن القيمة الحدية، فنعدّ النظام الدائم محققًا عمليًا.</p><a class="outline" href="#lab">طبّق الطرق الثلاث ↑</a></article>
+</div></section>
+<section id="energy"><h2 class="title">الطاقة والتأثيرات</h2><div class="cards">
+<article><h3>5 · الطاقة المخزنة في المكثفة</h3><div class="eq">Ec = (1/2)·C·uC² = q²/(2C)<br>Ec,max = (1/2)·C·E²</div><p>تزداد الطاقة أثناء الشحن مع مربع التوتر. في التفريغ تتناقص وفق <bdi>Ec,max·exp(−2t/τ)</bdi> وتتحول إلى حرارة في المقاومة بمفعول جول.</p><p><strong>إثراء:</strong> يقدم المولد خلال الشحن الكامل طاقة <bdi>C·E²</bdi>، يُخزّن نصفها ويُبدّد النصف الآخر في المقاومة مهما كانت قيمتها الموجبة.</p></article>
+<article><h3>6 · غيّر عاملًا واحدًا</h3><p>احفظ منحنى للمقارنة ثم ثبّت عاملين وغيّر الثالث. زيادة <bdi>R</bdi> أو <bdi>C</bdi> تزيد <bdi>τ</bdi> فتطيل الشحن والتفريغ.</p><p><bdi>R ↑</bdi> تنقص <bdi>Imax = E/R</bdi> ويبقى توتر نهاية الشحن و<bdi>Qmax = C·E</bdi> ثابتين.</p><p><bdi>C ↑</bdi> تزداد الشحنة والطاقة القصويان دون تغير توتر نهاية الشحن أو شدة التيار الابتدائية.</p><p><bdi>E ↑</bdi> يزداد توتر نهاية الشحن و<bdi>Imax</bdi> و<bdi>Qmax</bdi> والطاقة القصوى، ويبقى ثابت الزمن دون تغير.</p></article>
+<article><h3>7 · مثال محلول</h3><div class="eq">E = 12 V &nbsp; R = 1000 Ω &nbsp; C = 50 µF<br>τ = 1000 × 50 × 10⁻⁶ s = 0.05 s = 50 ms<br>Imax = 12/1000 A = 12 mA<br>Qmax = 50 × 12 µC = 600 µC<br>Ec,max = 0.5 × 50 × 12² µJ = 3.6 mJ</div><p>عند <bdi>t = τ</bdi> في الشحن <bdi>uC ≈ 7.59 V</bdi> وفي التفريغ <bdi>uC ≈ 4.41 V</bdi>.</p><button id="example" class="outline">اعرض المثال عند <bdi>τ</bdi></button></article>
+<article><h3>8 · نتائج التجربة الحالية</h3><p>قارن القيم القصوى المحسوبة مع المثال. نأخذ القيمة المطلقة لشدة التيار وتوتر المقاومة عند التفريغ.</p><div class="eq" id="limits"></div></article>
+</div></section>
+<section id="quiz"><h2 class="title">جرّب ثم أجب</h2><div class="cards quiz" id="questions"></div></section>
+</main>
+<dialog id="info"><h2>الدارة <bdi>RC</bdi> شحن وتفريغ المكثفة</h2><p>النسخة <bdi>1.0</bdi></p><p>المطور: الأستاذ محمد قادري</p><p>الإيميل للتواصل: kadri68@gmail.com</p><button class="gold" id="closeInfo">إغلاق</button></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), all=s=>Array.from(document.querySelectorAll(s));
+const names=['توتر المكثفة','شدة التيار','توتر المقاومة','الشحنة','الطاقة'],symbols=['uC','i','uR','q','Ec'],units=['V','mA','V','µC','mJ'];
+const fields=[['E','توتر المولد','V',1,24,12],['R','المقاومة','Ω',100,10000,1000],['C','سعة المكثفة','µF',1,500,50]];
+let mode=0,k=0,x=0,method=0,ref=null,p,playing=false,last=0,frame=0,geo;
+const fmt=n=>n===0?'0':Math.abs(n)<0.01?String(+n.toPrecision(3)):String(+n.toFixed(2));
+const ltr=s=>'<bdi>'+s+'</bdi>';
+function params(E,R,C,d){return {E:E,R:R,C:C,d:d,tau:R*C/1000}}
+// الزمن بالميلي ثانية والسعة بالميكروفاراد
+function sample(a,z){
+ const f=Math.exp(-z),v=a.E*(a.d?f:1-f),r=(a.d?-1:1)*a.E*f;
+ return [v,1000*r/a.R,r,a.C*v,a.C*v*v/2000];
+}
+fields.forEach(function(f){
+ const id=f[0],attr=' min="'+f[3]+'" max="'+f[4]+'" value="'+f[5]+'"';
+ $('inputs').insertAdjacentHTML('beforeend','<div class="field"><label for="'+id+'">'+f[1]+' '+ltr(id)+'</label><input aria-label="'+f[1]+'" id="s'+id+'" type="range"'+attr+'><input type="number" id="'+id+'"'+attr+'><bdi class="unit">'+f[2]+'</bdi></div>');
+ const n=$(id),s=$('s'+id);
+ s.oninput=()=>{n.value=s.value;refresh()};
+ n.oninput=()=>{if(n.validity.valid&&n.value!==''){s.value=n.value;refresh()}};
+ n.onchange=n.onblur=()=>{n.value=s.value};
+});
+$('tabs').innerHTML=symbols.map((s,j)=>'<button title="'+names[j]+'">'+s+'</button>').join('');
+$('stats').innerHTML=names.concat(['ثابت الزمن','نسبة الشحن']).map((s,j)=>'<div><span>'+s+' '+ltr(symbols[j]|| (j===5?'τ':''))+'</span><output id="o'+j+'"></output></div>').join('');
+function press(b,on){b.setAttribute('aria-pressed',String(on))}
+function refresh(){
+ p=params(+$('sE').value,+$('sR').value,+$('sC').value,mode);
+ all('[data-mode]').forEach((b,j)=>press(b,j===mode));
+ all('#tabs button').forEach((b,j)=>press(b,j===k));
+ all('[data-method]').forEach((b,j)=>press(b,j+1===method));
+ $('circuit').classList.toggle('dis',!!mode);
+ $('flowTop').setAttribute('transform',mode?'rotate(180 221 45)':'');
+ $('flowLow').setAttribute('transform',mode?'rotate(180 245 214)':'');
+ $('quantity').textContent=names[k];$('end').textContent=fmt(6*p.tau)+' ms';
+ $('tableTitle').textContent='جدول القيم · '+(mode?'التفريغ':'الشحن');
+ $('values').innerHTML=[0,1,2,3,5].map(j=>'<tr style="cursor:pointer" data-step="'+j+'"><td><button>'+(j===0?'0':j===1?'τ':j+'τ')+'</button></td>'+[j*p.tau].concat(sample(p,j)).map(v=>'<td>'+fmt(v)+'</td>').join('')+'</tr>').join('');
+ all('[data-step]').forEach(b=>b.onclick=()=>seek(+b.dataset.step));
+ $('limits').innerHTML='τ = '+fmt(p.tau)+' ms<br>uC,max = |uR|max = '+p.E+' V<br>Imax = '+fmt(p.E*1000/p.R)+' mA<br>Qmax = '+fmt(p.E*p.C)+' µC<br>Ec,max = '+fmt(p.C*p.E*p.E/2000)+' mJ';
+ $('clear').disabled=!ref;
+ $('reference').innerHTML=ref?'┄ '+(ref.d?'تفريغ ':'شحن ')+ltr(ref.E+' V · '+ref.R+' Ω · '+ref.C+' µF · τ = '+fmt(ref.tau)+' ms'):'';
+ const desc=['اختر طريقة لإظهار المساقط على منحنى '+ltr('uC')+'، أو انقر الرسم لتغيير الزمن.',mode?'يقطع المماس محور الأزمنة':'يقطع المماس المستقيم '+ltr('uC = '+p.E+' V'),'الشحن: '+ltr('uC(τ) ≈ 0.632 E ≈ '+fmt(sample(p,1)[0])+' V'),'التفريغ: '+ltr('uC(τ) ≈ 0.368 E ≈ '+fmt(sample(p,1)[0])+' V')];
+ $('methodInfo').innerHTML=desc[method]+(method?' عند '+ltr('τ = '+fmt(p.tau)+' ms'):'');
+ draw();live();
+}
+function draw(){
+ const svg=$('plot'),W=Math.max(290,svg.clientWidth),H=svg.clientHeight||270,L=64,B=H-50,A=32,D=W-L-21;
+ const peak=a=>sample(a,a.d?0:Infinity)[k],start=a=>sample(a,0)[k];
+ const top=Math.max(0,peak(p),start(p),ref?peak(ref):0,ref?start(ref):0),low=Math.min(0,start(p),ref?start(ref):0);
+ const X=z=>L+D*z/6,Y=v=>B-(B-A)*(v-low)/(top-low);
+ geo={X:X,Y:Y,L:L,D:D,W:W};
+ const mint='#53ebd0',gold='#ffda83',pink='#ff97be',grid='#304157';
+ let out='';
+ function line(a,b,c,d,color,w,dash){out+='<path d="M'+a+' '+b+'L'+c+' '+d+'" stroke="'+color+'" stroke-width="'+(w||1)+'" stroke-dasharray="'+(dash||'none')+'"/>'}
+ function text(a,b,s,color,anchor){out+='<text x="'+a+'" y="'+b+'" text-anchor="'+(anchor||'middle')+'" style="fill:'+(color||'#bfcdde')+'">'+s+'</text>'}
+ function dot(a,b,c){out+='<circle cx="'+a+'" cy="'+b+'" r="4.5" fill="'+c+'"/>'}
+ for(let j=0;j<=4;j++){
+  const v=low+(top-low)*j/4;line(L,Y(v),X(6),Y(v),grid);text(L-7,Y(v)+5,fmt(v),null,'end');
+ }
+ for(let j=0;j<=6;j++){
+  line(X(j),A,X(j),B,grid);text(X(j),B+21,j===0?'0':j===1?'τ':j+'τ',j===1?gold:null);
+  if(j<6&&(W>600||j===1))text(X(j),B+41,fmt(j*p.tau),j===1?gold:null);
+ }
+ line(L,A-6,L,B,'#97aac1',1.5);line(L,Y(0),X(6),Y(0),'#97aac1',1.5);
+ text(3,17,symbols[k]+' ('+units[k]+')',mint,'start');text(W-2,B+41,'t (ms)',null,'end');
+ const lim=mode||k===1||k===2?0:peak(p);
+ line(L,Y(lim),X(6),Y(lim),'#b8cbe4',1.6,'7 5');
+ function curve(a,color,dash){
+  let path='';for(let j=0;j<=360;j++){const z=j/60;path+=(j?'L':'M')+X(z).toFixed(2)+' '+Y(sample(a,z*p.tau/a.tau)[k]).toFixed(2)}
+  out+='<path d="'+path+'" fill="none" stroke="'+color+'" stroke-width="3" stroke-dasharray="'+dash+'"/>';
+ }
+ curve(p,mint,'none');if(ref)curve(ref,gold,'8 6');
+ if(method){
+  const val=method===1?lim:sample(p,1)[0],y=Y(val);
+  if(method===1)line(L,Y(start(p)),X(1),y,pink,2.6);
+  else {line(L,y,X(1),y,pink,2,'5 3');text(X(1)+8,y-8,fmt(val)+' V',pink,'start')}
+  line(X(1),A,X(1),B,pink,1.8,'5 4');dot(X(1),y,pink);
+ }
+ svg.innerHTML=out+'<path id="guide" stroke="#53ebd0" stroke-dasharray="3 4"/><circle id="point" r="6" fill="#53ebd0" stroke="white" stroke-width="2"/>';
+}
+function live(){
+ const v=sample(p,x),fraction=v[0]/p.E;
+ $('time').value=x;$('clock').textContent='t = '+fmt(x*p.tau)+' ms';
+ v.forEach((a,j)=>$('o'+j).textContent=fmt(a)+' '+units[j]);
+ $('o5').textContent=fmt(p.tau)+' ms';$('o6').textContent=fmt(100*fraction)+' %';
+ $('state').textContent=(x>=5?'النظام الدائم عمليًا':'النظام الانتقالي')+' · '+(mode?'تفريغ':'شحن');
+ $('charges').style.opacity=fraction;$('flow').style.opacity=Math.exp(-x);
+ const a=geo.X(x),b=geo.Y(v[k]);$('point').setAttribute('cx',a);$('point').setAttribute('cy',b);
+ $('guide').setAttribute('d','M'+a+' '+geo.Y(0)+'V'+b+'H'+geo.L);
+}
+function stop(){cancelAnimationFrame(frame);playing=false;$('play').textContent='▶ تشغيل'}
+function seek(z){stop();x=Math.max(0,Math.min(6,z));live()}
+function tick(now){if(!playing)return;x=Math.min(6,x+Math.max(0,now-last)*parseFloat($('speed').value)/2000);last=now;live();if(x>=6)stop();else frame=requestAnimationFrame(tick)}
+$('play').onclick=()=>{if(playing)return stop();if(x>=6)x=0;playing=true;last=performance.now();$('play').textContent='Ⅱ إيقاف مؤقت';frame=requestAnimationFrame(tick)};
+$('time').oninput=()=>seek(+$('time').value);$('reset').onclick=()=>seek(0);
+$('plot').onclick=e=>seek(6*(e.clientX-$('plot').getBoundingClientRect().left-geo.L)/geo.D);
+function change(d){stop();x=0;mode=d;if(method>1)method=0;refresh()}
+all('[data-mode]').forEach((b,j)=>b.onclick=()=>change(j));
+$('circuit').onclick=()=>change(1-mode);$('circuit').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();change(1-mode)}};
+all('#tabs button').forEach((b,j)=>b.onclick=()=>{k=j;if(j)method=0;refresh()});
+all('[data-method]').forEach((b,j)=>b.onclick=()=>{method=method===j+1?0:j+1;k=0;if(method>1&&mode!==method-2){stop();mode=method-2;x=0}refresh()});
+$('save').onclick=()=>{ref=p;refresh()};$('clear').onclick=()=>{ref=null;refresh()};
+function defaults(){fields.forEach(f=>$(f[0]).value=$('s'+f[0]).value=f[5]);k=method=0;ref=null;change(0)}
+$('defaults').onclick=defaults;$('example').onclick=()=>{defaults();seek(1);$('lab').scrollIntoView()};
+$('about').onclick=()=>{stop();$('info').showModal()};$('closeInfo').onclick=()=>$('info').close();
+const quiz=[
+ ['احفظ منحنى الشحن وضاعف '+ltr('R')+' فقط. كيف يتغير ثابت الزمن؟',['ينقص للنصف','يتضاعف','يبقى ثابتًا'],1,'لأن '+ltr('τ = RC')+'، فتتضاعف مدة الوصول إلى النسبة نفسها.'],
+ ['ضع البادلة على التفريغ. ما إشارة '+ltr('i(0)')+'؟',['سالبة','موجبة','صفر'],0,'التيار الفعلي يعاكس الاتجاه المختار، لذلك '+ltr('i(0) = −E/R')+'.'],
+ ['اضبط '+ltr('R = 2000 Ω')+' و'+ltr('C = 100 µF')+'. ما ثابت الزمن؟',['20 ms','2 ms','200 ms'],2,ltr('2000 × 100 × 10⁻⁶ s = 0.2 s = 200 ms')],
+ ['أعد القيم الأصلية واختر الشحن. ما توتر المكثفة عند '+ltr('t = τ')+'؟',['4.41 V','7.59 V','12 V'],1,ltr('12(1 − e⁻¹) ≈ 7.59 V')],
+ ['ضاعف سعة المكثفة وحدها. ماذا يحدث للطاقة القصوى؟',['تتضاعف','تصبح أربعة أمثال','تبقى ثابتة'],0,'تتناسب طرديًا مع السعة عند ثبات التوتر: '+ltr('Ec,max = C·E²/2')+'.'],
+ ['ضاعف '+ltr('E')+' فقط وقارن المنحنيين. أي مقدار يبقى ثابتًا؟',['Imax','Qmax','τ'],2,'تتغير القيم القصوى بينما يعتمد ثابت الزمن على المقاومة والسعة فقط.']
+];
+quiz.forEach((q,j)=>{
+ const card=document.createElement('article');card.innerHTML='<h3>'+(j+1)+' · '+q[0]+'</h3>'+q[1].map(a=>'<button>'+ltr(a)+'</button>').join('')+'<p aria-live="polite"></p>';
+ $('questions').appendChild(card);const opts=Array.from(card.querySelectorAll('button')),msg=card.lastElementChild;
+ opts.forEach((b,h)=>b.onclick=()=>{opts.forEach(o=>press(o,o===b));const ok=h===q[2];msg.className=ok?'yes':'no';msg.innerHTML=(ok?'صحيح. ':'راجع اختيارك. ')+q[3]});
+});
+window.onresize=()=>{draw();live()};refresh();
+</script>
+</html>

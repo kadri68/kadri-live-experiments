@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ar-DZ" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المتابعة الزمنية للتحولات الكيميائية | قادري برو</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;scroll-padding-top:85px}body{margin:0;background:radial-gradient(ellipse at top right,#143439,transparent 780px),#080f17;color:#f5f7fc;font:21px/1.8 Tahoma,Arial,sans-serif;--gold:#ffda83;--mint:#53e8c1;--edge:#846d40;--dim:#c5d2df}main,header,nav div,footer{width:min(1280px,94%);margin:auto}header,.row,.spread,nav div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.spread{justify-content:space-between}header{padding:18px 0}.logo{font-size:25px;font-weight:bold;color:var(--gold)}.logo svg{width:46px;vertical-align:middle;margin-left:8px}h1,h2,h3,p{margin:0 0 .55em}h1{font-size:clamp(30px,4vw,51px);line-height:1.4}h2{font-size:clamp(26px,3vw,34px);color:var(--gold)}h3{font-size:24px;color:var(--mint)}.intro{padding:24px 0 14px}.dim,small{color:var(--dim);font-size:20px}a{color:var(--gold);text-decoration:none}button,input{font:inherit}button,nav a,footer a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:6px 17px;border-radius:12px;color:white;background:#22354c;border:1px solid #526887;cursor:pointer;font-weight:bold}button:hover,nav a:hover,footer a:hover{filter:brightness(1.22);border-color:var(--gold)}:focus-visible{outline:3px solid white;outline-offset:3px}.primary,nav a.active{background:var(--gold);color:#171e29;border-color:var(--gold)}.go{background:var(--mint);color:#092624}.pause{background:#834049}nav{position:sticky;top:0;z-index:5;background:#09121bf7;border-block:1px solid #56492f}nav div{flex-wrap:nowrap;overflow:auto;gap:5px;padding:8px 0;scrollbar-width:thin}nav a{white-space:nowrap;background:none;border-color:transparent;padding:4px 14px;font-size:20px}section{padding:30px 0 10px}.box,dialog{border:1px solid var(--edge);border-radius:20px;padding:clamp(15px,2vw,26px);background:#111e2c;box-shadow:0 12px 34px #0002;min-width:0}dialog{width:min(92%,520px);color:white}dialog::backdrop{background:#020509cf}.grid,.lab,.stats{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}.lab{grid-template-columns:minmax(300px,1fr) minmax(0,2.2fr)}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:15px 0}.stat,.note,.formula{background:#091521;border-radius:12px;padding:12px}.stat{text-align:center;font-size:19px;color:var(--dim)}.stat b{display:block;color:var(--mint);font-size:23px}.formula{text-align:center;color:var(--gold);font-size:23px;margin:12px 0;overflow:auto}.note{border-inline-start:4px solid var(--gold);margin:16px 0}.eq{font-size:clamp(17px,3.3vw,31px);font-weight:bold;padding:12px 4px}.chem{color:var(--mint)}[dir=ltr]{unicode-bidi:isolate;font-family:Arial,sans-serif;font-variant-numeric:tabular-nums}sup,sub{font-size:.7em;line-height:0}output,strong{color:var(--gold)}input[type=range]{width:100%;margin:2px 0 10px;height:34px;accent-color:var(--mint);cursor:pointer;direction:ltr}input[type=checkbox]{width:30px;height:30px;accent-color:var(--mint);cursor:pointer}.switch{display:flex;align-items:center;gap:12px;cursor:pointer;min-height:52px}.controls{background:linear-gradient(150deg,#192938,#101b28)}.controls button{width:100%;margin-top:12px}#plot{display:block;width:100%;background:#08131f;border-radius:14px;direction:ltr}#plot text{font:18px Arial;fill:#d6e5f3}.legend{justify-content:center;font-size:19px;margin:8px 0}.legend span:before{content:'';display:inline-block;width:22px;border-top:4px solid currentColor;vertical-align:middle;margin-left:6px}.legend span:last-child:before{border-top-style:dashed}.play{justify-content:center}.play button{flex:1;padding-inline:8px;white-space:nowrap}.readings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}.readings div{padding:10px;background:#192c3e;border-radius:12px;text-align:center}.readings b{display:block;color:var(--mint);overflow-wrap:anywhere}.wide{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:center}th,td{padding:10px;border:1px solid #4a5969}th{color:var(--gold);background:#0a1623}li{margin:6px 0}ol,ul{padding-inline-start:1.4em}.timeline{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.timeline div{flex:1 1 180px;border-top:4px solid var(--mint);padding:10px;background:#132736}.timeline div:nth-child(n+2){border-color:var(--gold)}.timeline b{display:block}.question{margin:14px 0}.question button{font-weight:normal}.question button[aria-pressed=true]{background:#375784;border-color:white}.feedback{margin-top:12px}.ok{color:var(--mint)}.bad{color:#ffaf9e}input[type=number]{background:#08131f;color:white;border:1px solid #7e98ad;padding:8px;width:145px;border-radius:10px}footer{padding:30px 0 60px;text-align:center}details summary{cursor:pointer;color:var(--gold);font-weight:bold}details[open] summary{margin-bottom:12px}.gap{margin-top:16px}
+@media(max-width:990px){.lab,.three{grid-template-columns:1fr}.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}.controls h3,.controls small{grid-column:1/-1}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){body{font-size:20px}.grid,.controls,.readings{grid-template-columns:1fr}.stat{padding:8px 2px;font-size:17px}.stat b{font-size:19px}.box{padding:14px}.plotbox{padding:8px}.formula{font-size:19px}.eq{font-size:clamp(15px,4.6vw,23px)}.play{gap:5px}.play button{font-size:18px}.logo{font-size:22px}.legend{font-size:16px;gap:7px}.intro{padding-top:5px}.spread{gap:6px}nav a{padding-inline:10px}.question button{width:100%}#plot text{font-size:23px}}
+</style>
+</head>
+<body id="top">
+<header><div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"><path d="M16 5h16M20 5v14L7 38q-2 5 5 5h24q7 0 5-5L28 19V5"/><path stroke="#53e8c1" d="M14 30q5-4 10 0t10 0M20 36h8"/></svg>قادري برو</div><button id="about">ⓘ حول</button></header>
+<dialog id="info" aria-labelledby="aboutTitle"><h2 id="aboutTitle">حول التجربة</h2><p>النسخة: 1.0</p><p>المطور: الأستاذ محمد قادري</p><p>الإيميل للتواصل: kadri68@gmail.com</p><button class="primary" id="close">إغلاق</button></dialog>
+<nav aria-label="أقسام الصفحة"><div><a href="#lab" class="active">المحاكاة</a><a href="#types">التحولات</a><a href="#methods">طرق المتابعة</a><a href="#advance">جدول التقدم</a><a href="#rate">السرعة والزمن</a><a href="#factors">العوامل الحركية</a><a href="#quiz">جرّب ثم أجب</a></div></nav>
+<main>
+<div class="intro"><div class="dim">السنة الثالثة ثانوي · الوحدة 1 · المتابعة الزمنية لتحول كيميائي في وسط مائي</div><h1>المتابعة الزمنية للتحولات الكيميائية</h1>كيف نعرف أن التحول يتباطأ؟ حرّك نقطة التماس وراقب تغيّر ميل المماس.</div>
+<section id="lab"><h2>مختبر المتابعة الزمنية</h2>
+<div>أكسدة شوارد اليوديد بشوارد البيروكسوثنائي الكبريتات</div>
+<div class="formula eq" dir="ltr">S<sub>2</sub>O<sub>8</sub><sup>2−</sup> + 2I<sup>−</sup> → 2SO<sub>4</sub><sup>2−</sup> + <span class="chem">I<sub>2</sub></span></div>
+<div class="stats">
+<div class="stat">التقدم الأعظمي<b dir="ltr" id="max"></b></div><div class="stat">ثابت السرعة الظاهري<b dir="ltr" id="k"></b></div><div class="stat">زمن نصف التفاعل<b dir="ltr" id="half"></b></div><div class="stat">السرعة الابتدائية<b dir="ltr" id="initial"></b><span dir="ltr">mol·L⁻¹·s⁻¹</span></div></div>
+<div class="lab">
+<div class="box controls"><h3>شروط التجربة</h3>
+<div><label class="spread" for="temp">درجة الحرارة <output id="T" dir="ltr"></output></label><input type="range" id="temp" min="15" max="45" value="25"></div>
+<div><label class="spread" for="conc">التركيز الابتدائي <output id="C" dir="ltr"></output></label><input type="range" id="conc" min="10" max="30" value="20"><small>لشوارد البيروكسوثنائي الكبريتات في المزيج المرجعي.</small></div>
+<div><label class="spread" for="vol">حجم الوسط <output id="V" dir="ltr"></output></label><input type="range" id="vol" min="50" max="250" step="5" value="100"></div>
+<div><label class="switch"><input type="checkbox" id="cat" role="switch"> إضافة الوسيط</label><small>يضاعف <span dir="ltr">k</span> دون تغيير <span dir="ltr">x<sub>max</sub></span>.</small></div>
+<small>نغيّر الحجم هنا في حساب السرعة الحجمية وحدها مع تثبيت منحنى التقدم، لعزل أثر القسمة على الحجم.</small>
+<button id="defaults">استرجاع الشروط الابتدائية</button></div>
+<div class="box plotbox">
+<div class="row legend"><span style="color:#53e8c1">تقدم التفاعل</span><span style="color:#ffda83">المماس</span><span style="color:#c4a7ff">نصف التقدم</span></div>
+<svg id="plot" dir="ltr" viewBox="0 0 720 400" role="img" aria-label="منحنى تقدم التفاعل بالمليمول بدلالة الزمن بالثانية مع المماس ونقطة نصف التقدم">
+<defs><clipPath id="window"><rect x="64" y="42" width="620" height="300"/></clipPath><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#53e8c1" stop-opacity=".18"/><stop offset="1" stop-color="#53e8c1" stop-opacity=".01"/></linearGradient></defs>
+<g id="ticks"></g><path d="M64 42V342H684" stroke="#becddc" stroke-width="2" fill="none"/><text x="15" y="28">x (mmol)</text><text x="688" y="393" text-anchor="end">t (s)</text>
+<g clip-path="url(#window)" fill="none"><path id="area" fill="url(#wash)"/><path id="ceiling" stroke="#dadfe8" stroke-dasharray="8 6" stroke-width="2"/><path id="midline" stroke="#c4a7ff" stroke-dasharray="6 5" stroke-width="3"/><path id="curve" stroke="#53e8c1" stroke-width="5"/><path id="guide" stroke="#ffda83" stroke-dasharray="4 5"/><path id="tangent" stroke="#ffda83" stroke-width="3.5"/></g>
+<circle id="mid" r="8" fill="#c4a7ff" stroke="#08131f" stroke-width="2"/><text id="halfLabel" style="fill:#d6bfff">t½</text><circle id="dot" r="8" fill="#ffda83" stroke="#08131f" stroke-width="2"/>
+</svg>
+<div class="spread"><label for="time">لحظة التماس <output id="timeValue" dir="ltr"></output></label><button id="fifty">عند <span dir="ltr">50 s</span></button></div>
+<input type="range" id="time" min="0" max="240" step="0.1" value="0">
+<div class="row play"><button id="play" class="go">▶ تشغيل</button><button id="pause" class="pause">Ⅱ إيقاف</button><button id="reset">↺ إعادة</button></div>
+<div class="readings"><div>تقدم التفاعل<b dir="ltr" id="x"></b></div><div>ميل المماس<b dir="ltr" id="slope"></b></div></div>
+<div class="formula" dir="ltr" id="speed"></div><small>العرض مسرّع: كل ثانية عرض تمثل <span dir="ltr">10 s</span> من التجربة. الخط الأبيض المتقطع يحدد التقدم الأعظمي.</small>
+</div></div>
+<div class="note">نموذج تقريبي تعليمي، والمنحنيات التجريبية الحقيقية تعيَّن بالقياس. يتشكل ثنائي اليود تدريجيًا، فيزداد لون المحلول البني شدة، ويمكن تتبع كميته بالمعايرة.
+<div class="formula" dir="ltr">x(t) = x<sub>max</sub> · (1 − e<sup>−k·t</sup>)</div>
+<details><summary>كيف تُحسب القيم؟</summary>نختار ثابت سرعة ظاهريًا يتغير مع درجة الحرارة ووجود الوسيط. نفترض للتوضيح تضاعفه لكل زيادة قدرها <span dir="ltr">10 °C</span>، ونأخذ <span dir="ltr">f = 2</span> بوجود الوسيط و<span dir="ltr">f = 1</span> بغيابه.
+<div class="formula" dir="ltr">k = 0.020 × 2<sup>(T − 25)/10</sup> × f &nbsp; (s⁻¹)</div>
+نضرب التركيز المختار في الحجم المرجعي <span dir="ltr">0.100 L</span> لحساب التقدم الأعظمي. نثبّت <span dir="ltr">k</span> عند تغيير هذا التركيز لإظهار أثر كمية المتفاعل المحد وحدها. تغيير الحجم في تجربة حقيقية قد يغيّر التراكيز أيضًا.
+<div class="formula" dir="ltr">dx/dt = x<sub>max</sub> · k · e<sup>−k·t</sup><br>v(t) = (1/V) · (dx/dt)<br>t<sub>1/2</sub> = ln(2)/k</div></details></div>
+</section>
+<section id="types"><h2>هل يمكن متابعة التحول بالوسائل العادية؟</h2><div class="grid"><article class="box"><h3>تحولات سريعة</h3>تحدث في مدة قصيرة جدًا فلا يمكن متابعة تطورها زمنيًا بالوسائل العادية. مثال: تفاعل حمض مع أساس، وتشكّل راسب كلور الفضة عند مزج محلولي نترات الفضة وكلور الصوديوم.</article><article class="box"><h3>تحولات بطيئة</h3>تستغرق مدة تسمح بالمتابعة الزمنية بالوسائل العادية. منها أكسدة شوارد اليوديد بشوارد البيروكسوثنائي الكبريتات، وتفكك الماء الأكسجيني، وتخمر السكر وصدأ الحديد.</article></div>
+<div class="timeline"><div><b>أجزاء من الثانية</b>تشكل راسب</div><div><b>ثوانٍ إلى دقائق</b>ظهور ثنائي اليود</div><div><b>ساعات إلى أيام</b>تخمر السكر</div><div><b>أيام إلى أشهر</b>صدأ الحديد</div></div><p class="dim">سلم زمني تقريبي؛ تختلف المدد باختلاف شروط التجربة.</p></section>
+<section id="methods"><h2>طرق المتابعة الزمنية</h2><p>يتعلق اختيار الطريقة بطبيعة التحول والأنواع الكيميائية الموجودة. نختار كمية قابلة للقياس يمكن ربطها بتقدم التفاعل.</p><div class="grid three">
+<article class="box"><h3>قياس الناقلية</h3><p>تتعلق الناقلية بطبيعة الشوارد وتراكيزها. نقيس الناقلية <span dir="ltr">G (S)</span> باستمرار دون أخذ عينات عندما يتغير التركيب الشاردي للوسط.</p><p><strong>مثال:</strong> تفاعل المغنزيوم مع حمض كلور الماء؛ تختفي تدريجيًا الشاردة <span dir="ltr">H<sub>3</sub>O<sup>+</sup></span> وتظهر الشاردة <span dir="ltr">Mg<sup>2+</sup></span>.</p><strong>الحدود:</strong> يلزم تغير محسوس في الناقلية وضبط درجة الحرارة.</article>
+<article class="box"><h3>المعايرة</h3><p>نأخذ عينات متساوية الحجم في لحظات معلومة ونوقف التحول فيها فورًا عمليًا بالتبريد أو التمديد بالماء البارد، ثم نعاير أحد الأنواع ونقيس حجم المحلول المعايِر عند التكافؤ.</p><p><strong>مثال:</strong> معايرة ثنائي اليود المتشكل بمحلول ثيوكبريتات الصوديوم.</p><strong>الحدود:</strong> قياسات متقطعة؛ يتطلب الأمر أخذ العينات بسرعة وتفاعل معايرة سريعًا وتامًا ووحيدًا.</article>
+<article class="box"><h3>الضغط أو حجم الغاز</h3><p>عند تشكل غاز أو استهلاكه نقيس الضغط عند ثبات الحجم، أو حجم الغاز عند ثبات الضغط، مع تثبيت درجة الحرارة.</p><p><strong>مثال:</strong> انطلاق ثنائي أكسيد الكربون من تفاعل كربونات الكالسيوم مع حمض كلور الماء، أو ثنائي الأكسجين من تفكك الماء الأكسجيني.</p><strong>الحدود:</strong> التسرب أو ذوبان جزء من الغاز يؤثر في القياس.</article></div></section>
+<section id="advance"><h2>من جدول التقدم إلى المنحنى</h2><div class="box"><p>تقدم التفاعل <span dir="ltr">x(t)</span> كمية بالمول تصف تطور التحول. نحسب تغير كمية مادة كل نوع بضرب التقدم في معامله في المعادلة، مع إشارة سالبة للمتفاعلات وموجبة للنواتج.</p>
+<p>في الشروط الابتدائية للمحاكاة نمزج كميتين قدرهما <span dir="ltr">2.00 mmol</span> من شوارد البيروكسوثنائي الكبريتات و<span dir="ltr">8.00 mmol</span> من شوارد اليوديد. جميع كميات الجدول بوحدة <span dir="ltr">mmol</span>.</p>
+<div class="wide"><table dir="ltr"><caption dir="rtl">جدول التقدم للتحول التام</caption><thead><tr><th dir="rtl">الحالة</th><th>x</th><th>S<sub>2</sub>O<sub>8</sub><sup>2−</sup></th><th>I<sup>−</sup></th><th>SO<sub>4</sub><sup>2−</sup></th><th>I<sub>2</sub></th></tr></thead><tbody><tr><td dir="rtl">ابتدائية</td><td>0</td><td>2</td><td>8</td><td>0</td><td>0</td></tr><tr><td dir="rtl">انتقالية</td><td>x</td><td>2 − x</td><td>8 − 2x</td><td>2x</td><td>x</td></tr><tr><td dir="rtl">نهائية</td><td>2</td><td>0</td><td>4</td><td>4</td><td>2</td></tr></tbody></table></div>
+<div class="formula" dir="ltr">x<sub>max</sub> = min(2/1, 8/2) = 2.00 mmol = 2.00 × 10<sup>−3</sup> mol</div>
+<p>المتفاعل المحد هو الذي ينفد أولًا: شوارد البيروكسوثنائي الكبريتات. تبقى شوارد اليوديد بوفرة حتى عند أكبر تركيز متاح في المحاكاة.</p>
+<p>كلما تشكل مول واحد من ثنائي اليود زاد التقدم بمول واحد. عند التكافؤ تستهلك معايرة مول منه مولين من شوارد الثيوكبريتات:</p>
+<div class="formula" dir="ltr">I<sub>2</sub> + 2S<sub>2</sub>O<sub>3</sub><sup>2−</sup> → 2I<sup>−</sup> + S<sub>4</sub>O<sub>6</sub><sup>2−</sup></div>
+إذن كمية ثنائي اليود في العينة تساوي نصف جداء تركيز محلول المعايرة في حجم التكافؤ باللتر. نضربها في نسبة حجم المزيج الأصلي إلى حجم العينة قبل التمديد لنستنتج التقدم في المزيج. نمثل النقاط بدلالة الزمن؛ يتزايد التقدم ويتناقص ميل المنحنى حتى يستقر التقدم عمليًا عند قيمته العظمى للتحول التام.</div></section>
+<section id="rate"><h2>قراءة السرعة والزمن بيانيًا</h2><div class="grid"><article class="box"><h3>السرعة الحجمية للتفاعل</h3>عند ثبات حجم الوسط، هي مشتقة تقدم التفاعل بالنسبة إلى الزمن مقسومة على الحجم.
+<div class="formula" dir="ltr">v(t) = (1/V) · (dx/dt)<br>mol·L⁻¹·s⁻¹</div>
+نرسم المماس عند اللحظة المطلوبة ونختار نقطتين متباعدتين عليه. نقسم فرق التقدم على فرق الزمن. في هذا التحول تتناقص تراكيز المتفاعلات، فتكون السرعة الابتدائية هي الأكبر، ثم تتناقص السرعة حتى تنعدم عند نهاية التحول عندما يصبح المماس أفقيًا.</article>
+<article class="box"><h3>زمن نصف التفاعل</h3>هو الزمن اللازم لبلوغ التقدم نصف قيمته النهائية. للتحول التام:
+<div class="formula" dir="ltr">x(t<sub>1/2</sub>) = x<sub>max</sub>/2</div>
+ابدأ من نصف التقدم الأعظمي على المحور العمودي. اتبع الخط الأفقي حتى المنحنى ثم أسقط نقطة التقاطع على محور الزمن. في المثال نبدأ من <span dir="ltr">1.00 mmol</span> فنقرأ <span dir="ltr">34.7 s</span>. كلما صغر هذا الزمن بلغ التحول نصف تقدمه النهائي أسرع. نقارنه بزمن القياس لتقدير إمكانية المتابعة وتصنيف التحول.</article></div>
+<article class="box gap"><h3>مثال محلول · المماس عند <span dir="ltr">50 s</span></h3><ol><li>بالشروط الابتدائية نحسب التقدم: <span dir="ltr">x(50) = 2(1 − e<sup>−1</sup>) ≈ 1.2642 mmol</span>.</li><li>نقرأ نقطتين على المماس نفسه: <span dir="ltr">A(0 s, 0.5285 mmol)</span> و<span dir="ltr">B(100 s, 2.0000 mmol)</span>.</li><li>ميل المماس: <span dir="ltr">(2.0000 − 0.5285)/100 = 0.014715 mmol·s⁻¹</span>، أي <span dir="ltr">1.4715 × 10<sup>−5</sup> mol·s⁻¹</span>.</li><li>نقسم على الحجم: <span dir="ltr">v(50) ≈ 1.4715 × 10<sup>−5</sup>/0.100 ≈ 1.47 × 10<sup>−4</sup> mol·L⁻¹·s⁻¹</span>.</li></ol>
+<p>للمقارنة عند الانطلاق: <span dir="ltr">v(0) = 0.002 × 0.020/0.100 = 4.00 × 10<sup>−4</sup> mol·L⁻¹·s⁻¹</span>.</p><a href="#lab">↑ عد إلى المحاكاة للتحقق</a></article></section>
+<section id="factors"><h2>العوامل الحركية</h2><div class="grid three">
+<article class="box"><h3>درجة الحرارة</h3>رفع درجة الحرارة يسرّع التحول عادةً. يصبح المنحنى أشد ميلًا في البداية ويصل إلى الهضبة نفسها أبكر. ينقص زمن نصف التفاعل ويبقى التقدم الأعظمي ثابتًا عند ثبات الكميات الابتدائية.</article>
+<article class="box"><h3>التراكيز الابتدائية</h3>رفع تركيز متفاعل يزيد السرعة الابتدائية عادةً، وقد يقصر زمن نصف التفاعل. هنا نزيد كمية المتفاعل المحد عند حجم مرجعي ثابت، فيرتفع المنحنى ويزداد ميله الابتدائي. يبقى زمن نصف التفاعل ثابتًا في النموذج لأن ثابت السرعة الظاهري لم يتغير.</article>
+<article class="box"><h3>الوسيط</h3>نوع كيميائي يسرّع التحول دون أن يستهلك فيه إجمالًا ولا يغير حالته النهائية. يزداد الميل الابتدائي ويبقى التقدم الأعظمي ثابتًا. في المحاكاة يتضاعف ثابت السرعة الظاهري فينخفض زمن نصف التفاعل إلى النصف.</article></div>
+<div class="note"><strong>أمثلة على أنواع الوسيط في تفكك الماء الأكسجيني</strong><ul><li>متجانس: شوارد الحديد الثلاثي في الطور المائي نفسه.</li><li>غير متجانس: ثنائي أكسيد المنغنيز الصلب في تماس مع المحلول.</li><li>إنزيمي: إنزيم الكاتالاز الموجود في البطاطا.</li></ul></div></section>
+<section id="quiz"><div class="spread"><h2>جرّب ثم أجب</h2><strong id="score" aria-live="polite"></strong></div><div id="questions"></div><button class="primary" id="retry">إعادة الأسئلة</button></section>
+</main><footer><a href="#top">↑ العودة إلى أعلى الصفحة</a></footer>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), unit=' mol·L⁻¹·s⁻¹';
+el('about').onclick=()=>el('info').showModal();el('close').onclick=()=>el('info').close();
+const links=[...document.querySelectorAll('nav a')];
+function highlight(){let active=links[0];for(const a of links)if(document.querySelector(a.hash).getBoundingClientRect().top<=105)active=a;
+if(!active.classList.contains('active')){links.forEach(a=>a.classList.toggle('active',a===active));const bar=active.parentElement;bar.scrollLeft+=active.getBoundingClientRect().left-bar.getBoundingClientRect().left+(active.offsetWidth-bar.clientWidth)/2}}
+window.addEventListener('scroll',highlight,{passive:true});
+const X=t=>64+620*t/240,Y=x=>342-300*x/3.2;
+let grid='';for(let i=0;i<=6;i++){
+ const x=X(i*40),y=Y(i/2);
+ grid+=`<path d="M${x} 42V342M64 ${y}H684" stroke="#263949"/><text x="${x}" y="368" text-anchor="middle">${40*i}</text><text x="54" y="${y+6}" text-anchor="end">${i/2}</text>`;
+}el('ticks').innerHTML=grid;
+function sci(n){const [m,p]=n.toExponential(2).split('e');return m+' × 10<sup>'+String(+p).replace('-','−')+'</sup>'}
+function path(id,d){el(id).setAttribute('d',d)}
+function point(id,x,y,prefix='c'){el(id).setAttribute(prefix+'x',x);el(id).setAttribute(prefix+'y',y)}
+let max,k,V,frame=0;
+const progress=t=>max*(1-Math.exp(-k*t));
+function update(){
+ const T=+el('temp').value,C=+el('conc').value;
+ V=el('vol').value/1000;max=C*.1;k=.020*2**((T-25)/10)*(el('cat').checked?2:1);
+ const half=Math.LN2/k,hx=X(half),hy=Y(max/2);
+ el('T').textContent=T+' °C';el('C').textContent=C+' mmol·L⁻¹';el('V').textContent=V.toFixed(3)+' L';
+ el('max').textContent=max.toFixed(2)+' mmol';el('k').textContent=k.toFixed(4)+' s⁻¹';el('half').textContent=half.toFixed(1)+' s';el('initial').innerHTML=sci(max*k*.001/V);
+ let d='M64 342';for(let i=1;i<=960;i++)d+=`L${X(i/4)} ${Y(progress(i/4))}`;
+ path('curve',d);path('area',d+'V342H64Z');path('ceiling',`M64 ${Y(max)}H684`);path('midline',`M64 ${hy}H${hx}V342`);
+ point('mid',hx,hy);point('halfLabel',hx+12,hy+23,'');readTime();
+}
+function readTime(){const t=+el('time').value,x=progress(t),m=max*k*Math.exp(-k*t),px=X(t),py=Y(x);
+ el('timeValue').textContent=t.toFixed(1)+' s';el('x').textContent='x = '+x.toFixed(2)+' mmol';
+ el('slope').innerHTML='dx/dt = '+sci(m*.001)+' mol·s⁻¹';el('speed').innerHTML='v(t) = '+sci(m*.001/V)+unit;
+ point('dot',px,py);path('guide',`M${px} ${py}V342`);path('tangent',`M64 ${Y(x-m*t)}L684 ${Y(x+m*(240-t))}`);
+}
+for(const id of ['temp','conc','vol','cat'])el(id).oninput=update;
+function pause(){cancelAnimationFrame(frame);frame=0}
+function seek(t){pause();el('time').value=t;readTime()}
+el('time').oninput=()=>seek(el('time').value);el('fifty').onclick=()=>seek(50);el('pause').onclick=pause;el('reset').onclick=()=>seek(0);
+el('defaults').onclick=()=>{pause();for(const id of ['time','temp','conc','vol'])el(id).value=el(id).defaultValue;el('cat').checked=false;update()};
+el('play').onclick=()=>{if(frame)return;if(+el('time').value>=240)seek(0);const start=performance.now(),base=+el('time').value;
+ function tick(now){const t=Math.min(240,base+Math.max(0,now-start)/100);el('time').value=t;readTime();frame=t<240?requestAnimationFrame(tick):0}frame=requestAnimationFrame(tick)};
+update();
+const quiz=[
+ ['تشكل راسب فور مزج محلولين. كيف تصنف التحول؟',['بطيء','سريع'],1,'لا تسمح مدته القصيرة بمتابعة تطوره بالوسائل العادية.'],
+ ['يتشكل غاز في وعاء مغلق صلب عند درجة حرارة ثابتة. ماذا تقيس مباشرة لمتابعته؟',['الضغط','حجم الوعاء','درجة الحرارة'],0,'يزداد الضغط بازدياد كمية الغاز عند ثبات الحجم ودرجة الحرارة.'],
+ ['إذا كان التقدم النهائي <span dir="ltr">2.00 mmol</span>، فما التقدم عند زمن نصف التفاعل؟',['0.50 mmol','1.00 mmol','2.00 mmol'],1,'نقسم التقدم النهائي على 2 فنجد <span dir="ltr">1.00 mmol</span>.'],
+ ['ميل المماس <span dir="ltr">0.030 mmol·s⁻¹</span> وحجم الوسط <span dir="ltr">0.150 L</span>. احسب السرعة الحجمية بوحدة <span dir="ltr">mol·L⁻¹·s⁻¹</span>.',null,0.0002,'أولًا نحول الميل إلى المول: <span dir="ltr">0.030 × 10<sup>−3</sup> = 0.000030 mol·s⁻¹</span>.<br>ثم نقسم على الحجم: <span dir="ltr">v = 0.000030 / 0.150 = 0.000200 mol·L⁻¹·s⁻¹</span>.'],
+ ['أضفت الوسيط في المحاكاة. ماذا يحدث؟',['يتضاعف التقدم الأعظمي','يثبت التقدم الأعظمي وينصف زمن نصف التفاعل','يزداد زمن نصف التفاعل'],1,'يتضاعف ثابت السرعة الظاهري، والزمن يتناسب عكسيًا معه. تبقى كميات المتفاعلات الابتدائية نفسها.'],
+ ['عند معايرة ثنائي اليود، لماذا نمدد العينة فورًا بماء بارد؟',['لتسريع تشكل ثنائي اليود','لزيادة كمية اليوديد','لإبطاء التحول إلى حد إيقافه عمليًا'],2,'يحد خفض درجة الحرارة والتراكيز من تطور العينة أثناء المعايرة.']
+];
+let answers=[];
+function score(){el('score').textContent='الإجابات الصحيحة: '+answers.filter(Boolean).length+' من '+quiz.length}
+function build(){answers=[];score();el('questions').innerHTML='';quiz.forEach(([q,options,result,why],i)=>{
+ const card=document.createElement('article');card.className='box question';card.innerHTML=`<h3>${i+1}. ${q}</h3><form class="row"></form><div class="feedback" aria-live="polite"></div>`;
+ const form=card.querySelector('form'),fb=card.lastElementChild;
+ function check(ok){answers[i]=ok;score();fb.className='feedback '+(ok?'ok':'bad');fb.innerHTML=(ok?'إجابة صحيحة. ':'إجابة غير صحيحة. ')+why}
+ if(options){options.forEach((text,j)=>{const b=document.createElement('button');b.type='button';b.textContent=text;b.dir='auto';b.onclick=()=>{for(const other of form.children)other.setAttribute('aria-pressed',other===b);check(j===result)};form.append(b)})}
+ else{form.innerHTML='<input type="number" step="any" dir="ltr" required aria-label="السرعة الحجمية"><button class="primary">تحقق</button>';form.onsubmit=e=>{e.preventDefault();check(Math.abs(form.elements[0].valueAsNumber-result)<=result*.020001)}}
+ el('questions').append(card)
+})}
+el('retry').onclick=build;build();
+</script>
+</body></html>

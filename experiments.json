@@ -7,13 +7,74 @@
           "file": "year-1/force-and-rectilinear-motion.html",
           "title": "القوة والحركات المستقيمة",
           "topic": "مجال الميكانيك — الوحدة 2"
+        },
+        {
+          "added": "2026-12-31",
+          "file": "year-1/chemical-species-structure-and-geometry.html",
+          "title": "بنية وهندسة الأنواع الكيميائية",
+          "topic": "المادة وتحولاتها — الوحدة 1"
+        },
+        {
+          "added": "2026-12-31",
+          "file": "year-1/periodic-table.html",
+          "title": "الجدول الدوري للعناصر",
+          "topic": "بنية الذرة والتصنيف الدوري"
+        },
+        {
+          "added": "2026-12-31",
+          "file": "year-1/molar-mass-and-amount-of-substance.html",
+          "title": "الكتلة المولية وكمية المادة",
+          "topic": "من المجهري إلى العياني"
+        },
+        {
+          "added": "2026-12-31",
+          "file": "year-1/ion-detection-with-reagents.html",
+          "title": "كشف الشوارد الكيميائية بالكواشف",
+          "topic": "المادة وتحولاتها"
+        },
+        {
+          "added": "2026-12-31",
+          "file": "year-1/reaction-progress-table.html",
+          "title": "جدول تقدم التفاعل الكيميائي",
+          "topic": "المقاربة الكمية لتحول كيميائي"
         }
       ],
       "id": "year-1",
       "title": "تجارب السنة الأولى ثانوي"
     },
     {
-      "experiments": [],
+      "experiments": [
+        {
+          "added": "2026-12-31",
+          "file": "year-2/thin-lenses-and-image-formation.html",
+          "title": "العدسات الرقيقة وتكوين الصور",
+          "topic": "الظواهر الضوئية"
+        },
+        {
+          "added": "2026-12-31",
+          "file": "year-2/conductivity-measurement.html",
+          "title": "قياس الناقلية",
+          "topic": "تعيين كمية المادة عن طريق قياس الناقلية"
+        },
+        {
+          "added": "2026-12-31",
+          "file": "year-2/ph-metric-titration.html",
+          "title": "المعايرة pH-مترية",
+          "topic": "تعيين كمية المادة بواسطة المعايرة"
+        },
+        {
+          "added": "2026-12-31",
+          "file": "year-2/redox-couples.html",
+          "title": "ثنائيات الأكسدة-الإرجاع",
+          "topic": "الأكسدة والإرجاع"
+        },
+        {
+          "added": "2026-12-31",
+          "file": "year-2/physical-transformations-and-thermal-equilibrium.html",
+          "title": "التحولات الفيزيائية والتوازن الحراري",
+          "topic": "الطاقة الداخلية"
+        }
+      ],
       "id": "year-2",
       "title": "تجارب السنة الثانية ثانوي"
     },
@@ -24,6 +85,60 @@
           "file": "year-3/pendulum-and-spring.html",
           "title": "النواس البسيط واهتزاز النابض",
           "topic": "الاهتزازات الميكانيكية الحرة"
+        },
+        {
+          "added": "2026-12-31",
+          "file": "year-3/projectile-motion.html",
+          "title": "حركة القذيفة",
+          "topic": "تطور جملة ميكانيكية"
+        },
+        {
+          "added": "2026-12-31",
+          "file": "year-3/vertical-fall-in-fluid.html",
+          "title": "السقوط الشاقولي في مائع",
+          "topic": "تطور جملة ميكانيكية"
+        },
+        {
+          "added": "2026-12-31",
+          "file": "year-3/satellites-and-planets-motion.html",
+          "title": "حركة الأقمار الاصطناعية والكواكب",
+          "topic": "تطور جملة ميكانيكية — قوانين كبلر"
+        },
+        {
+          "added": "2026-12-31",
+          "file": "year-3/rc-circuit.html",
+          "title": "الدارة RC — شحن وتفريغ المكثفة",
+          "topic": "الظواهر الكهربائية"
+        },
+        {
+          "added": "2026-12-31",
+          "file": "year-3/rl-circuit.html",
+          "title": "الدارة RL — تطبيق وقطع التيار",
+          "topic": "الظواهر الكهربائية"
+        },
+        {
+          "added": "2026-12-31",
+          "file": "year-3/oscilloscope.html",
+          "title": "راسم الاهتزاز المهبطي",
+          "topic": "مشاهدة توترات RC وRL"
+        },
+        {
+          "added": "2026-12-31",
+          "file": "year-3/radioactive-decay.html",
+          "title": "التناقص الإشعاعي",
+          "topic": "التحولات النووية"
+        },
+        {
+          "added": "2026-12-31",
+          "file": "year-3/nuclear-energy.html",
+          "title": "الطاقة النووية",
+          "topic": "التحولات النووية"
+        },
+        {
+          "added": "2026-12-31",
+          "file": "year-3/chemical-kinetics-monitoring.html",
+          "title": "المتابعة الزمنية للتحولات الكيميائية",
+          "topic": "الوحدة 1"
         }
       ],
       "id": "year-3",

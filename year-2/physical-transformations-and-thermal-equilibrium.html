@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="format-detection" content="telephone=no,email=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>التحولات الفيزيائية والتوازن الحراري</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0,#19283a,transparent 650px),#090f19;color:#f4f7ff;font:19px/1.75 Tahoma,Arial,sans-serif;--gold:#ffcf72;--ice:#64d9ff;--hot:#ff9676;--line:#324258;--panel:#121e2e}main,header{width:min(1240px,94%);margin:auto}header,.row,nav,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding:24px 0;justify-content:space-between}.brand{display:flex;align-items:center;gap:14px}svg{width:60px;color:var(--gold)}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(24px,3vw,34px);margin:0;line-height:1.45}h2{font-size:25px}h3{font-size:21px}h2,h3,strong,.gold{color:var(--gold)}.sub,label{color:#cfdaeb}nav{gap:6px;background:#101928;padding:6px;border:1px solid var(--line);border-radius:16px;margin-bottom:20px}button,input,select{font:inherit;font-size:18px;color:inherit;background:#0b1422;border:1px solid #465971;border-radius:10px;min-height:48px;padding:7px 13px;max-width:100%}button{cursor:pointer;font-weight:bold;transition:filter .15s}button:hover{filter:brightness(1.22);border-color:var(--gold)}:focus-visible{outline:3px solid var(--ice);outline-offset:2px}nav button{flex:1;background:transparent;border-color:transparent;white-space:nowrap}button.active,.primary{background:var(--gold);color:#261b0c}.heat{background:var(--hot);color:#28120c}.cool{background:var(--ice);color:#041929}.actions button{flex:1;white-space:nowrap}.actions{margin-top:16px;gap:8px}input,select{display:block;width:100%;margin-top:4px}input,bdi,.formula,.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}input{text-align:center;color:white}label{display:block;min-width:0;font-size:18px}section,.card,dialog{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,2vw,24px);min-width:0}section{margin-bottom:18px}.grid,.pair,.stats,.phases{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:minmax(335px,1fr) minmax(0,2.1fr);margin-bottom:18px}.grid section{margin:0}.pair{gap:12px}.stats,.phases{grid-template-columns:repeat(4,1fr);gap:10px}.stat,.phase,.note,.formula{background:#0b1523;border-radius:12px;padding:12px}.stat{text-align:center;color:#cbd8eb;font-size:18px;min-width:0}.stat b{display:block;font-size:clamp(19px,1.65vw,24px);color:white;overflow-wrap:anywhere}.stat:first-child b,.hot{color:var(--hot)}.cold{color:var(--ice)}.note{border-right:4px solid var(--gold);margin-top:14px}.formula{text-align:center;font:20px/1.8 Arial,sans-serif;color:var(--ice);margin:12px 0;overflow-wrap:anywhere}.row{justify-content:space-between}.row h2{margin:0}.legend{justify-content:center;gap:20px;font-size:18px}.legend span:before{content:'';display:inline-block;width:24px;border-top:3px solid currentColor;margin-left:7px;vertical-align:middle}.legend .dash:before{border-top-style:dashed}canvas{display:block;width:100%;height:315px;margin:10px 0}progress{width:100%;height:14px;accent-color:var(--gold)}.error,.bad{color:#ffafa1}.error:empty{display:none}.error{margin-top:10px}.good{color:#76ecc3}table{width:100%;border-collapse:collapse;text-align:center;font-size:18px}td,th{padding:10px 5px;border-bottom:1px solid var(--line)}th,tfoot{color:var(--gold);background:#0b1523}td:first-child{text-align:right}.scroll{overflow:auto}.phase{border-top:3px solid currentColor;text-align:center}.phase b{display:block}.choice{margin:5px 0;width:100%;text-align:right;font-weight:normal}.choice:disabled{cursor:default;opacity:1}.choice.good{border-color:currentColor;background:#10322f}.choice.bad{border-color:currentColor;background:#38222b}dialog{color:white;width:min(530px,94%)}dialog::backdrop{background:#030812dc}main{padding-bottom:32px}[hidden]{display:none!important}.spaced{margin-top:16px}.score{position:sticky;top:0;z-index:1;background:#121e2ef7}#status{color:var(--ice)}
+@media(max-width:960px){.grid{grid-template-columns:1fr}.phases{grid-template-columns:1fr 1fr}nav button{flex-basis:30%}header{gap:8px}.brand{flex:1}svg{width:46px;flex-shrink:0}}
+@media(max-width:620px){body{font-size:18px}nav button{flex-basis:45%;padding:7px 3px}header{padding:15px 0}.brand{flex-basis:100%}header>button{margin-right:auto}svg{display:none}.stats,.actions{display:grid;grid-template-columns:1fr 1fr}.pair.wide,.phases{grid-template-columns:1fr}.stat{padding:8px 3px}.legend{gap:9px}input,select{padding:6px}canvas{height:300px}.formula{font-size:18px;padding:8px}th,td{padding:8px 3px}h2{font-size:23px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 64 72" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M16 42V14a9 9 0 0 1 18 0v28a15 15 0 1 1-18 0Z"/><path d="M25 23v31M44 15h12m-12 11h7m-7 11h12"/><circle cx="25" cy="54" r="7" fill="currentColor"/></svg><div><h1>التحولات الفيزيائية والتوازن الحراري</h1><div class="sub"><strong>قادري برو</strong> · الثانية ثانوي · الميكانيك والطاقة · الطاقة الداخلية</div></div></div><button id="about">حول</button></header>
+<main>
+<nav aria-label="أقسام التجربة"><button data-page="lesson">المفاهيم والقيم</button><button data-page="calc">حاسبة التحويل</button><button data-page="lab" class="active" aria-pressed="true">تسخين وتبريد</button><button data-page="mix">المزج والمسعر</button><button data-page="quiz">جرّب ثم أجب</button></nav>
+<article id="lesson" hidden>
+<section><h2>الطاقة الداخلية ومركبتها الحرارية</h2><p>ترتبط الطاقة الداخلية بالحركة المجهرية لدقائق الجسم وبتآثراتها. ترتبط مركبتها الحرارية بالحركة العشوائية للدقائق. درجة الحرارة مؤشر لتغير هذه المركبة، وهي ليست طاقة.</p><p>التحويل الحراري <bdi>Q</bdi> انتقال للطاقة بسبب فرق في درجة الحرارة. تنتقل الطاقة تلقائيا من الجسم الساخن إلى البارد حتى تتساوى درجتا حرارتهما ويتحقق التوازن الحراري، فينعدم التحويل الحراري الصافي بينهما.</p></section>
+<section><h2>تغير الحالة الفيزيائية</h2><div class="phases"><div class="phase hot"><b>الانصهار</b>صلب ← سائل<br>ماص للطاقة</div><div class="phase hot"><b>التبخر</b>سائل ← غاز<br>ماص للطاقة</div><div class="phase cold"><b>التجمد</b>سائل ← صلب<br>ناشر للطاقة</div><div class="phase cold"><b>التمييع (التكاثف)</b>غاز ← سائل<br>ناشر للطاقة</div></div>
+<p class="spaced">عند ضغط ثابت، تبقى درجة حرارة الجسم النقي ثابتة خلال الانصهار أو الغليان والتحولين العكسيين. عند الانصهار والتبخر تُستعمل الطاقة للتغلب على قوى التماسك بين الجزيئات وتفكيك الروابط بينها، فتتغير طاقة التماسك دون ارتفاع درجة الحرارة. وفي التحول العكسي تنتقل الطاقة إلى الوسط الخارجي.</p>
+<p>السعة الكتلية لتغير الحالة <bdi>L</bdi> هي مقدار الطاقة اللازمة لتحويل حالة كتلة قدرها <bdi>1 kg</bdi> عند درجة التحول. وحدتها <bdi>J/kg</bdi>.</p>
+<div class="pair wide"><div>الانصهار والتبخر<div class="formula">Q = m·L</div></div><div>التجمد والتمييع<div class="formula">Q = −m·L</div></div></div></section>
+<section><h2>القيم المعتمدة</h2><table><thead><tr><th>المادة</th><th>السعة الحرارية الكتلية<br><bdi>c [J/(kg·°C)]</bdi></th></tr></thead><tbody id="values"></tbody></table><h3 class="spaced">الماء عند الضغط الجوي العادي</h3><table><tr><th>التحول</th><th>درجة التحول</th><th>السعة الكتلية لتغير الحالة</th></tr><tr><td>الانصهار</td><td><bdi>0 °C</bdi></td><td><bdi>Lf = 335 kJ/kg</bdi></td></tr><tr><td>الغليان</td><td><bdi>100 °C</bdi></td><td><bdi>Lv = 2260 kJ/kg</bdi></td></tr></table></section>
+</article>
+<article id="calc" hidden><section><h2>التحويل الحراري دون تغير الحالة</h2><div class="formula">Q = m·c·(θf − θi) = m·c·Δθ<br>C = m·c</div>
+<p>الكتلة <bdi>m</bdi> بالكيلوغرام <bdi>kg</bdi>، والسعة الحرارية الكتلية <bdi>c</bdi> بوحدة <bdi>J/(kg·°C)</bdi>. السعة الحرارية <bdi>C</bdi> تخص الجسم كله، ووحدتها <bdi>J/°C</bdi>.</p><p>درجتا الحرارة الابتدائية <bdi>θi</bdi> والنهائية <bdi>θf</bdi> وتغيرهما <bdi>Δθ</bdi> بالدرجة المئوية <bdi>°C</bdi>. يكتسب الجسم طاقة بتحويل حراري <bdi>Q &gt; 0</bdi> أو يفقدها إذا كان <bdi>Q &lt; 0</bdi>، ويُقاس <bdi>Q</bdi> بالجول <bdi>J</bdi>.</p></section>
+<section><h2>حاسبة التحويل الحراري</h2><div class="pair"><label>المادة<select id="material"></select></label><label>الكتلة <bdi>(kg)</bdi><input id="cm" value="0.5"></label><label>البداية <bdi>θi (°C)</bdi><input id="ci" value="20"></label><label>النهاية <bdi>θf (°C)</bdi><input id="cf" value="60"></label></div><div class="error" role="alert"></div><div id="answer" aria-live="polite"></div></section></article>
+<article id="lab">
+<div class="grid"><section><h2>إعداد التجربة</h2><div class="pair"><label>كتلة الماء <bdi>(kg)</bdi><input id="mass" value="0.5"></label><label>البداية <bdi>(°C)</bdi><input id="start" value="-20"></label><label>الاستطاعة <bdi>P (W)</bdi><input id="power" value="1000"></label><label>سرعة المحاكاة<select id="speed"><option value="10">بطيئة ×10</option><option value="60" selected>متوسطة ×60</option><option value="300">سريعة ×300</option></select></label></div>
+<div class="actions"><button id="heat" class="heat">تسخين</button><button id="cool" class="cool">تبريد</button></div><div class="actions"><button id="pause">إيقاف</button><button id="reset">إعادة</button></div><div class="error" role="alert"></div><div class="note"><div id="status" role="status"></div><div id="fraction"></div><progress id="progress" value="0" max="1" aria-label="تقدم المرحلة"></progress></div></section>
+<section><div class="row"><h2>منحنى تغير درجة حرارة الماء</h2><span class="sub">ضغط جوي عادي</span></div><div class="stats spaced"><div class="stat">درجة الحرارة<b class="num" id="temp"></b></div><div class="stat">الحالة الفيزيائية<b id="state"></b></div><div class="stat">صافي التحويل <bdi>Q</bdi><b class="num" id="energy"></b></div><div class="stat">الزمن<b class="num" id="time"></b></div></div><canvas id="plot" role="img" aria-label="درجة حرارة الماء بدلالة الزمن"></canvas><div class="row legend"><span class="hot">تسخين</span><span class="cold">تبريد</span><span class="gold">ثبات</span><span class="dash sub">مسار متوقع</span></div></section></div>
+<section><h2>طاقة مراحل التسخين من <bdi>-20 °C</bdi> إلى <bdi>120 °C</bdi></h2><p id="stageMass"></p><div class="scroll"><table><thead><tr><th>المرحلة</th><th>الحساب <bdi>(J)</bdi></th><th>الطاقة <bdi>(J)</bdi></th></tr></thead><tbody id="stages"></tbody><tfoot><tr><td colspan="2">المجموع</td><td id="total" class="num"></td></tr></tfoot></table></div><p class="note">بإهمال الضياع يكون <bdi>|Q| = P·Δt</bdi>. في التبريد تنعكس المراحل وإشارة التحويل. يبدأ الماء سائلا إذا اخترت <bdi>0 °C</bdi> أو <bdi>100 °C</bdi>. تغيير الكتلة أو البداية أو الاستطاعة يعيد التجربة. يمكنك عكس الاتجاه في أي لحظة.</p></section>
+</article>
+<article id="mix" hidden>
+<section><h2>التوازن الحراري بطريقة المزج</h2><p>في جملة معزولة حراريا من جسمين، يعوّض ما يفقده أحدهما من طاقة ما يكتسبه الآخر. بوضع <bdi>Ci = mi·ci</bdi> نحصل على:</p><div class="formula">Q₁ + Q₂ = 0<br>C₁(θf − θ₁) + C₂(θf − θ₂) = 0<br>θf = (C₁·θ₁ + C₂·θ₂) / (C₁ + C₂)</div>
+<div class="note">نفترض عدم حدوث تغير حالة فيزيائية أثناء المزج، ونهمل الضياع نحو الوسط الخارجي. لا تصح النتيجة عند حدوث انصهار أو تجمد أو تبخر أو تمييع. المسعر يحتوي الجسم الثاني، لذا يكون ابتدائيا عند درجة حرارته، ونستبدل <bdi>C₂</bdi> في علاقة التوازن بـ <bdi>C₂ + Cمسعر</bdi>.</div></section>
+<div class="grid"><section><h3 class="hot">الجسم الأول</h3><label>المادة<select id="mat1"></select></label><div class="pair"><label>الكتلة <bdi>(kg)</bdi><input id="m1" value="0.2"></label><label>البداية <bdi>(°C)</bdi><input id="t1" value="80"></label></div><h3 class="cold spaced">الجسم الثاني</h3><label>المادة<select id="mat2"></select></label><div class="pair"><label>الكتلة <bdi>(kg)</bdi><input id="m2" value="0.3"></label><label>البداية <bdi>(°C)</bdi><input id="t2" value="20"></label></div><label class="spaced">المكافئ المائي للمسعر <bdi>μ (g)</bdi><input id="mu" value="0" placeholder="0"></label><div class="actions"><button id="blend" class="primary">مزج</button><button id="clear">مسح</button></div><div class="error" role="alert"></div></section>
+<section><h2>تقارب درجتي الحرارة</h2><div class="row legend"><span class="hot">الجسم الأول</span><span class="cold">الجسم الثاني</span><span class="gold dash">التوازن</span></div><canvas id="curve" role="img" aria-label="تقارب درجتي الحرارة بدلالة الزمن"></canvas><div id="live" class="row"></div><div id="result" aria-live="polite"></div><p class="sub spaced">زمن التقارب توضيحي، بافتراض معامل تبادل حراري ثابت <bdi>50 W/°C</bdi> بين الجسم الأول ومجموعة الجسم الثاني والمسعر.</p></section></div><section id="steps" hidden></section>
+<section><h2>المسعر الحراري والمكافئ المائي للمسعر</h2><p>المسعر الحراري وعاء معزول يحدّ من تبادل الطاقة مع الوسط الخارجي ويسمح بدراسة التحويلات الحرارية. المكافئ المائي للمسعر <bdi>μ</bdi> هو كتلة الماء التي لها نفس السعة الحرارية للمسعر.</p><div class="formula">C = μ·cₑ &nbsp; ; &nbsp; cₑ = 4185 J/(kg·°C)</div><p>لتعيينه عمليا، نضع في المسعر كتلة <bdi>m₂</bdi> من الماء البارد وننتظر استقرار الدرجة <bdi>θ₂</bdi>. نضيف كتلة <bdi>m₁</bdi> من الماء الساخن عند <bdi>θ₁</bdi>، ونحرّك ثم نقيس <bdi>θf</bdi>. بقسمة معادلة الحصيلة على <bdi>cₑ</bdi> نحصل على:</p><div class="formula">m₁(θ₁ − θf) = (m₂ + μ)(θf − θ₂)<br>μ = m₁(θ₁ − θf)/(θf − θ₂) − m₂</div>نستعمل الكتل بالكيلوغرام، ونحوّل الغرام إلى كيلوغرام بالقسمة على <bdi>1000</bdi>.</section></article>
+<article id="quiz" hidden><section class="row score"><h2>جرّب ثم أجب</h2><strong id="points"></strong><button id="again">إعادة الأسئلة</button></section><div id="questions"></div></article>
+</main>
+<dialog id="info"><h2>التحولات الفيزيائية والتوازن الحراري</h2><p>السنة الثانية ثانوي · مجال الميكانيك والطاقة<br>وحدة «الطاقة الداخلية» · النسخة <bdi>1.0</bdi></p><p>المطور: الأستاذ محمد قادري<br>الإيميل للتواصل: <bdi>kadri68@gmail.com</bdi></p><button class="primary" id="close">إغلاق</button></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),fmt=(n,d=4)=>String(Number(n.toFixed(d))),ltr=s=>`<bdi>${s}</bdi>`,eq=s=>`<div class="formula">${s}</div>`;
+const names=['الماء السائل','الألمنيوم','النحاس','الحديد','الجليد','بخار الماء'],c=[4185,890,385,450,2090,1960],limits=[[0,100],[-100,650],[-100,1080],[-100,1500],[-100,0],[100,500]];
+const gold='#ffcf72',hot='#ff9676',cold='#64d9ff',white='#d5e2f4';
+names.forEach((name,i)=>{
+ $('values').insertAdjacentHTML('beforeend',`<tr><td>${name}</td><td class="num">${c[i]}</td></tr>`);
+ for(const id of i<4?['material','mat1','mat2']:['material'])$(id).add(new Option(name,i));
+});
+document.querySelectorAll('input').forEach(x=>{x.type='number';x.step='any';x.lang='en';x.dir='ltr';x.inputMode='decimal'});
+function read(id,min,max,label){const el=$(id),v=el.valueAsNumber;if(!Number.isFinite(v)||v<min||v>max)throw Error(`أدخل ${label} بين ${ltr(min)} و${ltr(max)}.`);return v}
+function mass(id){return read(id,.001,100,'كتلة بالكيلوغرام')}
+function degree(id,i){return read(id,...limits[i],`درجة حرارة ${names[i]} بالدرجة المئوية`)}
+function error(page,msg=''){ $(page).querySelector('.error').innerHTML=msg }
+function calculate(){error('calc');$('answer').innerHTML='';try{
+ const i=+$('material').value,m=mass('cm'),a=degree('ci',i),b=degree('cf',i),q=m*c[i]*(b-a);
+ $('answer').innerHTML=eq(`C = ${m} × ${c[i]} = ${fmt(m*c[i])} J/°C<br>Δθ = ${b} − (${a}) = ${fmt(b-a)} °C<br>Q = ${m} × ${c[i]} × (${fmt(b-a)})<br>Q = ${fmt(q,7)} J = ${fmt(q/1000,10)} kJ`)+(q>0?'يكتسب الجسم طاقة.':q<0?'يفقد الجسم طاقة.':'لا يتغير مقدار الطاقة بتحويل حراري.');
+ }catch(e){error('calc',e.message)}}
+$('calc').oninput=calculate;calculate();
+// Specific energy measured from ice at -20 °C. Each interval is reversible.
+const lf=335000,lv=2260000,parts=[20*c[4],lf,100*c[0],lv,20*c[5]],edges=[0];
+parts.forEach(v=>edges.push(edges.at(-1)+v));
+const topE=edges[5],temps=[-20,0,0,100,100,120];
+function initial(t){return t<0?(t+20)*c[4]:t<=100?edges[2]+t*c[0]:edges[4]+(t-100)*c[5]}
+function theta(h){return h<edges[1]?h/c[4]-20:h<=edges[2]?0:h<edges[3]?(h-edges[2])/c[0]:h<=edges[4]?100:100+(h-edges[4])/c[5]}
+function stageTable(m){const labels=['تسخين الجليد','الانصهار','تسخين الماء السائل','التبخر','تسخين البخار'],terms=['2090 × 20','335000','4185 × 100','2260000','1960 × 20'];
+ $('stageMass').innerHTML=`الكتلة المختارة: ${ltr(m+' kg')}`;
+ $('stages').innerHTML=parts.map((v,i)=>`<tr><td>${labels[i]} ${ltr(temps[i]===temps[i+1]?temps[i]+' °C':temps[i]+' → '+temps[i+1]+' °C')}</td><td class="num">${m} × ${terms[i]}</td><td class="num">${fmt(m*v,6)}</td></tr>`).join('');$('total').textContent=fmt(m*topE,6)}
+let page='lab',water=null,running=false,last=0,blend=null,frame=0;
+function setup(){running=false;water=null;error('lab');try{
+ const m=mass('mass'),t=read('start',-20,120,'درجة البداية بالدرجة المئوية'),p=read('power',1,100000,'استطاعة بالواط'),h=initial(t);
+ water={m,p,h,origin:h,time:0,dir:t===120?-1:1,lines:[]};stageTable(m);showWater('جاهز للتجربة');
+ }catch(e){error('lab',e.message);for(const id of ['temp','state','energy','time','total'])$(id).textContent='—';for(const id of ['fraction','stages','stageMass','status'])$(id).textContent='';$('progress').value=0;$('plot').width=$('plot').width}}
+function showWater(status){const {m,h,origin,time,dir}=water;let i=0;
+ while(i<4&&(h>edges[i+1]||(h===edges[i+1]&&dir>0)))i++;
+ const ratio=(h-edges[i])/parts[i],r=dir>0?ratio:1-ratio;
+ const state=['جليد',dir>0?'انصهار':'تجمد','ماء سائل',dir>0?'تبخر':'تمييع (تكاثف)','بخار الماء'][i];
+ $('temp').textContent=fmt(theta(h),2)+' °C';$('state').textContent=state;$('energy').textContent=fmt((h-origin)*m/1000,4)+' kJ';$('time').textContent=fmt(time,2)+' s';
+ if(status)$('status').textContent=status;
+ $('progress').value=r;$('fraction').innerHTML=(i%2?['',dir>0?'انصهر':'تجمد','',dir>0?'تبخر':'تميّع'][i]:'تقدّم المرحلة')+' : '+ltr(fmt(100*r,2)+' %');drawWater()}
+function route(h,dir){return edges.filter(v=>dir*(v-h)>0).sort((a,b)=>dir*(a-b))}
+function advance(dt){const w=water,{dir,m,p}=w,end=dir>0?topE:0,target=dir>0?Math.min(end,w.h+dt*p/m):Math.max(end,w.h-dt*p/m);
+ for(const edge of route(w.h,dir)){
+ const next=dir>0?Math.min(edge,target):Math.max(edge,target),duration=Math.abs(next-w.h)*m/p;
+ if(duration<=0)break;
+ const a=theta(w.h),b=theta(next),color=a===b?gold:dir>0?hot:cold,prev=w.lines.at(-1);
+ if(prev&&prev.color===color&&prev.dir===dir){prev.end=w.time+duration;prev.b=b}else w.lines.push({start:w.time,end:w.time+duration,a,b,color,dir});
+ w.time+=duration;w.h=next;if(next===target)break;
+ }
+ if(w.h===end)running=false;showWater(running?'':'بلغ الماء حدّ المحاكاة')}
+function run(dir){if(!water)return;water.dir=dir;running=water.h!==(dir>0?topE:0);last=performance.now();showWater(running?(dir>0?'تسخين جارٍ':'تبريد جارٍ'):'بلغ الماء حدّ المحاكاة');schedule()}
+$('heat').onclick=()=>run(1);$('cool').onclick=()=>run(-1);$('pause').onclick=()=>{if(running){running=false;showWater('متوقفة مؤقتا')}};$('reset').onclick=setup;
+for(const id of ['mass','start','power'])$(id).oninput=setup;
+// Shared axes in CSS pixels, with a high-resolution backing store.
+function axes(id,xmax,ys){const el=$(id),w=el.clientWidth,h=el.clientHeight;if(!w)return;
+ const scale=Math.min(devicePixelRatio||1,2),g=el.getContext('2d');if(el.width!==Math.round(w*scale)||el.height!==Math.round(h*scale)){el.width=Math.round(w*scale);el.height=Math.round(h*scale)}
+ g.setTransform(scale,0,0,scale,0,0);g.clearRect(0,0,w,h);g.font='18px Arial';g.direction='ltr';g.textBaseline='middle';
+ const left=Math.max(...ys.map(v=>g.measureText(String(v)).width))+13,right=w-34,bottom=h-57,up=37,X=t=>left+(right-left)*t/xmax,Y=v=>bottom-(bottom-up)*(v-ys[0])/(ys.at(-1)-ys[0]);
+ function text(s,x,y,col=white,align='center'){g.fillStyle=col;g.textAlign=align;g.fillText(s,x,y)}
+ function line(x,y,u,v,col,width=1,dash=[]){g.beginPath();g.setLineDash(dash);g.strokeStyle=col;g.lineWidth=width;g.moveTo(x,y);g.lineTo(u,v);g.stroke();g.setLineDash([])}
+ function dot(t,v,col){g.fillStyle=col;g.beginPath();g.arc(X(t),Y(v),5,0,Math.PI*2);g.fill()}
+ for(const y of ys){text(y,left-8,Y(y),white,'right');line(left,Y(y),right,Y(y),'#37495c')}
+ const n=Math.max(2,Math.min(6,Math.floor((right-left)/85)));
+ for(let i=0;i<=n;i++){const t=xmax*i/n,x=X(t);line(x,up,x,bottom,'#293b50');text(t>=100000?t.toExponential(1):fmt(t,xmax<1?5:xmax<10?3:xmax<100?1:0),x,bottom+17)}
+ line(left,up,left,bottom,white);line(left,bottom,right,bottom,white);text('θ (°C)',left,14);text('الزمن (s)',w/2,h-12);
+ return {g,line,dot,text,X,Y,left,right}}
+function drawWater(){if(!water||page!=='lab')return;const {h,dir,m,p,time,lines}=water,remaining=Math.abs((dir>0?topE:0)-h)*m/p;
+ const chart=axes('plot',time+remaining||topE*m/p,[-20,0,25,50,75,100,120]);if(!chart)return;const {X,Y,line,dot,text,left,right}=chart;
+ for(const v of [0,100]){line(left,Y(v),right,Y(v),'#977842',1,[3,4]);text(v===0?(dir>0?'انصهار':'تجمد'):(dir>0?'تبخر':'تمييع'),(left+right)/2,Y(v)-13,gold)}
+ let t=time,a=h;for(const b of route(h,dir)){const u=t+Math.abs(b-a)*m/p;line(X(t),Y(theta(a)),X(u),Y(theta(b)),theta(a)===theta(b)?gold:white,2,[6,5]);a=b;t=u}
+ for(const s of lines)line(X(s.start),Y(s.a),X(s.end),Y(s.b),s.color,4);dot(time,theta(h),white)}
+function balance(A,B,D,a,b){const f=(A*a+(B+D)*b)/(A+B+D);return {A,B,D,a,b,f,q:[A*(f-a),B*(f-b),D*(f-b)],tau:A*(B+D)/(50*(A+B+D)),u:0}}
+function clearMix(){blend=null;error('mix');$('steps').hidden=true;$('result').textContent='اضغط «مزج» لعرض التوازن والحصيلة الطاقوية.';$('live').innerHTML='';if(page==='mix')axes('curve',60,[0,20,40,60,80,100])}
+function mix(){clearMix();try{
+ const i=+$('mat1').value,j=+$('mat2').value,m=mass('m1'),n=mass('m2'),a=degree('t1',i),b=degree('t2',j),mu=$('mu').value===''&&!$('mu').validity.badInput?0:read('mu',0,100000,'مكافئا مائيا بالغرام');
+ blend=balance(m*c[i],n*c[j],mu*c[0]/1000,a,b);const {A,B,D,f,q}=blend;
+ if((i===0||j===0)&&(f<0||f>100)){blend=null;throw Error('تتجاوز درجة التوازن مجال الماء السائل. اختر قيما لا تستلزم تغير الحالة.')}
+ const sum=q.reduce((s,v)=>s+v,0),ok=Math.abs(sum)<1e-6;
+ $('result').innerHTML=`<h3 class="spaced">درجة التوازن ${ltr('θf ≈ '+fmt(f,3)+' °C')}</h3>`+eq(`Q₁ ≈ ${fmt(q[0],3)} J<br>Q₂ ≈ ${fmt(q[1],3)} J<br>Qₘ ≈ ${fmt(q[2],3)} J`)+`<div class="${ok?'good':'bad'}">حصيلة التحويلات قبل التقريب: ${ltr('ΣQ = '+fmt(sum,6)+' J')}</div>`;
+ $('steps').hidden=false;$('steps').innerHTML='<h2>خطوات التعويض عند التوازن</h2>السعات الحرارية للجسمين والمسعر:'+eq(`C₁ = ${m} × ${c[i]} = ${fmt(A)} J/°C<br>C₂ = ${n} × ${c[j]} = ${fmt(B)} J/°C<br>Cₘ = (${mu}/1000) × 4185 = ${fmt(D)} J/°C`)+eq(`θf = [${fmt(A)} × (${a}) + (${fmt(B)} + ${fmt(D)}) × (${b})] / (${fmt(A)} + ${fmt(B)} + ${fmt(D)})<br>θf ≈ ${fmt(f,6)} °C`)+eq([A,B,D].map((v,k)=>`Q${['₁','₂','ₘ'][k]} = ${fmt(v)} × (θf − (${k?b:a})) ≈ ${fmt(q[k],3)} J`).join('<br>'))+'الرمز '+ltr('Qₘ')+' يمثل التحويل الحراري للمسعر. قد يظهر فرق ضئيل عند جمع القيم المقرّبة.';
+ last=performance.now();drawMix();schedule();
+ }catch(e){error('mix',e.message)}}
+function drawMix(){if(!blend||page!=='mix')return;const {a,b,f,tau,u}=blend,step=Math.max(.1,Math.ceil(Math.abs(a-b)*10/4)/10),base=(a+b)/2-2*step;
+ const chart=axes('curve',tau*10,Array.from({length:5},(_,i)=>+fmt(base+i*step,2)));if(!chart)return;const {g,line,dot,X,Y,left,right}=chart;
+ line(left,Y(f),right,Y(f),gold,2,[6,5]);const at=(v,x)=>f+(v-f)*Math.exp(-x);
+ [a,b].forEach((v,k)=>{const col=k?cold:hot;g.beginPath();g.strokeStyle=col;g.lineWidth=3;g.moveTo(X(0),Y(v));for(let i=1;i<=160;i++)g.lineTo(X(tau*u*i/160),Y(at(v,u*i/160)));g.stroke();dot(tau*u,at(v,u),col)});
+ $('live').innerHTML=`<span class="hot">${ltr('θ₁ = '+fmt(at(a,u),2)+' °C')}</span><span class="cold">${ltr('θ₂ = '+fmt(at(b,u),2)+' °C')}</span>`}
+$('blend').onclick=mix;$('clear').onclick=clearMix;$('mix').oninput=clearMix;
+function schedule(){if(!frame&&((page==='lab'&&running)||(page==='mix'&&blend&&blend.u<10)))frame=requestAnimationFrame(tick)}
+function tick(now){frame=0;const dt=Math.min(.1,Math.max(0,(now-last)/1000));if(dt>=.03){last=now;if(page==='lab'&&running)advance(dt*Number($('speed').value));if(page==='mix'&&blend){blend.u=Math.min(10,blend.u+dt*1.6);drawMix()}}schedule()}
+function redraw(){if(page==='lab')drawWater();if(page==='mix')blend?drawMix():clearMix()}
+window.addEventListener('resize',redraw);
+document.querySelectorAll('nav button').forEach(btn=>btn.onclick=()=>{
+ if(page==='lab'&&running)$('pause').click();page=btn.dataset.page;document.querySelectorAll('article').forEach(el=>el.hidden=el.id!==page);document.querySelectorAll('nav button').forEach(el=>{el.classList.toggle('active',el===btn);el.setAttribute('aria-pressed',el===btn)});last=performance.now();redraw();schedule()});
+$('about').onclick=()=>$('info').showModal();$('close').onclick=()=>$('info').close();
+const questions=[
+ ['ما التحويل الحراري عند تسخين '+ltr('0.5 kg')+' من الماء من '+ltr('20 °C')+' إلى '+ltr('60 °C')+'؟',['41850 J','83700 J','−83700 J'],1,ltr('Q = 0.5 × 4185 × 40 = 83700 J')],
+ ['ما الطاقة اللازمة لانصهار '+ltr('0.2 kg')+' من الجليد عند '+ltr('0 °C')+'؟',['67000 J','335000 J','−67000 J'],0,ltr('Q = m·Lf = 0.2 × 335000 = 67000 J')],
+ ['في منحنى التسخين، لماذا يبقى الخط أفقيا عند '+ltr('100 °C')+' رغم استمرار التسخين؟',['توقّف التحويل الحراري','انتهى التبخر','تُستعمل الطاقة في التبخر'],2,'تتغلب الجزيئات على قوى التماسك وتثبت درجة الحرارة حتى يكتمل التبخر.'],
+ ['نمزج '+ltr('0.2 kg')+' من الماء عند '+ltr('80 °C')+' مع '+ltr('0.3 kg')+' عند '+ltr('20 °C')+' دون مسعر. ما درجة التوازن؟',['50 °C','44 °C','60 °C'],1,'للماء نفس السعة الحرارية الكتلية، إذن '+ltr('θf = (0.2 × 80 + 0.3 × 20)/0.5 = 44 °C')],
+ ['إذا كان المكافئ المائي للمسعر '+ltr('50 g')+'، فما سعته الحرارية؟',['209.25 J/°C','209250 J/°C','83.7 J/°C'],0,'نحوّل إلى الكيلوغرام ثم نحسب '+ltr('C = 0.05 × 4185 = 209.25 J/°C')],
+ ['أي عبارة تميّز بين درجة الحرارة والتحويل الحراري؟',['درجة الحرارة طاقة بالجول','كل تحويل حراري يرفع درجة الحرارة','درجة الحرارة مؤشر، والتحويل الحراري انتقال للطاقة'],2,'يمكن للجسم أن يكتسب طاقة أثناء الانصهار دون تغير درجة حرارته.'],
+ ['عند تبريد بخار الماء، ما إشارة التحويل الحراري أثناء التمييع؟',['Q > 0','Q < 0','Q = 0'],1,'التمييع تحول ناشر للطاقة، لذا '+ltr('Q = −m·Lv')]
+];
+function quiz(){let score=0,count=0;const box=$('questions');box.replaceChildren();function update(){$('points').innerHTML='النقاط: '+ltr(score+' / '+questions.length)+' · المحاولات: '+ltr(count)}update();
+ questions.forEach(([q,opts,key,why],i)=>{const s=document.createElement('section');s.innerHTML=`<h3>${ltr(i+1)}. ${q}</h3>`;box.append(s);opts.forEach((opt,k)=>{const btn=document.createElement('button');btn.className='choice';btn.innerHTML=/^[A-Za-z0-9−]/.test(opt)?ltr(opt):opt;s.append(btn);btn.onclick=()=>{
+ const right=k===key;count++;if(right)score++;update();s.querySelectorAll('button').forEach((b,j)=>{b.disabled=true;if(j===key)b.classList.add('good');else if(j===k)b.classList.add('bad')});s.insertAdjacentHTML('beforeend',`<div role="status" class="note"><b class="${right?'good':'bad'}">${right?'إجابة صحيحة':'إجابة غير صحيحة'}</b><br>${why}</div>`)
+ }})})}
+$('again').onclick=quiz;quiz();setup();
+</script>
+</body></html>

@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>راسم الاهتزاز المهبطي — مكثفة ووشيعة | Kadripro</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffd277;--line:#354456;--muted:#bfcede;--green:#46f6c0;--yellow:#ffe264;--blue:#8bcbff;--panel:#121e2d}
+body{margin:0;background:radial-gradient(ellipse at 80% 0,#18293d,transparent 750px),#080f19;color:#f5f8ff;font:18px/1.6 Tahoma,Arial,sans-serif}
+main,header,footer{width:min(1440px,96%);margin:auto}
+header,.row,.title,.actions,.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header{padding:22px 0;border-bottom:1px solid #846d42;margin-bottom:20px}
+.brand{flex-wrap:nowrap}.brand svg{width:58px;flex:none}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3vw,36px);line-height:1.35}h2{font-size:23px}h3{font-size:20px;color:var(--gold)}
+header p,.hint,small,footer{color:var(--muted);font-size:17px}
+.gold,.logo{color:var(--gold)}.logo{font:bold 23px Georgia;letter-spacing:1px}
+button,select,input{font:inherit;max-width:100%;accent-color:var(--gold)}button,select,summary,input[type=range],label:has(input[type=checkbox]){cursor:pointer}
+button,select,input[type=number]{border:1px solid #465970;border-radius:10px;background:#203147;color:white;min-height:44px;padding:5px 13px;font-weight:bold}
+button:hover,select:hover{filter:brightness(1.18);border-color:var(--gold)}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button:active{transform:translateY(1px)}button.on,.amber{background:var(--gold);color:#241c0e;border-color:var(--gold)}
+.mint{background:var(--green);color:#06271e;border-color:transparent}.blue{background:#23598b;border-color:#498ac6}
+input[type=range]{margin:0;width:100%;height:30px;direction:ltr}input[type=checkbox]{width:21px;height:21px;margin:0;vertical-align:middle}
+bdi,output,.formula,select,input[type=number]{direction:ltr;unicode-bidi:isolate;font-family:Consolas,'Courier New',monospace;font-variant-numeric:tabular-nums}
+output,.formula{display:block;overflow-wrap:anywhere}.formula{color:var(--blue);font-weight:bold;text-align:center;margin:7px 0}
+[hidden]{display:none!important}.lab,.pair,.scales,.readings{display:grid;gap:16px;align-items:start}
+.lab{grid-template-columns:minmax(320px, .84fr) minmax(0,1.8fr)}.pair{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.card,dialog{background:var(--panel);border:1px solid #67593f;border-radius:18px;padding:18px;box-shadow:0 10px 24px #0002;min-width:0}
+.card>.row:first-child,h2:not(.row h2){margin-bottom:12px}.section{margin-top:18px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#09121e;padding:5px;border-radius:13px;margin-top:10px}
+.tabs button{padding:5px;font-size:18px;line-height:1.4}.tabs:first-of-type button{font-size:20px}
+.diagram{width:100%;max-height:212px;display:block;margin:8px auto;color:#e7eef7;direction:ltr}
+.diagram text{font:bold 17px Consolas,monospace;fill:currentColor;stroke:none}.diagram .a{fill:var(--green)}.diagram .b{fill:var(--yellow)}
+.inset,.tau,.example{border-radius:12px;padding:12px;background:#0b1624;border:1px solid var(--line)}
+.params{margin:12px 0}.param{padding:7px 0 1px;border-top:1px solid var(--line)}.param .row{gap:5px}.param input[type=number]{background:#091421;color:var(--gold);width:103px;text-align:center;padding:2px;min-height:40px}
+.param bdi{min-width:28px;display:inline-block}.tau{background:#2a261f;border-color:#856b38;text-align:center}.tau output{color:var(--gold);font-weight:bold;font-size:21px}
+.scope{padding:15px;border-color:#ad8a4b}.scope .title{gap:8px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 10px #46f6c087}
+.screen{background:#030b13;border:1px solid #4b6172;border-radius:14px;overflow:hidden;box-shadow:0 0 0 4px #09111c}
+canvas{display:block;width:100%;aspect-ratio:1.65;touch-action:none;cursor:crosshair;direction:ltr}canvas:focus-visible{outline-offset:-4px}
+.scales,.readings{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;text-align:center;margin:12px 0;align-items:stretch}
+.scales>div,.readings>div{padding:8px;background:#0b1624;border:1px solid var(--line);border-radius:10px;min-width:0}
+.scales select{width:100%;padding:4px;text-align:center;margin-top:5px}.scales label{font-weight:bold;display:block}.scales small{display:block}
+.ch1{color:var(--green)}.ch2{color:var(--yellow)}.time{color:var(--blue)}#show1{accent-color:var(--green)}
+.actions{gap:8px}.actions button{flex:auto}.tools{display:flex;justify-content:space-around;flex-wrap:wrap;gap:10px;margin:14px 0}.tools label{padding:5px}
+.readings output{font-weight:bold}.readings{margin-bottom:0}.measure{border-top:1px solid var(--line);margin-top:15px;padding-top:12px}.measure input{margin-top:5px}
+.example{margin-top:12px}.example output{text-align:center;color:var(--gold);margin:8px auto;font-weight:bold}
+.lesson p{margin:7px 0}.lesson .inset{margin-top:12px}.lesson h2,.questions h2{color:var(--gold)}
+details{border-top:1px solid var(--line);padding:12px 2px}summary{font-weight:bold}summary::marker{color:var(--gold)}details p{padding:10px;color:#c7e6ff;background:#0b1624;border-radius:8px;margin-top:9px}
+dialog{color:white;width:min(94%,460px)}dialog::backdrop{background:#000a}dialog p{margin:14px 0;overflow-wrap:anywhere}footer{text-align:center;padding:24px 0}
+@media(max-width:1050px){.lab{grid-template-columns:320px minmax(0,1fr);gap:10px}.card{padding:12px}canvas{aspect-ratio:1.3}.scales small{font-size:15px}.scales>div{padding:5px}}
+@media(max-width:870px){.lab,.pair{grid-template-columns:100%}.scope{grid-row:1}.params{display:grid;grid-template-columns:1fr 1fr;gap:10px}header{padding:14px 0;margin-bottom:12px}.brand svg{width:44px}.brand{gap:8px}.row{gap:7px}.settings{scroll-margin-top:8px}canvas{aspect-ratio:1.42}}
+@media(min-width:871px){#jump,#back{display:none}}
+@media(max-width:580px){.params{display:block}.scope{padding:9px}.title h2{font-size:20px}.scales,.readings{gap:4px}.scales label,.scales select,.readings{font-size:16px}.readings>div{padding:5px 1px}.scales small{font-size:14px}.scales select{padding:0;font-family:Arial,sans-serif}.tools{gap:2px;font-size:16px}.actions button,.scope button{font-size:16px;padding:6px 8px}canvas{aspect-ratio:1.06}.brand svg{display:none}.formula,.example output{font-size:16px}.scales>div{padding:5px 2px}.hint{font-size:16px}.card{border-radius:12px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">
+  <svg viewBox="0 0 60 60" aria-hidden="true" fill="none" stroke="#ffd277" stroke-width="3"><rect x="2" y="2" width="56" height="56" rx="14"/><path d="M7 30H15Q22 0 30 30T45 30H53"/></svg>
+  <div><h1>راسم الاهتزاز المهبطي</h1><p>السنة الثالثة ثانوي — دراسة الظواهر الكهربائية: مشاهدة توترات دارتي <bdi>RC</bdi> و<bdi>RL</bdi>.</p></div>
+ </div>
+ <div class="title"><span class="logo">Kadripro</span><button id="about">حول</button></div>
+</header>
+<dialog id="info" aria-labelledby="aboutTitle">
+ <h2 id="aboutTitle">راسم الاهتزاز المهبطي</h2>
+ <p>النسخة 1.0</p>
+ <p>المطور: الأستاذ محمد قادري</p>
+ <p>الإيميل للتواصل: kadri68@gmail.com</p>
+ <form method="dialog"><button class="amber">إغلاق</button></form>
+</dialog>
+<main>
+<div class="lab">
+ <section class="card settings" id="settings">
+  <div class="row"><h2>إعداد الدارة</h2><button id="reset">إعادة الضبط</button></div>
+  <div class="tabs" id="circuits" role="group" aria-label="الدارة"><button>دارة <bdi>RC</bdi></button><button>دارة <bdi>RL</bdi></button></div>
+  <div class="tabs" id="regimes" role="group" aria-label="حالة القاطعة"><button></button><button></button></div>
+  <p id="state" class="hint" style="margin-top:8px"></p>
+  <svg class="diagram" viewBox="0 0 330 205" role="img" aria-labelledby="diagramTitle">
+   <title id="diagramTitle">توصيل المدخلين بالدارة</title>
+   <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M40 86V24H104M40 126V184H224V161M104 65H81V184M150 24H224V48M224 88V121"/>
+    <circle cx="40" cy="106" r="20"/><path d="M34 98H46M40 92V104M34 115H46"/>
+    <rect x="212" y="121" width="24" height="40"/>
+    <path id="capacitor" d="M224 48V63M202 63H246M202 73H246M224 73V88"/>
+    <path id="coil" d="M224 48c-20 0-20 10 0 10s20 10 0 10c-20 0-20 10 0 10s20 10 0 10"/>
+    <path id="switch" stroke="#ffd277" stroke-width="4" d="M150 24H104"/>
+    <g fill="#ffd277" stroke="#ffd277"><circle cx="104" cy="24" r="3"/><circle cx="150" cy="24" r="3"/><circle cx="104" cy="65" r="3"/></g>
+    <path stroke="#46f6c0" d="M224 24H275"/><path stroke="#ffe264" d="M224 184H275"/>
+    <path d="M224 104H265M265 94V114M271 98V110M277 101V107"/>
+    <g fill="currentColor"><circle cx="224" cy="24" r="3"/><circle cx="224" cy="104" r="3"/><circle cx="224" cy="184" r="3"/><circle cx="81" cy="184" r="3"/></g>
+   </g>
+   <text x="5" y="112">E</text><text x="96" y="16">1</text><text x="94" y="85">2</text><text x="170" y="72" id="part">C</text><text x="185" y="148">R</text>
+   <text x="283" y="30" class="a">CH1</text><text x="283" y="190" class="b">CH2</text><text x="285" y="110">COM</text>
+  </svg>
+  <p class="hint">المرجع المشترك <bdi>COM</bdi> عند نقطة التقاء العنصرين. نعكس إشارة المدخل <bdi>CH2</bdi> لعرض <bdi>Ur</bdi> من أعلى المقاومة إلى أسفلها.</p>
+  <div class="params" id="params"></div>
+  <div class="tau"><h3>ثابت الزمن المحسوب</h3><output id="tau"></output><output id="tauDiv"></output><p class="hint" id="guide"></p></div>
+  <div class="actions"><button id="back" class="blue">العودة إلى الشاشة ↑</button></div>
+ </section>
+ <section class="card scope" id="scope">
+  <div class="row"><div class="title"><span class="dot"></span><h2 id="mode"></h2></div><button id="jump">إعداد الدارة ↓</button><button id="theme">شاشة فاتحة</button></div>
+  <div class="screen"><canvas id="plot" tabindex="0" role="slider" aria-label="مؤشر الزمن، حرّكه بالسهمين" aria-valuemin="0" aria-valuemax="10"></canvas></div>
+  <p class="hint" style="margin-top:9px">مبدأ الزمن عند الحافة اليسرى للشبكة. محور الصفر في وسط الشاشة أفقيًا. كل مربع يمثّل تدريجة <bdi>(div)</bdi>.</p>
+  <div class="scales">
+   <div><label class="ch1"><input type="checkbox" id="show1" checked> <bdi id="name1">CH1 · Uc</bdi></label><small id="desc1"></small><select id="sv1" aria-label="الحساسية الشاقولية للمدخل الأول"></select></div>
+   <div><label class="ch2"><input type="checkbox" id="show2" checked> <bdi>CH2 · Ur</bdi></label><small>توتر المقاومة</small><select id="sv2" aria-label="الحساسية الشاقولية للمدخل الثاني"></select></div>
+   <div><label for="sh" class="time">المسح الأفقي</label><small>زمن التدريجة</small><select id="sh"></select></div>
+  </div>
+  <div class="row"><span class="hint">الحساسية الشاقولية لكل مدخل: <bdi>V/div</bdi></span><button id="fit" class="amber">ضبط تلقائي للشاشة</button></div>
+  <div class="tools">
+   <label><input id="tangent" type="checkbox" checked> المماس عند المبدأ</label>
+   <label><input id="percent" type="checkbox" checked> نقطة <bdi>63% / 37%</bdi></label>
+   <label><input id="cursor" type="checkbox"> مؤشر القياس</label>
+  </div>
+  <div class="actions"><button id="play" class="mint">▶ بدء</button><button id="full">عرض كامل</button><button id="save" class="blue">تحميل الشاشة <bdi>PNG</bdi> ↓</button></div>
+  <label class="hint" style="display:block;margin:10px 0"><input id="slow" type="checkbox"> إبطاء العرض التعليمي إلى <bdi>5 s</bdi> على الأقل دون تغيير سلم الزمن</label>
+  <div class="measure">
+   <div class="row"><h3>القراءة المباشرة</h3><button id="atTau">الانتقال إلى <bdi>τ</bdi></button></div>
+   <p class="hint">المس الشاشة أو اسحب المؤشر لاختيار اللحظة. استعمل السهمين للضبط الدقيق.</p>
+   <input id="position" type="range" dir="ltr" min="0" max="10" step="any" aria-label="موضع مؤشر القياس">
+   <div class="readings" dir="ltr"><div class="time">t<output id="timeVal"></output></div><div class="ch1" dir="ltr"><span id="uName"></span><output id="v1"></output></div><div class="ch2">Ur<output id="v2"></output></div></div>
+  </div>
+ </section>
+</div>
+<div class="pair section lesson">
+ <section class="card">
+  <h2>كيف نقرأ الشاشة؟</h2>
+  <p>نعدّ التدريجات الأفقية من اليسار إلى نقطة القياس، والتدريجات الشاقولية من محور الصفر إليها. نأخذ الإشارة سالبة أسفل المحور.</p>
+  <div class="inset">الزمن = عدد التدريجات الأفقية × المسح الأفقي<div class="formula">t (ms) = x (div) × Sh (ms/div)</div>التوتر = عدد التدريجات الشاقولية × الحساسية الشاقولية<div class="formula">U (V) = y (div) × Sv (V/div)</div></div>
+  <h3 class="section">تطور التوترين</h3><p id="physics"></p><div id="laws" class="formula"></div>
+  <p class="hint">يفترض النموذج أن الحالة الدائمة تحققت قبل تبديل وضع القاطعة. في دارة الوشيعة يضمن الوضع <bdi>2</bdi> استمرار مرور التيار عبر المقاومة عند فصل المولد.</p>
+ </section>
+ <section class="card">
+  <h2>تعيين ثابت الزمن من الشاشة</h2>
+  <h3>1. المماس عند المبدأ</h3><p>نرسم المماس للمنحنى عند <bdi>t = 0</bdi>. نسقط نقطة تقاطعه مع المقارب الأفقي على محور الزمن. فاصلتها هي <bdi>τ</bdi>. الخط البنفسجي المتقطع يبيّن هذا الإنشاء.</p>
+  <h3>2. طريقة النسبة</h3><p id="method"></p>
+  <div class="example"><h3>مثال محلول بالقيم الحالية</h3><output id="exTime"></output><p id="exText"></p><output id="exV"></output><p class="hint">نستعمل القيم الكاملة في الحساب ونقرّب النتائج عند العرض. عند <bdi>τ</bdi> تكون النسبتان <bdi>63.21%</bdi> و<bdi>36.79%</bdi> تقريبًا.</p></div>
+ </section>
+</div>
+<section class="card section questions">
+ <h2>جرّب ثم أجب</h2><p class="hint">نفّذ كل تجربة على الشاشة أولًا، ثم اضغط على السؤال لمقارنة استنتاجك بالإجابة.</p>
+ <details><summary>1. في دارة <bdi>RC</bdi>، ثبّت المسح الأفقي وضاعف المقاومة من <bdi>2 kΩ</bdi> إلى <bdi>4 kΩ</bdi>. ماذا يحدث؟</summary><p>عند ثبات سعة المكثفة يتضاعف ثابت الزمن، فتتضاعف المسافة الأفقية اللازمة للوصول إلى النسبة نفسها، ويبقى التوتر النهائي عند الشحن مساويًا لتوتر المولد.</p></details>
+ <details><summary>2. أعد الضبط واختر <bdi>Sh = 10 ms/div</bdi> و<bdi>Sv = 2 V/div</bdi>. أين يقطع المماس المقارب؟</summary><p>بعد تدريجتين أفقيتين: <bdi>τ = 2 × 10 = 20 ms</bdi>. الحساسية الشاقولية لا تدخل في حساب الزمن.</p></details>
+ <details><summary>3. فرّغ المكثفة وأخفِ كل مدخل على حدة. أيهما يعرض توترًا سالبًا؟ ولماذا؟</summary><p>يعرض <bdi>CH1</bdi> توتر المكثفة الموجب، ويعرض <bdi>CH2</bdi> توتر المقاومة السالب. ينعكس اتجاه التيار مع بقاء مرجع قياس التوتر ثابتًا، فنجد <bdi>Ur = −Uc</bdi>.</p></details>
+ <details><summary>4. ثبّت المؤشر وضاعف قيمة <bdi>V/div</bdi> لأحد المدخلين. هل يتغيّر التوتر؟</summary><p>ينخفض عدد التدريجات الشاقولية إلى النصف. يبقى حاصل الضرب <bdi>y × Sv</bdi> ثابتًا، لأن تغيير السلم لا يغيّر الدارة.</p></details>
+ <details><summary>5. طبّق التيار في دارة <bdi>RL</bdi> ثم غيّر المقاومة الداخلية للوشيعة. ما القيمتان في الحالة الدائمة؟</summary><p>يصبح <bdi>Ur = RE/(R+r)</bdi> و<bdi>Ub = rE/(R+r)</bdi>. بزيادة المقاومة الداخلية يزداد توتر الوشيعة النهائي وينقص توتر المقاومة. جرّب <bdi>r = 0 Ω</bdi> لتلاحظ اختفاء توتر الوشيعة في الحالة الدائمة.</p></details>
+ <details><summary>6. أعد الضبط وانقل المؤشر إلى ثابت الزمن. كم يبلغ توتر المكثفة عند الشحن ثم التفريغ؟</summary><p>عند الشحن نقرأ <bdi>Uc ≈ 3.79 V</bdi> أي نحو <bdi>63%</bdi> من <bdi>6 V</bdi>. عند التفريغ نقرأ <bdi>Uc ≈ 2.21 V</bdi> أي نحو <bdi>37%</bdi> من القيمة الابتدائية.</p></details>
+ <details><summary>7. اختر قطع التيار وقارن إشارتي التوترين مباشرة بعد فصل المولد. هل ينعكس التيار؟</summary><p>يحافظ التيار على اتجاهه في اللحظة الأولى ثم يتناقص. يصبح توتر الوشيعة سالبًا بحيث <bdi>Ub + Ur = 0</bdi>، وتتحول الطاقة المغناطيسية المخزنة إلى حرارة في المقاومتين.</p></details>
+</section>
+<section class="card section"><h2 class="gold">الخلاصة</h2><div class="pair"><div class="inset">ثابت الزمن بالثانية عند استعمال الوحدات الدولية<div class="formula">RC : τ = R × C<br>RL : τ = L / (R + r)</div></div><div class="inset">قراءة الزمن والتوتر من الشاشة<div class="formula">t = x × Sh &nbsp; | &nbsp; U = y × Sv<br>x(τ) = τ / Sh</div></div></div></section>
+</main>
+<footer><span class="logo">Kadripro</span> · السنة الثالثة ثانوي · الفيزياء</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), canvas=$('plot'), ctx=canvas.getContext('2d');
+const specs=[['E','توتر المولد','V',0.1,40,0.1,6],['R','المقاومة','Ω',10,10000,1,2000],['C','سعة المكثفة','µF',0.5,1000,0.5,10],['L','ذاتية الوشيعة','H',0.1,3,0.1,1],['r','المقاومة الداخلية','Ω',0,100,1,20]];
+const values={};
+let rl=false,off=false,light=false,sv=[2,2],sh=10,tau=20,peak=6,base=0,probe=2;
+let width,height,grid,playing=false,frame=0,progress=1,started=0;
+const fmt=(x,n=4)=>Math.abs(x)<1e-12?'0':String(+x.toPrecision(n));
+const ms=x=>fmt(x,5)+' ms';
+const unitTime=x=>x>=1000?fmt(x/1000,5)+' s':x<1?fmt(x*1000,5)+' µs':ms(x);
+const symbol=()=>rl?'Ub':'Uc';
+const checked=id=>$(id).checked;
+const visible=()=>[checked('show1'),checked('show2')];
+function scales(id,options,unit){
+ for(const n of options)$(id).add(new Option(n+' '+unit,n));
+ $(id).onchange=()=>{probe=Math.min(10,probe*sh/+$('sh').value);update(false)};
+}
+const volts=[0.001,0.002,0.005,0.01,0.02,0.05,0.1,0.2,0.5,1,2,5,10,20];
+const sweeps=[0.001,0.002,0.005,0.01,0.02,0.05,0.1,0.2,0.5,1,2,5,10,20,40,50,100,200,500,1000,2000,5000,10000];
+scales('sv1',volts,'V/div');scales('sv2',volts,'V/div');scales('sh',sweeps,'ms/div');
+for(const [key,label,unit,min,max,step,initial] of specs){
+ const box=document.createElement('div');box.className='param';box.id='box'+key;
+ box.innerHTML=`<div class="row"><label for="${key}">${label} <bdi>${key}</bdi></label><div dir="ltr"><input type="number" id="${key}" min="${min}" max="${max}" step="${step}" value="${initial}"> <bdi>${unit}</bdi></div></div><input type="range" aria-label="${label}" id="bar${key}" min="${min}" max="${max}" step="${step}" value="${initial}">`;
+ $('params').append(box);
+ const num=$(key),bar=$('bar'+key);
+ bar.oninput=()=>{num.value=bar.value;values[key]=+bar.value;update(false)};
+ num.oninput=()=>{if(num.validity.valid && num.value!==''){bar.value=num.value;values[key]=+bar.value;update(false)}};
+ num.onchange=()=>{bar.value=num.value||values[key];bar.oninput()};
+}
+function compute(){
+ const {E,R,C,L,r}=values;
+ tau=rl?1000*L/(R+r):R*C/1000;
+ peak=rl?E*R/(R+r):E;
+ base=rl?E*r/(R+r):0;
+}
+// All horizontal coordinates use milliseconds. Both channels keep fixed polarities.
+function sample(t){
+ const d=Math.exp(-t/tau),rise=-Math.expm1(-t/tau);
+ if(rl)return off?[-peak*d,peak*d]:[base+peak*d,peak*rise];
+ return off?[peak*d,-peak*d]:[peak*rise,peak*d];
+}
+function fit(){
+ const scale=v=>volts.find(n=>v<=3.8*n)||20;
+ $('sv1').value=scale(off?peak:values.E);$('sv2').value=scale(peak);
+ $('sh').value=sweeps.find(n=>n>=tau/2.2)||10000;
+ probe=tau/+$('sh').value;
+}
+function tabs(id,which){
+ [...$(id).children].forEach((b,i)=>{b.classList.toggle('on',i===+which);b.setAttribute('aria-pressed',String(i===+which))});
+}
+function describe(){
+ const a=rl?'تطبيق التيار':'شحن المكثفة',b=rl?'قطع التيار':'تفريغ المكثفة';
+ $('regimes').children[0].textContent=a;$('regimes').children[1].textContent=b;
+ tabs('circuits',rl);tabs('regimes',off);
+ $('state').textContent=off?'الوضع 2: فصل المولد وغلق مسار التفريغ.':rl?'الوضع 1: غلق القاطعة وإقامة التيار في الوشيعة.':'الوضع 1: غلق القاطعة والشحن.';
+ $('mode').innerHTML=`الشاشة · <bdi>${rl?'RL':'RC'}</bdi> · ${off?b:a}`;
+ $('switch').setAttribute('d',off?'M150 24L104 65':'M150 24H104');
+ $('coil').style.display=rl?'':'none';$('capacitor').style.display=rl?'none':'';
+ $('part').textContent=rl?'L,r':'C';$('diagramTitle').textContent=$('mode').textContent+'، '+$('state').textContent;
+ $('boxC').hidden=rl;$('boxr').hidden=$('boxL').hidden=!rl;
+ $('name1').textContent='CH1 · '+symbol();$('desc1').textContent=rl?'توتر الوشيعة':'توتر المكثفة';$('uName').textContent=symbol();
+ $('physics').textContent=rl?(off?'عند قطع التيار يبقى اتجاهه محفوظًا ويتناقص تدريجيًا. تعكس الوشيعة إشارة توترها.':'يتزايد التيار تدريجيًا. يبقى توتر على طرفي الوشيعة في الحالة الدائمة بسبب مقاومتها الداخلية.'):(off?'تفرغ المكثفة عبر المقاومة فينعكس اتجاه التيار ويصبح توتر المقاومة سالبًا حسب المرجع المختار.':'يبدأ الشحن والمكثفة غير مشحونة. يزداد توترها ويتناقص توتر المقاومة، ومجموعهما يساوي توتر المولد.');
+ $('laws').innerHTML='d = exp(−t/τ)<br>'+(rl?'I₀ = E/(R+r)<br>'+(off?'i = I₀ d<br>Ur = R i &nbsp; Ub = −Ur':'i = I₀ (1−d)<br>Ur = R i &nbsp; Ub = E−Ur<br>Ur(∞) ≈ '+fmt(peak)+' V<br>Ub(∞) ≈ '+fmt(base)+' V'):(off?'Uc = E d<br>Ur = −E d':'Uc = E (1−d)<br>Ur = E d'));
+ $('method').innerHTML=(rl?'نتابع توتر المقاومة لأنه يتناسب مع شدة التيار. عند ثابت الزمن يبلغ التيار ':'نتابع توتر المكثفة. عند ثابت الزمن يبلغ توترها ')+`<bdi>${off?'37%':'63%'}</bdi> تقريبًا من القيمة ${off?'الابتدائية':'النهائية'}. نسقط النقطة المعلّمة على محور الزمن.`;
+}
+function example(){
+ const x=tau/sh,k=rl?1:0,u=sample(tau)[k],name=rl?'Ur':'Uc';
+ $('tau').textContent='τ = '+(rl?'L/(R+r)':'R × C')+' ≈ '+unitTime(tau);
+ $('tauDiv').textContent=ms(tau)+' / '+sh+' ms/div ≈ '+fmt(x)+' div';
+ const clipped=visible().some((v,i)=>v&&Math.max(Math.abs(sample(0)[i]),Math.abs(sample(Infinity)[i]))>4*sv[i]);
+ $('guide').textContent=clipped||x>10||x<0.3?'المنحنى مقصوص أو ثابت الزمن خارج مجال القراءة المريح. اضغط على ضبط تلقائي للشاشة.':'اقرأ المسافة من الحافة اليسرى إلى الخط البنفسجي عند إظهار المماس.';
+ $('exTime').textContent=`τ ≈ ${fmt(x,6)} div × ${sh} ms/div ≈ ${ms(tau)}`;
+ $('exText').innerHTML=`عند ثابت الزمن نقرأ توتر ${rl?'المقاومة':'المكثفة'} على المدخل <bdi>CH${k+1}</bdi>:`;
+ $('exV').innerHTML=`${name}(τ) ≈ ${off?'0.36788':'0.63212'} × ${fmt(peak,6)} V<br>≈ ${fmt(u/sv[k],6)} div × ${sv[k]} V/div<br>≈ ${fmt(u)} V`;
+}
+function readProbe(){
+ const t=probe*sh,us=sample(t);
+ $('position').value=probe;canvas.setAttribute('aria-valuenow',probe);canvas.setAttribute('aria-valuetext',ms(t));
+ $('timeVal').innerHTML=fmt(probe)+' div<br>'+ms(t);
+ us.forEach((u,i)=>$('v'+(i+1)).innerHTML=fmt(u/sv[i])+' div<br>'+fmt(u)+' V');
+}
+function update(auto){
+ stop();progress=1;compute();if(auto)fit();
+ sv=[+$('sv1').value,+$('sv2').value];sh=+$('sh').value;
+ describe();example();readProbe();draw();
+}
+function reset(){
+ rl=off=light=false;$('theme').textContent='شاشة فاتحة';
+ for(const [key,,,,,,initial] of specs){values[key]=initial;$(key).value=$('bar'+key).value=initial}
+ for(const id of ['show1','show2','tangent','percent'])$(id).checked=true;
+ $('cursor').checked=$('slow').checked=false;update(true);
+}
+function resize(){
+ const rect=canvas.getBoundingClientRect();width=rect.width;height=rect.height;
+ const ratio=Math.max(2,window.devicePixelRatio||1);
+ canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
+ ctx.setTransform(canvas.width/width,0,0,canvas.height/height,0,0);
+ const pad=width<480?13:22;
+ grid={left:pad,top:40,dx:(width-2*pad)/10,dy:(height-82)/8,zero:height/2-1};
+ draw();
+}
+function X(div){return grid.left+div*grid.dx}
+function Y(u,i){return grid.zero-u/sv[i]*grid.dy}
+function line(x,y,a,b,color,size=1,dash=[]){
+ ctx.beginPath();ctx.setLineDash(dash);ctx.strokeStyle=color;ctx.lineWidth=size;ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.stroke();ctx.setLineDash([]);
+}
+function text(str,x,y,color,align='center',size=14){
+ ctx.font=`bold ${size}px Consolas, monospace`;ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(str,x,y);
+}
+function point(x,y,color){
+ ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle=light?'#fff':'#060c14';ctx.lineWidth=1.5;ctx.stroke();
+}
+function draw(){
+ if(!grid)return;
+ const {top,zero,dy,dx}=grid,bottom=top+8*dy,left=X(0),right=X(10),small=width<510;
+ const ink=light?'#132f42':'#d5eaff',faint=light?'#b9cdd6':'#213b48',axis=light?'#597485':'#668995';
+ const colors=light?['#007355','#ae5900']:['#46f6c0','#ffe264'],purple=light?'#7226ae':'#d1a0ff';
+ const shown=visible(),k=shown[+rl]?+rl:1-Number(rl),tx=X(tau/sh),font=small?11:15;
+ ctx.fillStyle=light?'#f5fbff':'#040e16';ctx.fillRect(0,0,width,height);
+ for(let i=0;i<=10;i++)line(X(i),top,X(i),bottom,i===5?axis:faint,i===5?1.5:1);
+ for(let j=-4;j<=4;j++)line(left,zero+j*dy,right,zero+j*dy,j?faint:axis,j?1:1.8);
+ for(let i=0;i<=50;i++)line(X(i/5),zero-3,X(i/5),zero+3,axis);
+ for(let i=-20;i<=20;i++)line(X(5)-3,zero+i*dy/5,X(5)+3,zero+i*dy/5,axis);
+ text(`CH1 ${symbol()} ${shown[0]?sv[0]+' V/div':'OFF'}`,left,19,colors[0],'left',font);
+ text(`CH2 Ur ${shown[1]?sv[1]+' V/div':'OFF'}`,right,19,colors[1],'right',font);
+ text('0',left-3,zero,ink,'right',font);text('t=0',left,bottom+21,ink,'left',font);
+ text(sh+' ms/div',right,bottom+21,ink,'right',font);
+ const marker=checked('tangent')||checked('percent');
+ if(marker){
+  const label=`τ ${fmt(tau/sh,3)} div · ${fmt(tau,4)} ms`;
+  text(label,width*.435,bottom+21,purple,'center',Math.min(small?11:14,width*.54/(label.length*.61)));
+ }
+ ctx.save();ctx.beginPath();ctx.rect(left-1,top-1,10*dx+2,8*dy+2);ctx.clip();
+ if(marker&&tx<=right+0.01)line(tx,top,tx,bottom,purple,1.5,[5,5]);
+ if(checked('tangent')){
+  const ys=Y(sample(0)[k],k),yf=Y(sample(Infinity)[k],k);
+  line(left,yf,right,yf,purple,1.5,[7,5]);line(left,ys,tx,yf,purple,2,[6,4]);point(tx,yf,purple);
+ }
+ for(let i=0;i<2;i++)if(shown[i]){
+  ctx.beginPath();const n=Math.max(1,Math.ceil(10*dx*progress*2));
+  for(let j=0;j<=n;j++){
+   const x=10*progress*j/n,y=Y(sample(x*sh)[i],i);
+   if(j)ctx.lineTo(X(x),y);else ctx.moveTo(X(x),y);
+  }
+  ctx.lineWidth=small?2.2:2.8;ctx.strokeStyle=colors[i];ctx.shadowColor=colors[i];ctx.shadowBlur=light?0:9;ctx.stroke();ctx.shadowBlur=0;
+ }
+ if(checked('percent')&&tx<=right+0.01){
+  const y=Y(sample(tau)[k],k),rising=k===(rl?1:0)&&!off;
+  line(left,y,tx,y,colors[k],1.5,[3,4]);point(tx,y,colors[k]);
+  const tag=rl&&!off&&k===0&&base>0?'Ub(τ)':rising?'63%':'37%';
+  text(tag,tx+(tx>right-60?-8:8),y+(y<top+24?17:-15),colors[k],tx>right-60?'right':'left',font);
+ }
+ if(checked('cursor')){
+  const x=X(probe);line(x,top,x,bottom,ink,1.4,[3,3]);
+  sample(probe*sh).forEach((v,i)=>{if(shown[i])point(x,Y(v,i),colors[i])});
+  ctx.fillStyle=ink;ctx.beginPath();ctx.moveTo(x-6,top);ctx.lineTo(x+6,top);ctx.lineTo(x,top+9);ctx.fill();
+ }
+ ctx.restore();
+}
+function stop(){cancelAnimationFrame(frame);playing=false;$('play').textContent='▶ بدء'}
+const duration=()=>Math.max(checked('slow')?5000:0,10*sh);
+$('slow').onchange=()=>{started=performance.now()-progress*duration()};
+function animate(now){
+ progress=Math.min(1,Math.max(0,(now-started)/duration()));draw();
+ if(progress<1)frame=requestAnimationFrame(animate);else stop();
+}
+$('play').onclick=()=>{
+ if(playing){stop();$('play').textContent='▶ متابعة';return}
+ if(progress>=1)progress=0;
+ playing=true;started=performance.now()-progress*duration();$('play').textContent='Ⅱ إيقاف مؤقت';draw();frame=requestAnimationFrame(animate);
+};
+$('full').onclick=()=>{stop();progress=1;draw()};
+function move(x){probe=Math.min(10,Math.max(0,x));$('cursor').checked=true;readProbe();draw()}
+function pick(e){move((e.clientX-canvas.getBoundingClientRect().left-grid.left)/grid.dx)}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pick(e)};
+canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))pick(e)};
+$('position').oninput=e=>move(+e.target.value);
+canvas.onkeydown=$('position').onkeydown=e=>{
+ const d=e.shiftKey?0.01:0.1,keys={ArrowLeft:probe-d,ArrowRight:probe+d,ArrowUp:probe+d,ArrowDown:probe-d,Home:0,End:10};
+ if(Object.hasOwn(keys,e.key)){e.preventDefault();move(keys[e.key])}
+};
+$('atTau').onclick=()=>{if(tau/sh>10)update(true);move(tau/sh)};
+$('fit').onclick=()=>update(true);$('reset').onclick=reset;
+['circuits','regimes'].forEach((id,j)=>[...$(id).children].forEach((btn,i)=>btn.onclick=()=>{
+ if(j)off=!!i;else rl=!!i;update(!j);
+}));
+for(const id of ['show1','show2'])$(id).onchange=()=>{
+ if(!visible().some(Boolean))$(id==='show1'?'show2':'show1').checked=true;
+ example();draw();
+};
+for(const id of ['percent','tangent','cursor'])$(id).onchange=draw;
+$('theme').onclick=()=>{light=!light;$('theme').textContent=light?'شاشة داكنة':'شاشة فاتحة';draw()};
+$('save').onclick=()=>{const a=document.createElement('a');a.download=`Kadripro-${rl?'RL':'RC'}-${off?'off':'on'}.png`;a.href=canvas.toDataURL('image/png');a.click()};
+$('about').onclick=()=>$('info').showModal();
+$('jump').onclick=()=>$('settings').scrollIntoView();$('back').onclick=()=>$('scope').scrollIntoView();
+reset();resize();new ResizeObserver(resize).observe(canvas);
+</script>
+</body>
+</html>

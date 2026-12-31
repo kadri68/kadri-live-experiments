@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ar-DZ" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المعايرة pH-مترية | السنة الثانية ثانوي</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;--gold:#ffcf72;--line:#604f36;--cyan:#55e2ec;--mint:#53e2ae;--dim:#b9c8dc;--panel:#101e30}
+body{margin:0;background:radial-gradient(ellipse at 52% 0,#152940,transparent 65%),#070f1b;color:#f6f9ff;font:17px/1.65 Tahoma,Arial,sans-serif;min-height:100vh}
+main{max-width:1580px;margin:auto;padding:18px 3% 40px}header,.row,nav,.title,label,.spread{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.spread,header{justify-content:space-between}header{margin-bottom:18px}.title{gap:14px}.logo{background:#30291f;border:1px solid #93703e;border-radius:17px;padding:9px;color:var(--gold);width:58px;height:58px}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,2.3vw,36px);line-height:1.35}h1 span,h3,strong{color:var(--gold)}small,.dim{color:var(--dim);font-size:15px}button,input,select{font:inherit;font-weight:bold;border:1px solid #405673;border-radius:10px;color:inherit;background:#1c3049;padding:8px 13px;max-width:100%;min-width:0}button,select,input[type=checkbox],input[type=range]{cursor:pointer}button{transition:background .15s,transform .15s}button:hover{background:#2b4768;border-color:#9bb5ce}button:active{transform:scale(.97)}:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}button:disabled{opacity:.55;cursor:default}button.gold,nav .active{background:var(--gold);color:#281d0e;border-color:#ffda92}button.green{color:#062820;background:var(--mint);border-color:transparent}button.stop{background:#ff9389;color:#321514}.outline{color:var(--gold);border-color:#977444;background:#2a251e}nav{gap:4px;background:#081322;padding:4px;border:1px solid #293b51;border-radius:14px}nav button{background:none;border-color:transparent;color:var(--dim);padding:6px 16px}button svg{width:21px;height:21px;vertical-align:middle;margin-left:5px}
+.grid,.pair,.metrics,.doses,.double{display:grid;gap:16px;grid-template-columns:minmax(270px,.86fr) minmax(330px,1.1fr) minmax(360px,1.3fr)}.pair{grid-template-columns:1fr 1.5fr;margin-top:16px}.double{grid-template-columns:repeat(2,minmax(0,1fr))}.card{min-width:0;padding:17px;border-radius:19px;background:linear-gradient(145deg,#14253a,#0e1929 78%);border:1px solid var(--line);box-shadow:0 8px 26px #0002}.card h2{font-size:21px;display:flex;gap:10px;align-items:center;margin-bottom:14px}.num{font:bold 16px Arial;color:var(--gold);background:#3b3021;border:1px solid #806238;padding:7px;border-radius:10px}.full,select{width:100%}.box{background:#091524;border:1px solid #2a3d54;border-radius:13px;padding:12px;margin-top:12px}.box b,.cyan{color:var(--cyan)}.box.second b,.mint{color:var(--mint)}.control{margin-top:10px}.control label{justify-content:space-between;gap:3px;font-size:15px}input[type=number]{padding:4px;width:88px;text-align:center;background:#071321;direction:ltr;color:white;font: bold 18px/1.5 Arial}input[type=range]{width:100%;accent-color:var(--cyan);margin:9px 0 0;direction:ltr}.second input{accent-color:var(--mint)}input[type=checkbox]{accent-color:var(--gold);width:20px;height:20px;margin:0}select{margin-top:6px;padding:7px}hr{border:0;border-top:1px solid #314057;margin:13px 0}.apparatus{width:100%;display:block;margin:auto;max-height:430px}.apparatus text{fill:#e1ebfa;font:bold 15px Tahoma,Arial;direction:rtl}.apparatus .leader{fill:none;stroke:#7896b8;stroke-dasharray:3 3;stroke-width:1.3}.apparatus .digital{direction:ltr;font:bold 23px monospace;fill:#053c34}.apparatus .scale{direction:ltr;font:11px Arial}.fall{animation:fall .32s ease-in forwards}@keyframes fall{from{transform:translateY(0);opacity:1}to{transform:translateY(76px);opacity:0}}#bar{transform-origin:198px 339px;animation:spin 1s ease-in-out infinite alternate}@keyframes spin{to{transform:scaleX(.28)}}.doses{grid-template-columns:1.6fr repeat(3,1fr);gap:6px;margin:9px 0}.doses button{padding:8px 3px;color:#a8f5ff;border-color:#32607d;background:#153652}.doses button:hover{background:#215171}.grow{flex:1}.metrics{grid-template-columns:1fr 1fr;gap:9px}.metrics div{text-align:center;border:1px solid #30465e;border-radius:13px;background:#091524;padding:7px 1px}.metrics output{display:block;font:bold 30px/1.25 Arial;direction:ltr}.metrics small{font-weight:bold;font-size:14px}.plot{width:100%;display:block;margin:9px 0;background:#081422;border-radius:12px;border:1px solid #273e55;direction:ltr}.plot text{fill:#becfe2;font:14px Arial}.plot .axis{font-weight:bold;fill:#fff}.plot .mark{fill:var(--gold);font:bold 16px Arial}.text p,li{margin:8px 0}.text h3{margin-top:14px;font-size:19px}.formula{display:block;text-align:center;color:var(--cyan);font:bold 19px/1.8 Arial;overflow-wrap:anywhere;margin:8px 0}.note{background:#302a20;color:#ffe0a6;border-radius:10px;padding:9px 12px;margin-top:12px}.scroll{max-height:255px;overflow:auto}table{width:100%;border-collapse:collapse;text-align:center;font-size:16px}td,th{border-bottom:1px solid #304057;padding:7px 3px}th{color:var(--gold);background:#132338;position:sticky;top:0}td{overflow-wrap:anywhere}.swatch{display:inline-block;width:13px;height:13px;background:var(--c);border:1px solid #ffffff77;border-radius:50%;margin-left:4px}dialog{color:white;background:#122137;border:1px solid var(--gold);border-radius:18px;width:min(92%,420px);overflow-wrap:anywhere}dialog::backdrop{background:#020811cc}.quiz p{margin:12px 0}.bad{color:#ffaba6}.quiz .correct{border-color:var(--mint);color:var(--mint)}.quiz .wrong{border-color:#ff9389;color:#ff9389}.quiz button:disabled{opacity:1}[hidden]{display:none!important}[dir=ltr]{unicode-bidi:isolate;font-family:Arial,sans-serif;font-variant-numeric:tabular-nums}.row.tight{gap:6px}.tight button{font-size:15px;padding:7px}.section{margin-top:12px}.center{text-align:center}
+@media(max-width:1120px){.grid{grid-template-columns:1fr 1.2fr}.chart{grid-column:1/-1}.plot{max-height:420px}nav{order:3;width:100%;justify-content:center}nav button{flex:1}}
+@media(max-width:720px){.grid,.double,.pair{grid-template-columns:minmax(0,1fr);gap:12px}main{padding:12px 10px 30px}.card{padding:13px}.logo{display:none}header{gap:8px}.title{width:calc(100% - 76px)}small{font-size:13px}nav button,header button{font-size:15px;padding:7px 4px}header button svg{display:none}header>button{width:65px}body{font-size:16px}table{font-size:14px}.formula{font-size:17px}.card h2{font-size:19px}.apparatus{max-height:none}.plot text{font-size:16px}.metrics output{font-size:26px}}
+@media(prefers-reduced-motion:reduce){#bar{animation:none}}
+</style>
+<main>
+<header>
+<div class="title"><svg class="logo" viewBox="0 0 40 40" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M13 4h14M16 4v12L5 32q-2 4 3 4h24q5 0 3-4L24 16V4M12 23q5-3 9 0t7 0"/><circle cx="17" cy="29" r="1"/><path d="M23 31h1M20 19v1"/></svg><div><h1>المعايرة <span dir="ltr">pH</span>-مترية</h1><small>السنة الثانية ثانوي · المادة وتحولاتها</small></div></div>
+<nav aria-label="أقسام التجربة"><button class="active" data-page="lab">المختبر</button><button data-page="guide">دليل التجربة</button><button data-page="quiz">جرّب ثم أجب</button></nav>
+<button id="about" class="outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 11v6m0-11v2"/></svg>حول</button>
+</header>
+<section id="lab">
+<div class="grid">
+<article class="card"><h2><span class="num">01</span>إعداد المحاليل</h2>
+<button id="reverse" class="full outline">⇄ عكس اتجاه المعايرة</button>
+<div class="box"><b>البيشر · المحلول المعايَر</b><div id="sample"></div>
+<div class="control" id="sampleControl"></div><div id="secret" class="note" hidden>التركيز المولي مجهول. عيّنه من حجم التكافؤ.</div>
+<div class="control" id="volumeControl"></div></div>
+<div class="box second"><b>السحاحة · المحلول المعايِر</b><div id="titrant"></div><div class="control" id="titrantControl"></div></div>
+<div class="section"><label for="indicator"><i class="swatch" id="dot"></i>الكاشف الملون</label><select id="indicator"><option>أزرق البروموثيمول</option><option>الفينول فتالين</option><option>الهيليانتين</option></select></div>
+<hr><label><input type="checkbox" id="unknown">تدريب: تركيز مجهول</label>
+<small>تغيير المعطيات يبدأ معايرة جديدة.</small></article>
+<article class="card"><h2><span class="num">02</span>التجربة الحية</h2>
+<svg class="apparatus" viewBox="0 0 400 402" role="img" aria-label="السحاحة فوق البيشر مع مسبار مغمور ومخلاط مغناطيسي">
+<defs>
+<linearGradient id="glass"><stop stop-color="#cff5ff" stop-opacity=".52"/><stop offset=".14" stop-color="#dffbff" stop-opacity=".13"/><stop offset=".6" stop-color="#88cfff" stop-opacity=".03"/><stop offset=".94" stop-color="#cbf7ff" stop-opacity=".3"/><stop offset="1" stop-color="#709fbb" stop-opacity=".5"/></linearGradient>
+<linearGradient id="steel"><stop stop-color="#59738d"/><stop offset=".45" stop-color="#e0f1fb"/><stop offset="1" stop-color="#425972"/></linearGradient>
+<linearGradient id="water" x2="0" y2="1"><stop stop-color="#61ebff"/><stop offset="1" stop-color="#2399d6" stop-opacity=".6"/></linearGradient>
+<pattern id="ticks" width="20" height="14" patternUnits="userSpaceOnUse"><path d="M0 0h13M0 7h7" stroke="#e1f5ff" stroke-width="1.5"/></pattern>
+</defs>
+<ellipse cx="205" cy="389" rx="139" ry="9" fill="#060c15"/>
+<rect x="81" y="22" width="9" height="348" rx="4" fill="url(#steel)"/><rect x="55" y="371" width="125" height="13" rx="5" fill="#50657b"/>
+<rect x="80" y="87" width="123" height="8" rx="4" fill="url(#steel)"/><rect x="75" y="80" width="21" height="22" rx="5" fill="#42628a"/><circle cx="85" cy="91" r="5" fill="#9bbacf"/>
+<path d="M167 10h30v165l-11 10v29l-4 7-4-7v-29l-11-10z" fill="url(#glass)" stroke="#beeaff" stroke-width="2"/>
+<rect id="column" x="169" y="28" width="26" height="140" fill="url(#water)"/><path d="M169 168h26v6l-10 10h-6l-10-10z" fill="#39bfee"/><ellipse cx="182" cy="10" rx="16" ry="3" fill="#294458" stroke="#ccedff"/>
+<rect x="169" y="27" width="19" height="142" fill="url(#ticks)"/><g class="scale" text-anchor="end"><text class="scale" x="161" y="32">0</text><text class="scale" x="161" y="67">25</text><text class="scale" x="161" y="102">50</text><text class="scale" x="161" y="137">75</text><text class="scale" x="161" y="172">100</text></g>
+<rect x="164" y="188" width="39" height="10" rx="4" fill="#ffb74e"/><circle cx="182" cy="193" r="8" fill="#cb7329" stroke="#ffdc89"/><path d="M178 193h8" stroke="#ffe9b4" stroke-width="3"/>
+<path id="drop" d="M182 222q-10 15 0 15q10 0 0-15" fill="#6de7ff"/>
+<path d="M322 136C322 193 231 133 231 214" fill="none" stroke="#06101a" stroke-width="8"/><path d="M322 136C322 193 231 133 231 214" fill="none" stroke="#8197aa" stroke-width="3"/>
+<rect x="272" y="67" width="104" height="75" rx="10" fill="#38516e" stroke="#93abc5"/><rect x="281" y="76" width="86" height="37" rx="5" fill="#a5f5cc"/><text class="digital" x="324" y="103" text-anchor="middle" id="screen">1.00</text><circle cx="292" cy="127" r="5" fill="#49e8a2"/><rect x="307" y="123" width="17" height="8" rx="3" fill="#9aadc0"/><text x="348" y="132" text-anchor="middle" style="direction:ltr">pH</text>
+<rect x="225" y="216" width="12" height="115" rx="6" fill="url(#steel)" stroke="#aac9df"/><rect x="220" y="204" width="22" height="46" rx="6" fill="#3f78ad" stroke="#82b5eb"/><circle cx="231" cy="325" r="6" fill="#2a3b58"/>
+<path d="M124 251h144l-7 10v80q0 10-10 10H141q-10 0-10-10v-80z" fill="url(#glass)" stroke="#c7eaff" stroke-width="2"/>
+<path id="liquid" opacity=".77"/><ellipse id="surface" cx="196" rx="63" ry="5"/>
+<path d="M140 264v74M252 271h-12m12 13h-7m7 13h-12m12 13h-7m7 13h-12" fill="none" stroke="#fff" opacity=".7" stroke-width="2"/>
+<rect id="bar" x="178" y="335" width="40" height="8" rx="4" stroke="#7b8c94" fill="white"/>
+<rect x="107" y="351" width="178" height="37" rx="9" fill="#365677" stroke="#6d8eb2"/><rect x="107" y="350" width="178" height="9" rx="4" fill="#b7cbdf"/><circle cx="255" cy="373" r="10" fill="#182633" stroke="#849db9"/><path d="M255 373l4-7" stroke="white" stroke-width="2"/><circle cx="126" cy="373" r="4" fill="#63ffc2"/><path d="M144 371h42m-42 5h42" stroke="#92acc9"/>
+<path class="leader" d="M201 41h47M161 193H85M244 226h36M264 300h28M174 339H94M288 370h23"/>
+<g text-anchor="middle"><text x="286" y="44">السحاحة</text><text x="57" y="198">الحنفية</text><text x="322" y="229">المسبار</text><text x="334" y="305">البيشر</text><text x="49" y="344">قضيب التحريك</text><text x="350" y="368">مخلاط</text><text x="350" y="386">مغناطيسي</text><text x="325" y="58" style="font-size:13px">جهاز قياس pH</text></g>
+</svg>
+<div class="spread"><b id="doseTitle"></b><small dir="ltr">mL</small></div>
+<div class="doses"><button data-dose="5">قطرة <span dir="ltr">0.05</span></button><button data-dose="50" dir="ltr">+0.5</button><button data-dose="100" dir="ltr">+1</button><button data-dose="500" dir="ltr">+5</button></div>
+<div class="row"><button id="auto" class="green grow">▶ إضافة تلقائية</button><button id="reset">↺ تصفير</button></div>
+<div class="center section"><small id="level"></small></div></article>
+<article class="card chart"><h2><span class="num">03</span>منحنى المعايرة</h2>
+<div class="metrics"><div><small id="addedLabel"></small><output class="cyan" id="added"></output></div><div><small>قيمة <span dir="ltr">pH</span> الحالية</small><output class="mint" id="ph"></output></div></div>
+<svg class="plot" id="curve" viewBox="0 0 440 315" role="img" aria-label="منحنى المعايرة والنقطة الحالية"></svg>
+<div class="row tight"><button class="outline grow" id="showE">أظهر نقطة التكافؤ</button><button id="derive">المشتقة</button><button id="zoom" aria-label="تكبير حول التكافؤ">تكبير</button></div>
+<svg hidden class="plot" id="slope" viewBox="0 0 440 168" role="img" aria-label="المشتقة بدلالة الحجم"></svg>
+<div class="box"><div id="excess"></div><div id="equiv" hidden></div><div id="stage" class="dim"></div></div>
+<div class="formula" dir="ltr">H₃O⁺ + OH⁻ → 2H₂O</div></article>
+</div>
+<div class="pair">
+<article class="card"><div class="spread"><h2><span class="num">04</span>جدول القياسات</h2><div class="row tight"><button id="export">تصدير <span dir="ltr">CSV</span></button><button id="clear">مسح</button></div></div><div class="scroll" id="scroll"><table><thead><tr><th id="volHead" dir="ltr"></th><th dir="ltr">pH</th></tr></thead><tbody id="rows" dir="ltr"></tbody></table></div></article>
+<article class="card text"><h2><span class="num">05</span>تعيين التركيز المولي</h2><p id="task"></p><div dir="ltr" class="formula" id="relation"></div>
+<form class="row" id="solve"><label><span id="symbol" dir="ltr"></span><input required type="number" min="0.000001" step="any" id="answer" dir="ltr"><span dir="ltr">mol/L</span></label><button class="gold">تحقق</button><button type="button" id="newTask">مجهول جديد</button></form><div id="feedback" aria-live="polite"></div></article>
+</div></section>
+<section id="guide" hidden class="double text">
+<article class="card"><h2><span class="num">01</span>الهدف والأدوات</h2><p>تعيين كمية المادة بواسطة المعايرة: نحدّد التركيز المولي لمحلول حمض قوي أو أساس قوي بتتبّع تغيّر <span dir="ltr">pH</span> في أثناء إضافة محلول معلوم التركيز.</p>
+<h3>الأدوات والمواد</h3><p>سحاحة وحامل، بيشر، جهاز قياس <span dir="ltr">pH</span> ومسبار، مخلاط مغناطيسي وقضيب تحريك، كاشف ملون وماء مقطّر.</p>
+<p>حمض كلور الماء <span dir="ltr">(H₃O⁺ + Cl⁻)</span> وهيدروكسيد الصوديوم <span dir="ltr">(Na⁺ + OH⁻)</span>.</p>
+<span class="formula" dir="ltr">H₃O⁺ + OH⁻ → 2H₂O</span><p>الشاردة <span dir="ltr">Na⁺</span> والشاردة <span dir="ltr">Cl⁻</span> من الشوارد التي لا تشارك في التفاعل.</p></article>
+<article class="card"><h2><span class="num">02</span>خطوات العمل</h2><ol><li>اشطف السحاحة بالمحلول المعايِر، املأها وأزل فقاعات الهواء ثم اضبط الصفر.</li><li>ضع حجما معلوما من المحلول المعايَر في البيشر وأضف قطرات قليلة فقط من الكاشف الملون حتى لا يؤثر في النتيجة.</li><li>عاير جهاز القياس، اشطف المسبار بالماء المقطّر واغمره بعيدا عن قضيب التحريك. شغّل المخلاط وسجّل القراءة الأولى.</li><li>أضف المحلول المعايِر تدريجيا مع التحريك، وقطرة قطرة قرب التكافؤ. اقرأ <span dir="ltr">pH</span> بعد الاستقرار وسجّل الحجم المضاف في كل مرة.</li><li>واصل بعد القفزة ثم استخرج حجم التكافؤ من المنحنى.</li></ol><div class="note">السلامة: ارتدِ نظارات واقية وقفازات. الحمض والأساس كاويان. عند التلامس اغسل فورا بماء وفير وأبلغ الأستاذ.</div></article>
+<article class="card"><h2><span class="num">03</span>نقطة التكافؤ <span dir="ltr">E</span></h2>
+<p>عند التكافؤ تتساوى كميتا مادة الحمض والأساس المتفاعلتين وفق المعادلة، فلا يبقى فائض من أيّ منهما. عند <span dir="ltr">25 °C</span> لهذا التفاعل:</p>
+<span class="formula" dir="ltr">E(V<sub>BE</sub>, 7) &nbsp; · &nbsp; C<sub>A</sub>V<sub>A</sub> = C<sub>B</sub>V<sub>BE</sub></span><p>عند عكس الاتجاه نقرأ حجم الحمض المضاف:</p><span class="formula" dir="ltr">E(V<sub>AE</sub>, 7) &nbsp; · &nbsp; C<sub>B</sub>V<sub>B</sub> = C<sub>A</sub>V<sub>AE</sub></span>
+<h3>أ. طريقة المماسات المتوازية</h3><ol><li>ارسم مماسين متوازيين للمنحنى على جانبي القفزة، أحدهما قبلها والآخر بعدها.</li><li>صل بينهما بقطعة عمودية عليهما وحدّد منتصفها.</li><li>ارسم من المنتصف مستقيما موازيا للمماسين. تقاطعه مع المنحنى يعطي تقريبا <span dir="ltr">E</span>. أسقطها على محور الحجم.</li></ol>
+<h3>ب. طريقة المشتقة</h3><p>فعّل «المشتقة» في المختبر. اقرأ فاصلة القيمة العظمى لـ <span dir="ltr">dpH/dV<sub>B</sub></span> على المنحنى الصاعد. في الاتجاه المعاكس خذ القيمة الصغرى للمشتقة لأن المنحنى نازل. في الحالتين تكون القيمة المطلقة للميل أعظمية.</p></article>
+<article class="card"><h2><span class="num">04</span>اختيار الكاشف الملون</h2><p>نفضّل كاشفا يشمل مجال تغيّر لونه قيمة <span dir="ltr">pH</span> عند التكافؤ.</p>
+<table><thead><tr><th>الكاشف</th><th dir="ltr">pH</th><th>دون المجال</th><th>فوق المجال</th></tr></thead><tbody>
+<tr><td>الفينول فتالين</td><td dir="ltr">8.2–10</td><td>عديم اللون</td><td><i class="swatch" style="--c:#ff57af"></i>وردي</td></tr>
+<tr><td>أزرق البروموثيمول</td><td dir="ltr">6.0–7.6</td><td><i class="swatch" style="--c:gold"></i>أصفر</td><td><i class="swatch" style="--c:#368aff"></i>أزرق</td></tr>
+<tr><td>الهيليانتين</td><td dir="ltr">3.1–4.4</td><td><i class="swatch" style="--c:red"></i>أحمر</td><td><i class="swatch" style="--c:gold"></i>أصفر</td></tr></tbody></table>
+<p>أزرق البروموثيمول هو الأفضل لأن مجاله يشمل <span dir="ltr">7</span> ويظهر أخضر قرب التكافؤ. الفينول فتالين مقبول عمليا بفضل قفزة <span dir="ltr">pH</span> الكبيرة. الهيليانتين غير مناسب وفق معيار الاختيار لأن مجاله لا يشمل <span dir="ltr">7</span>.</p>
+<h3>كيف نحسب القراءة؟</h3><p>نقسم كمية المادة الزائدة على الحجم الكلي باللتر، مع مراعاة التخفيف. قبل تكافؤ الحمض المعايَر بأساس يكون الفائض حمضيا، وبعده أساسيا. ينعكس الترتيب عند تبديل المحلولين.</p><span class="formula" dir="ltr">pH = −log₁₀[H₃O⁺]<br>pOH = −log₁₀[OH⁻] &nbsp; · &nbsp; pH = 14 − pOH</span></article>
+<article class="card"><h2><span class="num">05</span>مثال محسوب</h2><p>عايرنا <span dir="ltr">20 mL</span> من حمض كلور الماء بهيدروكسيد الصوديوم ذي التركيز <span dir="ltr">0.10 mol/L</span>. حدث التكافؤ بعد إضافة <span dir="ltr">16 mL</span>.</p><span class="formula" dir="ltr">C<sub>A</sub> = C<sub>B</sub>V<sub>BE</sub> / V<sub>A</sub><br>= 0.10 × 16 / 20 = 0.080 mol/L</span></article>
+<article class="card"><h2><span class="num">06</span>ماذا تعلمت؟</h2><p>أميّز المحلول المعايِر من المحلول المعايَر، وأربط لون الكاشف بالشوارد الزائدة. أحدّد حجم التكافؤ من القفزة أو المشتقة، ثم أستعمل تناسب كميتي المادة لحساب التركيز المجهول.</p><button class="gold" data-page="quiz">جرّب ثم أجب</button></article>
+</section>
+<section id="quiz" hidden class="quiz"><div class="spread"><h2>جرّب ثم أجب</h2><button id="retry">إعادة الاختبار</button></div><p id="context"></p><div class="double" id="questions"></div><h3 class="section" id="score" aria-live="polite"></h3></section>
+<dialog id="info"><h2>المعايرة <span dir="ltr">pH</span>-مترية</h2><p>النسخة <span dir="ltr">1.0</span></p><hr><p>المطور: الأستاذ محمد قادري</p><p>الإيميل للتواصل: kadri68@gmail.com</p><hr><form method="dialog"><button class="gold full">إغلاق</button></form></dialog>
+</main>
+<script>
+'use strict';
+// Concentrations in mol/L, volumes in mL. The product is in mmol.
+function chemistry(c0,v0,c,v,reverse){
+  var balance=(c0*v0-c*v)*(reverse?-1:1);
+  if(Math.abs(balance)<1e-12) balance=0;
+  var excess=Math.abs(balance)/(v0+v);
+  // Water autoionization: solve x² - excess*x - Kw = 0 for the dominant species.
+  var x=(excess+Math.sqrt(excess*excess+4e-14))/2;
+  var p=-Math.log(x)/Math.LN10;
+  return {ph:balance===0?7:balance>0?p:14-p, balance:balance,eq:c0*v0/c};
+}
+function unknownValue(v0,c,last){
+  var options=[];
+  for(var i=40;i<=180;i++){
+    var value=i/1000,drops=value*v0/(c*.05);
+    if(drops>=80 && drops<=900 && Math.abs(drops-Math.round(drops))<1e-8 && Math.abs(value-last)>1e-6) options.push(value);
+  }
+  return options[Math.floor(Math.random()*options.length)];
+}
+const $=id=>document.getElementById(id), all=s=>Array.from(document.querySelectorAll(s));
+const ltr=s=>'<span dir="ltr">'+s+'</span>', fmt=(x,n=2)=>x.toFixed(n);
+const set=(id,s)=>$(id).innerHTML=s;
+let reverse=false,unknown=false,reveal=false,derivative=false,zoom=false;
+let c0=.1,v0=20,c=.1,units=0,timer=null,historyRows=[],axisMax=0,quizKey='';
+const readAt=v=>chemistry(c0,v0,c,v,reverse);
+const sampleIon=()=>reverse?'B':'A', addedIon=()=>reverse?'A':'B';
+const sym=(name,index)=>name+'<sub>'+index+'</sub>';
+const solution=['حمض كلور الماء '+ltr('(H₃O⁺ + Cl⁻)'),'هيدروكسيد الصوديوم '+ltr('(Na⁺ + OH⁻)')];
+function makeControl(place,id,min,max,step,initial){
+  const attrs=` min="${min}" max="${max}" step="${step}" value="${initial}" dir="ltr"`;
+  set(place,`<label><span id="${id}Lbl"></span><input id="${id}" type="number" required ${attrs}></label><input id="${id}Range" aria-labelledby="${id}Lbl" type="range" ${attrs}>`);
+  const field=$(id),slider=$(id+'Range');
+  slider.oninput=()=>{field.value=fmt(+slider.value,id==='vol'?0:2);changeSettings()};
+  field.oninput=()=>{if(field.validity.valid){slider.value=field.value;changeSettings()}else stop()};
+  field.onchange=field.onblur=()=>{field.value=fmt(+slider.value,id==='vol'?0:2)};
+}
+makeControl('sampleControl','sampleC',.05,.15,.01,'0.10');
+makeControl('titrantControl','titrantC',.05,.15,.01,'0.10');
+makeControl('volumeControl','vol',10,25,1,20);
+function changeSettings(){
+  v0=+$('volRange').value;c=+$('titrantCRange').value;
+  c0=unknown?unknownValue(v0,c,c0):+$('sampleCRange').value;
+  const a=sampleIon(),b=addedIon(),fluid=reverse?'الحمض':'الأساس';
+  set('sample',solution[+reverse]);set('titrant',solution[+!reverse]);
+  set('sampleCLbl','التركيز '+ltr(sym('C',a)+' (mol/L)'));
+  set('volLbl','الحجم '+ltr(sym('V',a)+' (mL)'));
+  set('titrantCLbl','التركيز '+ltr(sym('C',b)+' (mol/L)'));
+  set('doseTitle','إضافة '+fluid);set('addedLabel','حجم '+fluid+' المضاف '+ltr('(mL)'));
+  set('volHead',sym('V',b)+' (mL)');
+  $('sampleControl').hidden=unknown;$('secret').hidden=!unknown;$('unknown').checked=unknown;
+  set('task',unknown?'أضف '+fluid+' حتى تصل إلى منتصف القفزة. اقرأ حجم التكافؤ، ثم احسب التركيز المجهول إلى أقرب '+ltr('0.001 mol/L')+'.':'احسب تركيز المحلول المعايَر من حجم التكافؤ، أو اختر «مجهول جديد» للتدريب دون إظهار التركيز.');
+  set('relation',sym('C',a)+' · '+sym('V',a)+' = '+sym('C',b)+' · '+sym('V',b+'E'));
+  set('symbol',sym('C',a)+' =');reset();
+}
+$('reverse').onclick=()=>{
+  reverse=!reverse;
+  for(const suffix of ['','Range']){
+    const a=$('sampleC'+suffix),b=$('titrantC'+suffix),value=a.value;
+    a.value=b.value;b.value=value;
+  }
+  changeSettings();
+};
+$('unknown').onchange=()=>{unknown=$('unknown').checked;changeSettings()};
+$('newTask').onclick=()=>{unknown=true;changeSettings();$('sample').scrollIntoView({block:'start'})};
+$('solve').onsubmit=event=>{
+  event.preventDefault();const eq=readAt(0).eq;
+  const correct=Math.abs(+$('answer').value-c0)<=.0005+1e-12;
+  const a=sampleIon(),b=addedIon();
+  set('feedback',`<p class="${correct?'mint':'bad'}">${correct?'إجابة صحيحة.':'راجع ترتيب الحجوم في العلاقة.'}</p>نقرأ عند التكافؤ ${ltr(sym('V',b+'E')+' = '+fmt(eq)+' mL')}، ثم نقسم طرفي العلاقة على حجم المحلول المعايَر.<div class="formula" dir="ltr">${sym('C',a)} = ${sym('C',b)} × ${sym('V',b+'E')} / ${sym('V',a)}<br>≈ ${fmt(c)} × ${fmt(eq)} / ${v0} ≈ ${fmt(c0,3)} mol/L</div>`);
+};
+// Blend colors through each indicator's transition interval.
+function indicatorColor(p){
+  const [low,high,palette]=[[6,7.6,['#ffdb36','#4ce17f','#2385ff']],[8.2,10,['#c6eeff42','#ff4eabff']],[3.1,4.4,['#ff3939','#ffdc35']]][$('indicator').selectedIndex];
+  const t=Math.max(0,Math.min(1,(p-low)/(high-low)))*(palette.length-1);
+  const i=Math.min(palette.length-2,Math.floor(t));
+  const rgb=s=>s.slice(1).match(/../g).map(h=>parseInt(h,16));
+  const end=rgb(palette[i+1]),channels=rgb(palette[i]).map((x,j)=>Math.round(x+(end[j]-x)*(t-i)));
+  return `rgba(${channels.slice(0,3).join(',')},${(channels[3]??255)/255})`;
+}
+function equipment(v,p){
+  const color=indicatorColor(p),top=314-(v0+v)*.394;
+  $('column').setAttribute('y',28+v*1.4);$('column').setAttribute('height',140-v*1.4);
+  $('surface').setAttribute('cy',top);$('liquid').setAttribute('d',`M133 ${top}H259V340Q259 349 250 349H142Q133 349 133 340Z`);
+  for(const id of ['surface','liquid']) $(id).setAttribute('fill',color);
+  $('dot').style.background=color;$('screen').textContent=fmt(p);
+  set('level','في السحاحة '+ltr(fmt(100-v)+' mL')+' · في البيشر '+ltr(fmt(v0+v)+' mL'));
+}
+$('indicator').onchange=()=>equipment(units/100,readAt(units/100).ph);
+// Generate the static part of the graph only when its bounds or settings change.
+function graph(isSlope,lo,hi,eq){
+  const left=43,right=419,top=29,bottom=isSlope?126:270;
+  const X=v=>left+(v-lo)*(right-left)/(hi-lo);
+  const delta=.05;
+  const slope=v=>(readAt(v+delta).ph-readAt(Math.max(0,v-delta)).ph)/(delta+Math.min(delta,v));
+  const peak=Math.abs(slope(eq)),yMax=isSlope?(reverse?0:peak):14,yMin=isSlope?(reverse?-peak:0):0;
+  const Y=p=>bottom-(p-yMin)*(bottom-top)/(yMax-yMin);
+  const line=(x,y,u,w,color='#263b51',dash='')=>`<path d="M${x} ${y}L${u} ${w}" stroke="${color}" stroke-dasharray="${dash||'none'}"/>`;
+  const text=(x,y,s,cl='',anchor='middle')=>`<text class="${cl}" x="${x}" y="${y}" text-anchor="${anchor}">${s}</text>`;
+  const b=addedIon(),label=reverse?'حجم الحمض المضاف':'حجم الأساس المضاف';
+  let out=text(left,19,isSlope?'dpH/dV'+b+' (mL⁻¹)':'pH','axis','start');
+  const ticks=isSlope?2:7;
+  for(let i=0;i<=ticks;i++){
+    const p=yMin+i*(yMax-yMin)/ticks,y=Y(p);
+    out+=line(left,y,right,y)+text(left-7,y+5,fmt(p,0),'','end');
+  }
+  for(let i=0;i<=5;i++){
+    const v=lo+i*(hi-lo)/5,x=X(v);
+    out+=line(x,top,x,bottom)+text(x,bottom+19,fmt(v,zoom?2:0));
+  }
+  out+=line(left,top,left,bottom,'#8098b4')+line(left,bottom,right,bottom,'#8098b4');
+  out+=text(185,bottom+38,label,'axis')+text(309,bottom+38,'V'+b+' (mL)','axis');
+  const points=[];
+  for(let i=0;i<=500;i++)points.push(lo+(hi-lo)*i/500);
+  for(let d=1;d>1e-9;d*=.72)points.push(eq-d,eq+d);
+  points.push(eq);points.sort((a,b)=>a-b);
+  const path=points.filter(v=>v>=lo&&v<=hi).map(v=>fmt(X(v))+','+fmt(Y(isSlope?slope(v):readAt(v).ph))).join(' ');
+  out+=`<polyline points="${path}" stroke="${isSlope?'#c8a0ff':'#55e2ec'}" stroke-width="3" stroke-linejoin="round" fill="none"/>`;
+  if(reveal){
+    const x=X(eq),y=Y(isSlope?slope(eq):7);
+    out+=line(x,top,x,bottom,'#ffcf72','5 4')+line(left,y,x,y,'#ffcf72','5 4')+`<circle cx="${x}" cy="${y}" r="7" fill="#091422" stroke="#ffcf72" stroke-width="3"/>`+text(x+16,y+(isSlope&&!reverse?17:-10),'E','mark');
+  }
+  if(!isSlope)out+='<circle id="live" r="6" stroke="#fff" stroke-width="2" fill="#ff8765"/>';
+  set(isSlope?'slope':'curve',out);
+  return {X,Y};
+}
+let coords;
+function plot(v,state,force){
+  const eq=state.eq,hi=zoom?eq+1:Math.min(100,Math.ceil(Math.max(v,eq*1.55,10)/5)*5),lo=zoom?eq-1:0;
+  if(force||hi!==axisMax){
+    axisMax=hi;coords=graph(false,lo,hi,eq);
+    $('slope').toggleAttribute('hidden',!derivative);
+    if(derivative)graph(true,lo,hi,eq);
+  }
+  const live=$('live');live.style.display=v<lo||v>hi?'none':'';
+  live.setAttribute('cx',coords.X(v));live.setAttribute('cy',coords.Y(state.ph));
+  $('showE').textContent=reveal?'أخف نقطة التكافؤ':'أظهر نقطة التكافؤ';
+  $('derive').textContent=derivative?'أخف المشتقة':'المشتقة';$('zoom').textContent=zoom?'تصغير':'تكبير';
+  $('zoom').setAttribute('aria-label',zoom?'تصغير':'تكبير حول التكافؤ');
+  $('equiv').hidden=!reveal;
+  if(reveal)set('equiv','<strong>'+ltr('E ('+fmt(eq)+' mL ; 7.00)')+'</strong> عند '+ltr('25 °C'));
+  set('stage',v<lo||v>hi?'النقطة الحية خارج مجال التكبير.':!state.balance?'عند نقطة التكافؤ':(v<eq?'قبل التكافؤ':'بعد التكافؤ')+' · '+(state.balance>0?'وسط حمضي':'وسط أساسي'));
+}
+function render(force=false){
+  const v=units/100,state=readAt(v);
+  $('added').textContent=fmt(v);$('ph').textContent=fmt(state.ph);
+  const n=Math.abs(state.balance);
+  set('excess',n?'كمية المادة الزائدة: '+ltr((state.balance>0?'H₃O⁺':'OH⁻')+' = '+(n<.0001?n.toExponential(2):+fmt(n,5))+' mmol'):'لا فائض · '+ltr('0 mmol'));
+  equipment(v,state.ph);plot(v,state,force);
+  all('[data-dose]').forEach(b=>b.disabled=units+Number(b.dataset.dose)>10000);
+  $('auto').disabled=units===10000;
+}
+$('showE').onclick=()=>{reveal=!reveal;render(true)};
+$('derive').onclick=()=>{derivative=!derivative;render(true)};
+$('zoom').onclick=()=>{zoom=!zoom;render(true)};
+function clearRows(){historyRows=[];set('rows','');$('export').disabled=true}
+function record(){
+  const row=[fmt(units/100),fmt(readAt(units/100).ph)];historyRows.push(row);
+  $('rows').insertAdjacentHTML('beforeend',`<tr><td>${row[0]}</td><td>${row[1]}</td></tr>`);
+  $('scroll').scrollTop=$('scroll').scrollHeight;$('export').disabled=false;
+}
+$('clear').onclick=clearRows;
+$('export').onclick=()=>{
+  const data='V'+addedIon()+' (mL),pH\r\n'+historyRows.map(row=>row.join(',')).join('\r\n');
+  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([data],{type:'text/csv'}));link.download='titration.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
+};
+function stop(){clearInterval(timer);timer=null;$('auto').textContent='▶ إضافة تلقائية';$('auto').classList.remove('stop')}
+function add(step){
+  if(units+step>10000)return;
+  units+=step;const drop=$('drop');drop.classList.remove('fall');drop.getBoundingClientRect();drop.classList.add('fall');
+  render();record();if(units===10000)stop();
+}
+all('[data-dose]').forEach(b=>b.onclick=()=>{stop();add(+b.dataset.dose)});
+$('auto').onclick=()=>{
+  if(timer!==null){stop();return}
+  $('auto').textContent='Ⅱ إيقاف الإضافة';$('auto').classList.add('stop');
+  timer=setInterval(()=>{
+    const distance=readAt(0).eq-units/100;
+    add(Math.min(10000-units,Math.abs(distance)<1.01?5:50));
+    if(!readAt(units/100).balance)stop();
+  },350);
+};
+function reset(){stop();units=0;reveal=zoom=derivative=false;$('answer').value='';set('feedback','');$('drop').classList.remove('fall');clearRows();render(true);record()}
+$('reset').onclick=reset;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+$('about').onclick=()=>{stop();$('info').showModal()};
+function buildQuiz(force=false){
+  const key=[reverse,c0,v0,c,units].join(':');if(!force&&key===quizKey)return;quizKey=key;
+  const eq=readAt(0).eq,state=readAt(units/100),a=sampleIon(),b=addedIon();
+  set('context','من إعدادات المختبر: نعاير '+(reverse?'أساسا بحمض':'حمضا بأساس')+'، والحجم المضاف الآن '+ltr(fmt(units/100)+' mL')+'.');
+  const qs=[
+    ['ما طبيعة الوسط في البيشر الآن؟',['حمضي','متعادل','أساسي'],state.balance>0?0:state.balance<0?2:1,'القراءة الحالية '+ltr('pH = '+fmt(state.ph))+'؛ نقارنها بالقيمة '+ltr('7')+'.'],
+    ['ما قيمة '+ltr('pH')+' عند تكافؤ هذين المحلولين في '+ltr('25 °C')+'؟',['1','7','14'],1,'لا يبقى فائض من الحمض القوي أو الأساس القوي، فيكون الوسط متعادلا.'],
+    ['أي كاشف ملون يشمل مجاله نقطة التكافؤ؟',['الهيليانتين','الفينول فتالين','أزرق البروموثيمول'],2,'مجال أزرق البروموثيمول '+ltr('6.0–7.6')+' يشمل '+ltr('7')+'.'],
+    ['إذا تضاعف '+ltr(sym('C',a))+' وحده، ماذا يحدث لحجم التكافؤ؟',['يتضاعف','ينخفض إلى النصف','يبقى ثابتا'],0,'تتضاعف كمية المادة في البيشر، فنحتاج إلى ضعف حجم المحلول المعايِر.'],
+    ['عند '+ltr(sym('V',b+'E')+' ≈ '+fmt(eq,4)+' mL')+' و'+ltr(sym('C',b)+' = '+fmt(c)+' mol/L')+' وحجم البيشر الابتدائي '+ltr(v0+' mL')+'، ما قيمة '+ltr(sym('C',a)+' (mol/L)')+'؟',[c0*2,c0/2,c0].map(x=>fmt(x,3)),2,ltr(sym('C',a)+' ≈ '+fmt(c)+' × '+fmt(eq,4)+' / '+v0+' ≈ '+fmt(c0,3)+' mol/L')]
+  ];
+  let count=0,score=0;set('questions','');
+  function result(){set('score',count===qs.length?'النتيجة النهائية: '+ltr(score+' / '+qs.length):'عدد الإجابات: '+ltr(count+' / '+qs.length))}
+  qs.forEach(([question,choices,correct,why],i)=>{
+    const block=document.createElement('article');block.className='card';
+    block.innerHTML=`<span class="num">0${i+1}</span><p>${question}</p><div class="row"></div><p aria-live="polite"></p>`;
+    choices.forEach((choice,j)=>{
+      const btn=document.createElement('button');btn.textContent=choice;if(!isNaN(+choice))btn.dir='ltr';
+      btn.onclick=()=>{
+        const ok=j===correct;count++;score+=+ok;
+        block.querySelectorAll('button').forEach((el,k)=>{el.disabled=true;if(k===correct)el.className='correct'});
+        if(!ok)btn.className='wrong';block.lastChild.className=ok?'mint':'bad';
+        block.lastChild.innerHTML=(ok?'صحيح. ':'إجابة غير صحيحة. ')+why;result();
+      };
+      block.querySelector('.row').append(btn);
+    });$('questions').append(block);
+  });result();
+}
+$('retry').onclick=()=>buildQuiz(true);
+all('[data-page]').forEach(btn=>btn.onclick=()=>{
+  stop();const page=btn.dataset.page;
+  for(const id of ['lab','guide','quiz'])$(id).hidden=id!==page;
+  all('nav button').forEach(b=>{b.classList.toggle('active',b.dataset.page===page);b.setAttribute('aria-pressed',String(b.dataset.page===page))});
+  if(page==='quiz')buildQuiz();window.scrollTo(0,0);
+});
+changeSettings();
+</script>
+</html>

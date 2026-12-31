@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ar-DZ" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ظاهرة تطبيق وقطع التيار في دارة RL | قادري برو</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--bg:#080f19;--card:#101c2b;--line:#826d40;--g:#ffcf70;--fg:#f5f8ff;--soft:#c1cfde;--a:#4ce6c1;--b:#76bdff;--c:#ff9186;--d:#cda4ff;--grid:#304358}
+body{margin:0;background:radial-gradient(ellipse 80% 600px at top right,#193549,transparent),var(--bg);color:var(--fg);font:20px/1.75 Tahoma,Arial,sans-serif;font-variant-numeric:tabular-nums}main,header{width:min(1340px,95%);margin:auto}header{padding:22px 0 4px}h1,h2,h3,p{margin:.4em 0}h1{font-size:clamp(28px,4vw,48px);line-height:1.4}h2{font-size:1.45em;color:var(--g);margin-top:1em}h3{font-size:1.14em}bdi,.math,output,input[type=number],svg,select{direction:ltr;unicode-bidi:isolate;font-family:Arial,sans-serif}bdi{display:inline-block}a{color:var(--soft);text-decoration:none}a:hover,summary:hover{color:var(--g)}nav,.row,.bar,.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bar{justify-content:space-between}nav{border-block:1px solid var(--grid);padding:12px 0;margin-top:18px;gap:12px 26px}.brand{color:var(--g);font-size:24px;font-weight:bold}.brand:before{content:'∿';display:inline-grid;place-items:center;border:2px solid;border-radius:12px;width:42px;line-height:40px;margin-left:12px}.hint,small{color:var(--soft);font-size:.92em}.panel,article,dialog{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(12px,2vw,24px);min-width:0;box-shadow:0 9px 24px #0002}.grid,.lab,.meters{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}.lab{grid-template-columns:minmax(340px, .86fr) minmax(0,1.65fr)}.stack>*+*,.grid+.panel,.lab+.panel{margin-top:16px}.meters{grid-template-columns:repeat(4,1fr);gap:8px}.meter,.math,.screen{background:var(--bg);border-radius:12px;padding:10px;text-align:center}.meter{font-size:18px;color:var(--soft)}output{display:block;font-size:clamp(20px,2vw,28px);font-weight:bold;line-height:1.5}.math{color:var(--g);font-size:1.12em;margin:10px 0;overflow-wrap:anywhere}.screen{padding:0;background-image:radial-gradient(var(--grid) .9px,transparent 1px);background-size:18px 18px}svg{display:block;width:100%;overflow:visible;font-family:Arial,sans-serif}.screen svg{max-height:310px;color:var(--fg);font-size:26px;font-weight:bold}.screen text{fill:currentColor;paint-order:stroke;stroke:var(--bg);stroke-width:6px}.screen .gold,article h3,.gold{color:var(--g)}
+button,select,input{font:inherit;color:inherit;accent-color:var(--a)}button,select,input[type=number]{background:#203349;border:1px solid #526780;padding:7px 14px;border-radius:10px;font-weight:bold;cursor:pointer}button:hover{filter:brightness(1.18);border-color:var(--g)}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid var(--g);outline-offset:3px}.primary,#on[aria-pressed=true]{background:var(--a);color:#06251e;border-color:transparent}.save{background:var(--g);color:#281d08}.danger{color:var(--c)}#off[aria-pressed=true]{background:var(--c);color:#32100c}.mode button{flex:1 1 240px}.field{margin:12px 0}.field label{display:flex;align-items:center;justify-content:space-between;gap:6px}.field input[type=number]{width:94px;text-align:center;background:var(--bg);padding:3px;font-size:20px;color:var(--g);cursor:text}input[type=range]{width:100%;margin:5px 0;display:block;cursor:pointer;height:24px;direction:ltr}input[type=checkbox]{width:21px;height:21px;vertical-align:middle}.legend{gap:8px 18px}.legend label,summary{cursor:pointer;font-weight:bold}.legend span{border-bottom:3px solid;padding:3px}.plot{min-width:0}.chart{direction:ltr;touch-action:pan-y;cursor:crosshair}.chart text{fill:var(--soft)}.scroll{overflow:auto;margin-top:12px}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:center;direction:ltr}th,td{padding:9px 14px;border-bottom:1px solid var(--grid)}th{background:var(--bg);color:var(--g)}tbody tr:hover{background:#839ab322}summary{color:var(--g)}dialog{width:min(92%,670px);color:var(--fg)}dialog::backdrop{background:#010711d9}article h3{margin-top:0}section{scroll-margin-top:12px}main{padding-bottom:60px}.answer{border-right:3px solid var(--a);padding:5px 14px;margin-top:12px}.tag{color:var(--a);font-weight:bold}.wide{grid-column:1/-1}
+@media(max-width:960px){.lab,.grid{grid-template-columns:1fr}.fields{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}.field{margin:5px 0}}
+@media(max-width:660px){body{font-size:19px}.fields{display:block}.meters{grid-template-columns:1fr 1fr}nav{gap:8px 15px}.brand{width:100%}button,select{padding:7px 10px}.math{font-size:1em}.screen svg{font-size:31px}.panel,article{padding:11px}h2{font-size:1.28em}.bar{gap:6px}}
+@media print{:root{color-scheme:light;--bg:white;--card:white;--fg:#111;--soft:#222;--g:#714900;--a:#00745b;--b:#0058ad;--c:#b52417;--d:#712d9f;--grid:#ccc}body{font-size:14px;background:white}button,nav,input[type=range],select,.noprint,dialog{display:none!important}.lab,.grid{display:block}.panel,article,.plot,table{break-inside:avoid;box-shadow:none;margin-bottom:10px;padding:7px}.scroll{overflow:visible}td,th{font-size:11px;padding:4px}.answer[hidden],details>*{display:block!important}.chart svg{max-height:280px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.meters{grid-template-columns:repeat(4,1fr)}.meter,output{font-size:15px}}
+</style>
+<header>
+<div class="bar"><div class="brand">قادري برو</div><div class="row"><button data-dialog="help">مساعدة</button><button data-dialog="about">حول</button><button id="print">طباعة</button></div></div>
+<h1>ظاهرة تطبيق وقطع التيار في دارة <bdi>RL</bdi></h1>
+<p class="hint">السنة الثالثة ثانوي · وحدة دراسة الظواهر الكهربائية</p>
+<p>دراسة ثنائي القطب <bdi>RL</bdi> — غيّر وضع البادلة وتتبّع شدة التيار والتوترات والطاقة المخزنة في الوشيعة.</p>
+<nav><a href="#simulation">المحاكاة</a><a href="#curves">المنحنيات</a><a href="#comparison">المقارنة</a><a href="#lesson">الدرس</a><a href="#example">المثال العددي</a><a href="#energy">الطاقة والتأثيرات</a><a href="#questions">جرّب ثم أجب</a></nav>
+</header>
+<main>
+<section id="simulation">
+<div class="bar"><h2>المحاكاة الحية</h2><button id="defaults">القيم الافتراضية</button></div>
+<div class="lab">
+<div class="panel"><h3>ضبط الدارة والعرض</h3><div id="fields" class="fields"></div>
+<div class="row"><button id="fit">عرض <bdi>6τ</bdi></button><button id="update">تحديث الرسم</button></div>
+<p class="hint">تغيير مقادير الدارة يعيد التجربة من شرطها الابتدائي المدرسي. لتتبع الاستمرارية استعمل البادلة.</p></div>
+<div class="panel stack">
+<div class="row mode"><button id="on">تطبيق التيار (الوضع 1)</button><button id="off">قطع التيار (الوضع 2)</button></div>
+<div class="screen">
+<svg viewBox="0 0 660 304" role="img" aria-label="دارة بمولد على اليسار وبادلة في الأعلى ومقاومة ووشيعة على اليمين، مسار القطع يمر بالفرع الأوسط">
+<g fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round">
+<path id="source" d="M232 65H95V122 M95 194V257H232"/><circle cx="95" cy="158" r="36"/>
+<path d="M232 134V257H530V231 C486 231 486 207 530 207 C486 207 486 183 530 183 C486 183 486 159 530 159 V65H492 M392 65H344"/>
+<rect x="392" y="46" width="100" height="38" rx="2" stroke="var(--g)"/>
+<path id="arm" stroke="var(--g)" stroke-width="7" stroke-linecap="round"/>
+<g fill="var(--bg)"><circle cx="232" cy="65" r="7"/><circle cx="232" cy="134" r="7"/><circle cx="344" cy="65" r="7"/></g>
+<path id="flow" stroke="var(--a)" stroke-linecap="round" stroke-dasharray="1 33"/>
+</g>
+<path d="M519 108H541L530 128Z" fill="var(--a)"/><text x="552" y="127" style="color:var(--a)">i</text>
+<g text-anchor="middle"><text x="95" y="151">+</text><text x="95" y="183">−</text><text id="ev" x="101" y="37"/><text x="219" y="42">1</text><text x="204" y="143">2</text><text class="gold" x="306" y="43">K</text><text class="gold" id="rv" x="446" y="34"/><text x="374" y="185" id="lv"/><text x="374" y="224" id="rrv"/><text x="330" y="293" id="iv" style="color:var(--a)"/></g></svg></div>
+<div class="bar"><strong id="state" class="tag"></strong><bdi id="initial"></bdi></div>
+<div class="meters" id="meters"></div>
+<input id="seek" type="range" min="0" max="10000" value="0" aria-label="تحديد لحظة المشاهدة">
+<div class="row"><button class="primary" id="play">تشغيل</button><button id="reset">إعادة</button><label>السرعة <select id="speed"><option>0.001</option><option>0.005</option><option>0.01</option><option selected>0.05</option><option>0.1</option><option>0.5</option><option>1</option><option>2</option></select> ×</label><button id="tau">عند <bdi>τ</bdi></button><button id="steady">النظام الدائم</button></div>
+<p id="note" class="hint"></p>
+</div></div></section>
+<section id="curves" class="stack"><h2>المنحنيات الزمنية</h2>
+<div class="panel stack">
+<div class="bar"><strong id="phase"></strong><div class="row"><button id="save" class="save">حفظ محاولة للمقارنة</button><button id="clear" class="danger">مسح المحاولات</button></div></div>
+<div id="legend" class="legend"></div>
+<div class="legend"><label><input id="guide" type="checkbox" checked> المماس والمعالم</label><label><input id="both" type="checkbox"> إضافة الحالتين المدرسيتين بخطوط متقطعة</label></div>
+<div id="keys" class="legend"></div><div id="message" role="status" class="hint"></div>
+<div class="plot"><h3>شدة التيار <bdi>i(t)</bdi></h3><div class="chart" id="current"></div><p id="reading" class="hint"></p></div>
+<p class="hint">انقر داخل أي رسم لتحديد الزمن. الخط العمودي الأبيض يمثّل لحظة المشاهدة. الخطوط المتقطعة عند المقارنة المدرسية: طويلة للتطبيق وقصيرة للقطع.</p>
+</div>
+<div class="grid"><div class="panel plot"><h3>التوتران <bdi>uR(t) ، uL(t)</bdi></h3><div class="chart" id="volt"></div></div><div class="panel plot"><h3>الطاقة المخزنة <bdi>EL(t)</bdi></h3><div class="chart" id="power"></div></div></div>
+<div class="panel"><h3>قيم مميّزة للحالة الحالية</h3><div class="scroll"><table><thead><tr><th>t (s)</th><th>i (A)</th><th>uR (V)</th><th>uL (V)</th><th>EL (J)</th></tr></thead><tbody id="samples"></tbody></table></div></div>
+</section>
+<section id="comparison"><h2>مقارنة المحاولات</h2><div class="panel stack"><div class="bar"><button id="showTable">عرض جدول المقارنة</button><button id="erase" class="danger">مسح البيانات</button></div>
+<div id="compareBox" hidden><div class="scroll"><table><thead><tr><th>المحاولة</th><th>E (V)</th><th>R (Ω)</th><th>r (Ω)</th><th>L (H)</th><th>i(0) (A)</th><th>I_max (A)</th><th>uR_max (V)</th><th>uL_max (V)</th><th>W_max (J)</th><th>τ (s)</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="hint">القيم القصوى تخصّ المسار من لحظة التبديل حتى النظام الدائم. في القطع أكبر قيمة جبرية لتوتر الوشيعة هي الصفر حدّيًا، ونبيّن بجانبها قيمة البداية السالبة ذات المقدار الأكبر. مسح البيانات يعيد القيم الافتراضية ويحذف المحاولات.</p></div></div></section>
+<section id="lesson"><h2>الدرس · دراسة ثنائي القطب <bdi>RL</bdi></h2><div class="grid">
+<article><h3>1 · لماذا لا تتغير شدة التيار فجأة؟</h3>تتميّز الوشيعة بتحريضيتها <bdi>L</bdi> المقاسة بالهنري <bdi>H</bdi> ومقاومتها الداخلية <bdi>r</bdi> بالأوم <bdi>Ω</bdi>. باصطلاح المستقبل يكون التوتر بين طرفيها:
+<div class="math">uL = L·(di/dt) + r·i</div>تعارض الوشيعة تغيّر شدة التيار. عند توتر محدود تبقى شدة التيار مستمرة لحظة التبديل: <bdi>i(0⁺) = i(0⁻)</bdi>، بينما يمكن أن يتغيّر التوتر فجأة.</article>
+<article><h3>2 · دور البادلة <bdi>K</bdi></h3>في الوضع 1 يطبّق المولد توترًا ثابتًا <bdi>E</bdi> على المقاومة الخارجية <bdi>R</bdi> والوشيعة على التسلسل. في الوضع 2 ينفصل المولد وتبقى الوشيعة موصولة بالمقاومة في حلقة مغلقة.<div class="math">Req = R + r</div>يمر التيار في المقاومة في الاتجاه نفسه مباشرة بعد القطع ثم تتناقص شدته تدريجيًا.</article>
+<article><h3>3 · تطبيق التيار من السكون</h3>حسب قانون جمع التوترات: <bdi>E = uR + uL</bdi> ومع <bdi>uR = R·i</bdi> نحصل على المعادلة التفاضلية:
+<div class="math">L·(di/dt) + (R+r)·i = E</div>في الحل الخاص الثابت تنعدم المشتقة، فنجد <bdi>I₀ = E/(R+r)</bdi>. بإضافة حل المعادلة المتجانسة نحصل على الحل العام:
+<div class="math">i(t) = I₀ + A·exp(−t/τ)</div>الشرط الابتدائي <bdi>i(0) = 0</bdi> يعطي <bdi>A = −I₀</bdi>، ومنه:
+<div class="math">i(t) = I₀·(1 − exp(−t/τ))</div></article>
+<article><h3>4 · قطع التيار بعد النظام الدائم</h3>بعد فصل المولد: <bdi>uR + uL = 0</bdi>. تصبح المعادلة التفاضلية:
+<div class="math">L·(di/dt) + (R+r)·i = 0</div>حلّها العام <bdi>i(t) = A·exp(−t/τ)</bdi>. قبل القطع كان التيار مستقرًا، لذا تفرض الاستمرارية <bdi>i(0) = I₀</bdi>، أي <bdi>A = I₀</bdi>.
+<div class="math">i(t) = I₀·exp(−t/τ)</div>عند التبديل المبكر نأخذ القيمة الفعلية <bdi>iₛ</bdi> لحظة التبديل. في الحالتين، إذا كانت القيمة النهائية <bdi>i∞</bdi> فإن:
+<div class="math">i(t) = i∞ + (iₛ − i∞)·exp(−t/τ)</div></article>
+<article><h3>5 · تعيين ثابت الزمن بيانيًا</h3><div class="math">τ = L/(R+r) &nbsp; [s]</div>يقيس ثابت الزمن سرعة الانتقال نحو النظام الدائم. لا يتعلق بـ <bdi>E</bdi> لأن نسبته تتضمن التحريضية والمقاومتين فقط.
+<ol><li>مماس المنحنى عند <bdi>t = 0</bdi> يقطع المستقيم المقارب <bdi>i = I₀</bdi> في التطبيق أو محور الأزمنة في القطع عند <bdi>t = τ</bdi>.</li>
+<li>عند <bdi>τ</bdi> يُنجز نحو <bdi>63.2%</bdi> من التغيّر: نقرأ <bdi>0.63 I₀</bdi> تطبيقًا و<bdi>0.37 I₀</bdi> قطعًا في التجربتين المدرسيتين.</li>
+<li>بعد <bdi>5τ</bdi> يتحقق أكثر من <bdi>99%</bdi> من التغيّر ويبقى نحو <bdi>0.67%</bdi>. نقدّر ثابت الزمن بقسمة مدة النظام الانتقالي العملية على <bdi>5</bdi>.</li></ol></article>
+<article><h3>6 · تطور التوترات</h3>يتبع توتر المقاومة شدة التيار دائمًا: <bdi>uR = R·i</bdi>.
+<p>عند التطبيق من السكون يرتفع من الصفر إلى <bdi>R·I₀</bdi>، بينما يتناقص توتر الوشيعة:</p>
+<div class="math">uL = E − R·i : &nbsp; E → r·I₀</div>عند القطع بعد الاستقرار يتناقص توتر المقاومة حتى الصفر، وينعكس توتر الوشيعة:
+<div class="math">uL = −R·i : &nbsp; −R·I₀ → 0</div>الإشارة السالبة مع بقاء التيار موجبًا تعني أن الوشيعة تؤدي دور مولد يعيد الطاقة المخزنة. عند الاستقرار في التطبيق تبقى مساهمة المقاومة الداخلية وحدها في توتر الوشيعة.</article>
+</div></section>
+<section id="example"><h2>مثال عددي محلول</h2><div class="panel"><div class="bar"><bdi>E = 20 V · R = 20 Ω · r = 1 Ω · L = 0.8 H</bdi><button id="exampleRun">تجريب المثال عند <bdi>τ</bdi></button></div>
+<div class="grid"><div><h3>1 · المقاومة الكلية وشدة التيار النهائية</h3><div class="math">Req = 20 + 1 = 21 Ω<br>I₀ = 20/21 ≈ 0.95238 A</div><h3>2 · ثابت الزمن</h3><div class="math">τ = 0.8/21 ≈ 0.038095 s ≈ 38.10 ms<br>5τ ≈ 0.19048 s</div></div>
+<div><h3>3 · شدة التيار بعد ثابت زمن واحد</h3>من السكون ثم في تجربة القطع بعد الاستقرار:
+<div class="math">i₁(τ) = (20/21)·(1 − e⁻¹) ≈ 0.60202 A<br>i₂(τ) = (20/21)·e⁻¹ ≈ 0.35036 A</div><h3>4 · الطاقة القصوى</h3><div class="math">EL,max = ½ × 0.8 × (20/21)² ≈ 0.36281 J</div></div></div>
+للتحقق: في النظام الدائم للتطبيق نجد <bdi>uR ≈ 19.048 V</bdi> و<bdi>uL ≈ 0.952 V</bdi>، ومجموعهما <bdi>20 V</bdi>. مباشرة بعد القطع يصبح <bdi>uL ≈ −19.048 V</bdi>.</div></section>
+<section id="energy"><h2>الطاقة والتأثيرات</h2><div class="grid"><article><h3>7 · أين تذهب الطاقة؟</h3>تزداد الطاقة المغناطيسية المخزنة في الوشيعة أثناء تطبيق التيار، وتبلغ قيمتها القصوى في النظام الدائم.
+<div class="math">EL = ½·L·i²<br>EL,max = ½·L·I₀²</div>عند القطع تتحول هذه الطاقة إلى حرارة بمفعول جول في المقاومتين الخارجية والداخلية. بتعويض شدة التيار نجد:
+<div class="math">EL(t) = EL(0)·exp(−2t/τ)</div>بعد ثابت زمن واحد يبقى نحو <bdi>13.53%</bdi> فقط من الطاقة الابتدائية.</article>
+<article><h3>8 · غيّر مقدارًا واحدًا كل مرة</h3><p>↑ <bdi>L</bdi> : يزداد ثابت الزمن فيتباطأ التطور، وتزداد الطاقة القصوى بنفس النسبة وتبقى <bdi>I₀</bdi> ثابتة.</p><p>↑ <bdi>R</bdi> أو <bdi>r</bdi> : تتناقص <bdi>τ</bdi> و<bdi>I₀</bdi> معًا، وتنقص الطاقة القصوى.</p><p>↑ <bdi>E</bdi> : تزداد <bdi>I₀</bdi> ومقادير التوترات تناسبيًا، وتزداد الطاقة القصوى مع مربع التوتر، ويبقى ثابت الزمن دون تغيير.</p><div class="math">EL,max = L·E² / (2·(R+r)²)</div></article></div></section>
+<section id="questions"><h2>جرّب ثم أجب</h2><p>ابدأ كل سؤال بالقيم الافتراضية، واضبط المزلقات كما هو مطلوب. احفظ محاولة قبل تغيير المقدار لتقارن المنحنيين.</p><div class="grid" id="tasks"></div></section>
+</main>
+<dialog id="about"><h3>ظاهرة تطبيق وقطع التيار في دارة <bdi>RL</bdi></h3><p>النسخة 1.0</p><p>المطور: الأستاذ محمد قادري</p><p>الإيميل للتواصل: kadri68@gmail.com</p><form method="dialog"><button>إغلاق</button></form></dialog>
+<dialog id="help"><h3>كيف تنجز التجربة؟</h3><ol><li>اضبط المقادير ثم اضغط تشغيل. السرعة <bdi>0.05 ×</bdi> تعرض ثانية واحدة من التجربة في عشرين ثانية فعلية.</li><li>بدّل أثناء التشغيل لملاحظة استمرارية التيار. لتجربة قطع كاملة اختر النظام الدائم في وضع التطبيق ثم اقطع، أو اضغط إعادة في وضع القطع.</li><li>إعادة تهيّئ الوضع الحالي عند الصفر الزمني. اضغط زر الوضع نفسه لإجراء تجربة مدرسية جديدة وتشغيلها.</li><li>استعمل عرض <bdi>6τ</bdi> لرؤية المعالم، أو غيّر مدة العرض وعدد النقاط. اسحب مؤشر الزمن للقراءة الدقيقة.</li><li>احفظ المحاولات قبل تغيير القيم. تبقى في ذاكرة الصفحة حتى مسحها أو إعادة تحميل الصفحة.</li></ol><form method="dialog"><button>إغلاق</button></form></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), b=s=>`<bdi>${s}</bdi>`,fmt=x=>x===Infinity?'∞':x===0?'0':String(+x.toPrecision(5)),cell=a=>'<tr>'+a.map(v=>`<td>${v}</td>`).join('')+'</tr>';
+const specs=[['E','توتر المولد','V',1,30,.1,20],['R','المقاومة الخارجية','Ω',1,100,1,20],['r','المقاومة الداخلية','Ω',0,20,.1,1],['L','التحريضية','H',.05,2,.01,.8],['T','مدة العرض','s',.001,20,.0001,.5],['N','عدد النقاط','',50,2000,1,200]];
+const colors=['var(--a)','var(--b)','var(--c)','var(--d)'],names=['i','uR','uL','EL'],units=['A','V','V','J'];
+let p={},on=true,start=0,t=0,playing=false,last=0,offset=0,saved=[],plots=[],job=0;
+const I=()=>p.E/(p.R+p.r),tau=()=>p.L/(p.R+p.r),end=()=>on?I():0,normal=()=>on?0:I();
+function snapshot(){return {...p,on,start,final:end(),tau:tau(),I:I()}}
+function current(s,x){return s.on?s.start+(s.final-s.start)*(-Math.expm1(-x/s.tau)):s.start*Math.exp(-x/s.tau)}
+function values(s,x){const i=current(s,x),u=s.R*i;return [i,u,(s.on?s.E:0)-u,.5*s.L*i*i]}
+function sync(k){$('f'+k).value=$('s'+k).value=p[k]}
+function pause(){playing=false;cancelAnimationFrame(job);$('play').textContent='تشغيل'}
+function reset(){pause();t=0;start=normal();render()}
+function defaults(){specs.forEach(([k,,,,,,v])=>{p[k]=v;sync(k)});on=true;$('speed').value='0.05';reset()}
+for(const [k,title,unit,min,max,step,v] of specs){
+ const div=document.createElement('div');div.className='field';const attr=`min="${min}" max="${max}" step="${step}" value="${v}"`;
+ div.innerHTML=`<label><span>${title} ${b(k+(unit?' ('+unit+')':''))}</span><input id="f${k}" type="number" ${attr}></label><input type="range" id="s${k}" aria-label="${title}" ${attr}>`;$('fields').append(div);
+ const f=$('f'+k),s=$('s'+k);
+ function change(x){if(x===p[k])return;p[k]=x;if(k==='N'||k==='T'){if(t>p.T&&isFinite(t))t=p.T;render()}else reset()}
+ s.oninput=()=>{f.value=s.value;change(+s.value)};
+ f.oninput=()=>{if(f.value!==''&&f.validity.valid){s.value=f.value;change(+s.value)}};
+ f.onblur=()=>{if(f.value!==''){s.value=f.value;change(+s.value)}sync(k)};
+}
+$('meters').innerHTML=['t',...names,'I₀','τ','EL,max'].map((n,j)=>`<div class="meter">${b(n)}<output id="m${j}" style="color:${colors[j-1]||'var(--g)'}"></output></div>`).join('');
+$('legend').innerHTML=names.map((n,j)=>`<label style="color:${colors[j]}"><input type="checkbox" id="v${j}" checked> ${b(n+' ('+units[j]+')')}</label>`).join('');
+function live(){const s=snapshot(),v=values(s,t),i=v[0],ratio=i/s.I;
+ [t,...v,s.I,s.tau,.5*p.L*s.I*s.I].forEach((x,j)=>$('m'+j).textContent=fmt(x)+' '+['s',...units,'A','s','J'][j]);
+ $('seek').value=Math.min(1,t/p.T)*10000;$('iv').textContent='i = '+fmt(i)+' A';
+ $('flow').style.opacity=Math.min(1,ratio*7);$('flow').style.strokeWidth=4+6*ratio;$('flow').style.strokeDashoffset=-offset;
+ $('state').textContent=(playing?'▶ ':'')+(t>=5*s.tau||start===s.final?'النظام الدائم'+(isFinite(t)&&start!==s.final?' عمليًا':''):'النظام الانتقالي');
+ for(const g of plots){const x=g.X(t);g.cursor.style.display=t>p.T?'none':'';if(t<=p.T){g.cursor.setAttribute('transform',`translate(${x} 0)`);g.ids.forEach((j,k)=>g.dots[k].setAttribute('cy',g.Y(v[j])))}}
+}
+function frame(now){const dt=Math.max(0,Math.min(.1,(now-last)/1000));last=now;t=Math.min(p.T,t+dt*+$('speed').value);offset=(offset+dt*145*current(snapshot(),t)/I())%34;if(t>=p.T)pause();else job=requestAnimationFrame(frame);live()}
+function play(){if(playing){pause();live();return}if(t>=p.T)t=0;playing=true;last=performance.now();$('play').textContent='إيقاف مؤقت';job=requestAnimationFrame(frame);live()}
+function toggle(mode){const i=current(snapshot(),t);pause();start=on===mode?(mode?0:I()):i;on=mode;t=0;render();play()}
+function seek(x){pause();t=x;live()}
+$('on').onclick=()=>toggle(true);$('off').onclick=()=>toggle(false);$('play').onclick=play;$('reset').onclick=reset;$('defaults').onclick=defaults;
+$('seek').oninput=()=>seek(p.T*$('seek').value/10000);$('steady').onclick=()=>seek(Infinity);
+function fit(){p.T=Math.ceil(60000*tau())/10000;sync('T');if(isFinite(t))t=Math.min(t,p.T);render()}
+$('fit').onclick=fit;$('tau').onclick=()=>{if(tau()>p.T)fit();seek(tau())};$('update').onclick=()=>{render();$('curves').scrollIntoView()};
+$('exampleRun').onclick=()=>{defaults();seek(tau());$('simulation').scrollIntoView()};
+function table(){const s=snapshot();$('samples').innerHTML=[0,1,2,3,5,Infinity].map(n=>cell([n===Infinity?'النظام الدائم':n?(n===1?'':n)+'τ = '+fmt(n*s.tau):'0',...values(s,n*s.tau).map(fmt)])).join('');
+ $('rows').innerHTML=[s,...saved].map((q,j)=>{const top=Math.max(q.start,q.final),u=q.R*top;return cell([`<strong style="color:${q.color||'var(--a)'}">${j||'الحالية'} · ${q.on?'تطبيق':'قطع'}</strong>`,q.E,q.R,q.r,q.L,fmt(q.start),fmt(top),fmt(u),q.on?fmt(q.E-q.R*q.start):`0 (${fmt(-u)})`,fmt(.5*q.L*top*top),fmt(q.tau)])}).join('');
+ $('keys').innerHTML=saved.map((q,j)=>`<span style="color:${q.color}">${j+1} · ${q.on?'تطبيق':'قطع'} ${b(`E=${q.E} V · R=${q.R} Ω · r=${q.r} Ω · L=${q.L} H · i(0)=${fmt(q.start)} A`)}</span>`).join('');
+}
+function compare(show){$('compareBox').hidden=!show;$('showTable').textContent=show?'إخفاء جدول المقارنة':'عرض جدول المقارنة'}
+$('showTable').onclick=()=>compare($('compareBox').hidden);
+$('save').onclick=()=>{saved.push({...snapshot(),color:`hsl(${(42+saved.length*137.508)%360} 91% 70%)`});compare(true);render();$('message').textContent='حُفظت المحاولة رقم '+saved.length+' وأُضيفت إلى جدول المقارنة.'};
+$('clear').onclick=()=>{saved=[];render();$('message').textContent='مُسحت المحاولات.'};$('erase').onclick=()=>{saved=[];defaults();compare(false);$('message').textContent=''};
+// توليد مسارات ثابتة عند تغيير المعطيات، وتحريك المؤشر وحده أثناء العرض.
+function graph(id,indices,label){const box=$(id),s=snapshot(),isI=id==='current',W=Math.max(280,Math.floor(box.clientWidth)),H=W>700?355:310,fs=W<420?14:16,l=fs*4.7,r=W-16,top=38,base=H-62;
+ const ids=indices.filter(j=>$('v'+j).checked),refs=$('both').checked?[{...s,on:true,start:0,final:s.I},{...s,on:false,start:s.I,final:0}]:[];
+ let hi=0,lo=0;for(const q of [s,...refs])for(const x of [0,Infinity])for(const j of indices){const y=values(q,x)[j];hi=Math.max(hi,y);lo=Math.min(lo,y)}
+ if(isI)hi=Math.max(s.I,...saved.map(q=>q.I));if(hi===lo)hi=id==='power' ? .5*p.L*s.I*s.I : p.E;
+ const X=x=>l+(r-l)*x/p.T,Y=y=>base-(base-top)*(y-lo)/(hi-lo),g='var(--grid)',gold='var(--g)';let html='';
+ function line(x,y,a,z,c=g,d='',w=1){html+=`<path d="M${x} ${y}L${a} ${z}" fill="none" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d||'none'}"/>`}
+ function text(x,y,str,anchor='middle',c='var(--soft)'){html+=`<text x="${x}" y="${y}" text-anchor="${anchor}" style="fill:${c}">${str}</text>`}
+ const tick=x=>String(+x.toPrecision(3)),nx=Math.max(2,Math.min(10,Math.floor((r-l)/85)));
+ for(let k=0;k<=nx;k++){let x=X(p.T*k/nx);line(x,top,x,base);text(x,base+21,tick(p.T*k/nx),k===nx?'end':k?'middle':'start')}
+ for(let k=0;k<=5;k++){let y=lo+(hi-lo)*k/5;line(l,Y(y),r,Y(y));text(l-7,Y(y)+5,tick(y),'end')}
+ line(l,top,l,base,'var(--soft)');line(l,Y(0),r,Y(0),'var(--soft)');text(l,22,label,'start');text(r,H-7,'t (s)','end');
+ if(isI&&$('guide').checked){line(l,Y(s.I),r,Y(s.I),gold,'8 5',1.6);text(r,22,'I₀ = '+fmt(s.I)+' A','end',gold);
+ for(const n of [1,5])if(n*s.tau<=p.T){const x=X(n*s.tau);line(x,top,x,base,gold,'4 5');text(Math.min(x,r-22),base+39,n===1?'τ':'5τ',n===1?'end':'start',gold)}
+ if(s.start!==s.final){const a=Math.min(s.tau,p.T);line(l,Y(start),X(a),Y(start+(s.final-start)*a/s.tau),gold,'6 4',2)}
+ if(s.tau<=p.T){const y=Y(current(s,s.tau));line(l,y,X(s.tau),y,gold,'3 4');html+=`<circle cx="${X(s.tau)}" cy="${y}" r="6" fill="${gold}"/>`}}
+ function curve(q,j,color,dash,width){let path='';for(let k=0;k<p.N;k++){const f=k/(p.N-1),x=p.T*f*f;path+=(k?'L':'M')+X(x).toFixed(2)+' '+Y(values(q,x)[j]).toFixed(2)}html+=`<path d="${path}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linejoin="round" stroke-dasharray="${dash}"/>`}
+ for(const j of ids){refs.forEach((q,k)=>curve(q,j,colors[j],k?'3 5':'11 6',2));if(isI)for(const q of saved)curve(q,0,q.color,'none',2.5);curve(s,j,colors[j],'none',3.4)}
+ box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="font-size:${fs}px" role="img" aria-label="${label}">${html}<g class="cursor"><path d="M0 ${top}V${base}" stroke="var(--fg)" stroke-width="2"/>${ids.map(j=>`<circle r="5" fill="${colors[j]}" stroke="var(--fg)" stroke-width="2"/>`).join('')}</g></svg>`;
+ const cursor=box.querySelector('.cursor');plots.push({X,Y,ids,cursor,dots:cursor.querySelectorAll('circle')});box.onclick=e=>{const rect=box.getBoundingClientRect();seek(p.T*Math.max(0,Math.min(1,((e.clientX-rect.left)*W/rect.width-l)/(r-l))))};
+}
+function draw(){plots=[];graph('current',[0],'i (A)');graph('volt',[1,2],'u (V)');graph('power',[3],'EL (J)');live()}
+function render(){const s=snapshot();$('on').setAttribute('aria-pressed',on);$('off').setAttribute('aria-pressed',!on);
+ $('arm').setAttribute('d',on?'M344 65L232 65':'M344 65L232 134');$('source').style.opacity=on?1:.32;
+ $('flow').setAttribute('d','M344 65H530V159 C486 159 486 183 530 183 C486 183 486 207 530 207 C486 207 486 231 530 231 V257H232'+(on?'H95V65H344':'V134L344 65'));
+ $('ev').textContent='E = '+p.E+' V';$('rv').textContent='R = '+p.R+' Ω';$('lv').textContent='L = '+p.L+' H';$('rrv').textContent='r = '+p.r+' Ω';
+ $('initial').textContent='i(0) = '+fmt(start)+' A';$('phase').textContent=on?'تطبيق التيار · الوضع 1':'قطع التيار · الوضع 2';
+ $('note').innerHTML=start===s.final?'لا يتغيّر التيار لأن قيمته الابتدائية تساوي النهائية. اضغط إعادة ثم تشغيل لتجربة انتقالية.':start===normal()?(on?'تطبيق من السكون. بدّل إلى الوضع 2 أثناء الصعود لتلاحظ استمرارية شدة التيار.':'قطع بعد النظام الدائم. تعيد الوشيعة الطاقة المخزنة إلى الدارة.'):'تبديل مبكر: احتُفظ بشدة التيار وأُعيد الزمن إلى الصفر. النسب تخصّ التغيّر بين البداية والنهاية.';
+ $('reading').innerHTML=b(`τ = ${fmt(s.tau)} s · 5τ = ${fmt(5*s.tau)} s`)+ ' · '+b(`i(τ) = ${fmt(current(s,s.tau))} A`)+(start===normal()?' ≈ '+b(on?'0.63 I₀':'0.37 I₀'):'')+(p.T<5*s.tau||p.T>25*s.tau?' — اختر عرض '+b('6τ')+' لقراءة المعالم بوضوح.':'');table();draw()}
+document.querySelectorAll('input[type=checkbox]').forEach(el=>el.onchange=draw);
+document.querySelectorAll('[data-dialog]').forEach(el=>el.onclick=()=>$(el.dataset.dialog).showModal());
+$('print').onclick=()=>window.print();let wasOpen;window.onbeforeprint=()=>{wasOpen=!$('compareBox').hidden;compare(true);draw()};window.onafterprint=()=>{compare(wasOpen);draw()};
+const tasks=[
+ ['تعيين ثابت الزمن','اضبط مدة العرض على '+b('0.2 s')+' ثم حدّد فاصلة تقاطع المماس مع المستقيم المقارب. كيف تتحقق منها؟','نقرأ '+b('τ ≈ 0.0381 s')+'، لأن '+b('0.8/21 ≈ 0.0381 s')+'. عندها نقرأ نحو '+b('0.602 A')+'، وبعد '+b('0.1905 s')+' يتحقق نحو '+b('99.33%')+' من الارتفاع.'],
+ ['تأثير التحريضية','ضاعف التحريضية إلى '+b('1.6 H')+'. هل يتغير ارتفاع المستقيم المقارب؟','يبقى '+b('I₀ ≈ 0.9524 A')+' لأن المقاومتين والتوتر ثابتة. يتضاعف ثابت الزمن إلى '+b('1.6/21 ≈ 0.07619 s')+' فيتباطأ الصعود.'],
+ ['تأثير المقاومة','ارفع المقاومة الخارجية إلى '+b('41 Ω')+'. قارن شدة التيار النهائية وثابت الزمن بالمحاولة الأولى.','تتضاعف المقاومة الكلية من '+b('21 Ω')+' إلى '+b('42 Ω')+'، فتنخفض القيمتان إلى النصف: '+b('I₀ ≈ 0.47619 A')+' و'+b('τ ≈ 0.01905 s')+'.'],
+ ['قراءة شدة التيار','اضبط '+b('E = 10 V')+' واقرأ التيار عند '+b('τ')+' في التطبيق. اختر النظام الدائم ثم اقطع واقرأ مجددًا عند '+b('τ')+'.','لدينا '+b('I₀ = 10/21 A')+'. نضرب في '+b('1 − e⁻¹')+' فنجد '+b('0.30101 A')+' للتطبيق، وفي '+b('e⁻¹')+' فنجد '+b('0.17518 A')+' للقطع.'],
+ ['الطاقة القصوى','خفّض توتر المولد إلى '+b('10 V')+' ثم أعده إلى '+b('20 V')+'. بكم تتضاعف الطاقة القصوى؟','من '+b('½ L·I₀²')+' نجد '+b('0.09070 J')+' ثم '+b('0.36281 J')+'. تضاعفت شدة التيار فتضاعفت الطاقة أربع مرات، وبقي '+b('τ ≈ 38.10 ms')+'.'],
+ ['إشارة توتر الوشيعة','اضبط '+b('r = 0 Ω')+' وانتقل إلى النظام الدائم ثم اقطع واضغط إعادة. ما إشارة توتر الوشيعة عند بداية القطع؟','قبل القطع '+b('I₀ = 20/20 = 1 A')+'. تستمر الشدة نفسها لحظة القطع فنجد '+b('uL(0) = −20 × 1 = −20 V')+'. الوشيعة مولد يعيد طاقته، ومقدارها '+b('0.4 J')+'، فتتحول إلى حرارة بمفعول جول.']];
+$('tasks').innerHTML=tasks.map(([title,q,a],j)=>`<article><h3>${j+1} · ${title}</h3><p>${q}</p><button aria-expanded="false">إظهار الحل</button><div class="answer" hidden>${a}</div></article>`).join('');
+document.querySelectorAll('#tasks button').forEach(btn=>btn.onclick=()=>{const a=btn.nextElementSibling;a.hidden=!a.hidden;btn.setAttribute('aria-expanded',!a.hidden);btn.textContent=a.hidden?'إظهار الحل':'إخفاء الحل'});
+defaults();new ResizeObserver(draw).observe($('current'));
+</script>
+</html>

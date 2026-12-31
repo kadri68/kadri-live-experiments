@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كشف الشوارد الكيميائية بالكواشف | قادري برو</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{color-scheme:dark;--gold:#ffcf72;--mint:#66e6ce;--line:#30435a;--muted:#c2d0e0;--panel:#101e30}
+body{margin:0;background:radial-gradient(ellipse at 50% 25%,#142940,transparent 64%),#080f1c;color:#f6f8ff;font:19px/1.65 Tahoma,Arial,sans-serif;min-height:100vh}
+header{background:#0b1423;border-bottom:1px solid var(--line)}main,.bar{width:min(1380px,95%);margin:auto}.bar,.row,nav,.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar{justify-content:space-between;min-height:78px}.brand{font-size:26px;font-weight:bold;gap:7px}.brand svg{width:43px;height:48px;color:var(--gold)}
+button,summary{font:inherit;font-weight:bold;color:inherit;cursor:pointer;touch-action:manipulation}button{border:1px solid #3b516b;background:#1a2c43;border-radius:13px;padding:9px 16px;min-height:48px;transition:background .16s,border-color .16s,transform .16s}button:enabled:hover,tbody tr:hover{background:#253e59;border-color:#95b6da}button:enabled:active{transform:scale(.98)}button:disabled{cursor:default;opacity:.6} :focus-visible{outline:3px solid #8aeaff;outline-offset:3px}
+nav button{background:none;border:0;color:var(--muted);padding:10px 13px;border-radius:0;border-bottom:3px solid transparent}nav [aria-pressed=true]{color:var(--gold);border-color:currentColor}button svg{width:24px;height:24px;vertical-align:middle;margin-left:6px}#about{background:transparent;border-radius:25px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,3.1vw,46px);line-height:1.4}h2{font-size:25px}h3{font-size:22px}b,strong,summary,.gold{color:var(--gold)}.intro{text-align:center;padding:21px 0}.intro p{font-size:21px;color:var(--muted)}summary{width:fit-content;margin:auto}details article{text-align:right;max-width:940px;margin:12px auto 0}article,.panel,dialog{padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 32px #0002}article p+p,dialog p{margin-top:8px}
+.bench{display:grid;grid-template-columns:1fr 1.08fr 1fr;grid-template-areas:'samples scene reagents';gap:16px}.panel{min-width:0;padding:17px}.samples{grid-area:samples}.reagents{grid-area:reagents}.scene{grid-area:scene;text-align:center;background:radial-gradient(ellipse at 50% 43%,#1b4359,#101e30 67%);border-color:#425b71;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px}.step{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#ffcf721a;color:var(--gold);font: bold 21px Arial;margin-left:9px}.panel h2{margin-bottom:13px;font-size:23px}
+#samples,#reagents{display:grid;gap:9px}#samples{grid-template-columns:repeat(3,1fr)}#samples button,#reagents button{padding:7px 3px;line-height:1.4;background:#16273b;border-color:#30465e;position:relative}#samples button{min-height:108px}#samples button:hover,#reagents button:hover{border-color:#97bad6}#samples [aria-pressed=true],#reagents [aria-pressed=true]{border-color:var(--gold);background:#332e26;box-shadow:inset 0 0 0 1px var(--gold)}
+bdi{font-family:Arial,sans-serif;display:inline-block;max-width:100%;direction:ltr;unicode-bidi:isolate;font-weight:bold;line-height:1.65}sup,sub{font-size:.71em;line-height:0}#samples bdi{display:block;color:var(--tint);font-size:26px}#samples span{display:block}#reagents button{display:flex;align-items:center;text-align:right;gap:10px;min-height:69px;padding-inline:10px}#reagents svg{width:36px;height:52px;flex:none;margin:0;color:var(--tint)}#reagents bdi{display:block;color:#c5d6ec;font-size:19px;line-height:1.4}.note{color:var(--muted);margin-top:12px}.mint,.note bdi{color:var(--mint)}
+.tag{display:inline-flex;gap:10px;align-items:center;background:#081422ad;border:1px solid #37516a;padding:3px 17px;border-radius:30px}.tag:before{content:'';width:10px;height:10px;background:var(--mint);border-radius:50%;box-shadow:0 0 12px var(--mint)}#art{width:100%;height:315px;display:block}.scene .row{width:100%;justify-content:center;gap:8px}.scene button{padding:10px;flex:auto}.primary,.primary:enabled:hover{background:linear-gradient(115deg,#ffe098,#f4b54d);border-color:#ffd787;color:#231805}.primary:enabled:hover{filter:brightness(1.1)}.accent,.accent:enabled:hover{background:var(--mint);color:#092421;border-color:transparent}#extra{width:100%}#extra:disabled{opacity:1}#report,.space{margin-top:16px}#report{border-inline-start:4px solid var(--mint)}#report strong{color:var(--mint)}.eq{display:block;text-align:center;color:var(--gold);font-size:22px;background:#080f1c;padding:10px;margin-top:10px;border-radius:12px}
+footer{padding:22px 0 35px;color:var(--muted)}footer p{margin-bottom:10px}.rule{border-top:1px solid var(--line);padding-top:14px}.center{text-align:center}dialog{color:inherit;width:min(480px,94%);border-color:var(--gold)}dialog::backdrop{background:#020711cc}dialog button{width:100%;margin-top:18px}
+table{border-collapse:collapse;width:100%;text-align:right}th,td{padding:12px 9px;border-bottom:1px solid var(--line)}th{color:var(--gold)}td bdi{display:block}tbody tr{cursor:pointer}td button{background:transparent;color:var(--mint);padding:7px;width:100%}.dot{display:inline-block;width:15px;height:15px;border-radius:50%;margin-left:6px}.quiz{max-width:850px;margin:auto}.quiz h2,.quiz h3{margin:12px 0}.answers{display:grid;gap:10px}.answers button:disabled{opacity:1}.right{background:#125249;border-color:var(--mint)}.wrong{background:#652b39;border-color:#ff9f9f}.stats{justify-content:space-between;color:var(--gold);margin-bottom:14px}#game{margin-bottom:16px}#game p{margin-top:6px}#guessBox{margin-top:14px}#guessBox button{margin-top:8px}#hintText,#feedback{color:var(--mint)}
+.drop{animation:fall .55s ease-in both}.grain{animation:settle 1.15s ease-in both}.bed{animation:build 1.3s ease-out both;transform-origin:50% 92%}.bubble{animation:rise 1.65s linear infinite both}.darken{transition:fill 2.5s;fill:#17161e}.dissolve{transition:opacity 1.6s;opacity:0}.cloud{animation:fog 2s both}#fluid{transition:fill .9s}
+@keyframes fall{from{transform:translateY(0);opacity:0}20%,90%{opacity:1}to{transform:translateY(119px);opacity:0}}@keyframes settle{from{opacity:0;transform:translateY(-105px)}30%,80%{opacity:.9}to{opacity:0;transform:translateY(0)}}@keyframes build{from{transform:scaleY(.02);opacity:.1}to{transform:scaleY(1);opacity:1}}@keyframes rise{from{transform:translateY(0);opacity:0}15%,85%{opacity:1}to{transform:translateY(-110px);opacity:0}}@keyframes fog{from{opacity:.07}to{opacity:.92}}
+@media(max-width:1150px){.bench{grid-template-columns:1fr 1fr;grid-template-areas:'samples reagents' 'scene scene'}.scene .row,#extra{max-width:510px}#samples button{min-height:105px}.bar{padding:10px 0}nav{order:3;width:100%;justify-content:center}nav button{padding:6px}#art{height:275px}}
+@media(max-width:950px){thead{display:none}table,tbody,tr,td{display:block}tr{padding:10px 0;border-bottom:2px solid var(--line)}td{border:none;padding:3px}td:before{content:attr(data-label);color:var(--gold);margin-left:8px}td bdi{display:inline-block}td:last-child bdi{display:block;text-align:center}}
+@media(max-width:720px){.bench{display:flex;flex-direction:column;gap:12px}nav{display:grid;grid-template-columns:1fr 1fr;gap:4px}nav button{padding:3px;font-size:19px;border-radius:10px;background:#132237}nav svg{display:none}.panel,article{padding:13px}.intro{padding:15px 0}#samples{gap:6px}#samples button{min-height:94px;font-size:19px}#samples bdi{font-size:23px}#reagents button{min-height:60px}#art{height:255px}.eq{font-size:19px}.scene button{padding:9px 6px}.bar{gap:8px}.brand{font-size:23px}#report{padding:12px}.stats{gap:7px}dialog{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}.bubble{animation:none}}
+</style>
+<header><div class="bar">
+<div class="brand"><svg viewBox="0 0 48 52" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M15 5H33M18 5V20L5 41Q3 47 10 47H38Q45 47 43 41L30 20V5"/><path d="M10 42L17 30Q23 27 30 30L38 42Z" fill="currentColor" stroke="none"/><circle cx="23" cy="22" r="1"/><circle cx="37" cy="13" r="2"/></svg>قادري <b>برو</b></div>
+<nav aria-label="أقسام التجربة"></nav><button id="about">ⓘ حول</button></div></header>
+<main>
+<div class="intro"><h1>كشف الشوارد الكيميائية <span class="gold">بالكواشف</span></h1>
+<p>كيف نعرف الشوارد الذائبة في الماء ونحن لا نراها؟</p>
+<details><summary>أهداف التعلّم ومفاهيم التجربة</summary><article>
+<b>السنة الأولى ثانوي · جذع مشترك علوم وتكنولوجيا · المادة وتحولاتها</b>
+<p>ستختار الكاشف المناسب، وتستدلّ من لون الراسب أو انطلاق الغاز على الشاردة الموجودة في المحلول المائي، وتكتب معادلة الكشف مع مراعاة انحفاظ الشحنة.</p>
+<p><b>الكاشف:</b> مادة نضيفها إلى المحلول الشاردي فتظهر علامة مميّزة تدلّ على وجود شاردة معيّنة.</p>
+<p><b>الراسب:</b> جسم صلب قليل الذوبان يتشكّل في المحلول وقد يستقرّ في قاع الأنبوب.</p>
+<p id="balance"></p></article></details></div>
+<section id="lab" aria-label="المختبر الافتراضي">
+<article id="game" hidden><div class="row stats"><h2>المحلول المجهول</h2><span id="score"></span><button id="hint">تلميح</button><button id="fresh" class="accent">مجهول جديد</button></div>
+اختبر كل كاشف على عيّنة جديدة من المحلول نفسه، ثم اختر الشاردة المخفية. تربح 10 نقاط، وتخسر من مكافأة الجولة نقطتين لكل تخمين خاطئ ونقطة لكل تلميح، بحد أدنى نقطة واحدة.
+<p id="hintText" role="status"></p><p id="history"></p></article>
+<div class="bench">
+<div class="panel samples"><h2 id="pickTitle"></h2><div id="samples"></div><p class="note" id="sampleNote"></p>
+<div id="guessBox" hidden><button class="primary" id="verify">تحقّق من تخميني</button><p id="feedback" role="status"></p></div></div>
+<div class="panel reagents"><h2><span class="step">2</span>اختر الكاشف</h2><div id="reagents"></div><p class="note center" id="formula"></p></div>
+<div class="panel scene" id="scene"><div class="tag" id="tag"></div>
+<svg id="art" viewBox="0 0 360 350" aria-label="أنبوب الاختبار والقطّارة" role="img">
+<defs>
+<linearGradient id="glass"><stop stop-color="#d9f7ff" stop-opacity=".66"/><stop offset=".12" stop-color="#acd8fc" stop-opacity=".15"/><stop offset=".32" stop-color="white" stop-opacity=".04"/><stop offset=".8" stop-color="#90ceff" stop-opacity=".23"/><stop offset="1" stop-color="white" stop-opacity=".64"/></linearGradient>
+<linearGradient id="metal"><stop stop-color="#866736"/><stop offset=".35" stop-color="#ffe2a0"/><stop offset="1" stop-color="#aa732a"/></linearGradient>
+<pattern id="grid" width="23" height="23" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#a2d9ff" opacity=".18"/></pattern>
+<clipPath id="inside"><path d="M145 107H215V283A35 35 0 0 1 145 283Z"/></clipPath></defs>
+<rect x="5" y="4" width="350" height="327" fill="url(#grid)"/>
+<ellipse cx="180" cy="330" rx="108" ry="10" fill="#040f1e" opacity=".65"/><ellipse cx="180" cy="328" rx="90" ry="7" fill="none" stroke="#77bed6" opacity=".4"/>
+<g id="pipette" transform="translate(180 70) rotate(38)" stroke="#ccefff" stroke-width="1.7"><path d="M-3 0L-4 -14L-10 -23V-57H10V-23L4 -14L3 0Z" fill="url(#glass)"/><path d="M-6 -42H6V-25L0 -12L-6 -25Z" fill="#90e5ff"/><rect x="-11" y="-86" width="22" height="32" rx="11" fill="#26394e"/><rect x="-15" y="-62" width="30" height="11" rx="4" fill="url(#metal)" stroke="none"/></g>
+<g id="drops"></g>
+<path d="M141 96V283A39 39 0 0 0 219 283V96" fill="url(#glass)" stroke="#bbdef7" stroke-width="2.3"/>
+<ellipse cx="180" cy="96" rx="44" ry="7" fill="#d8efff" fill-opacity=".13" stroke="#d4efff" stroke-width="3"/>
+<g clip-path="url(#inside)"><g id="fluid"><path d="M145 192H215V322H145Z" opacity=".78"/><ellipse cx="180" cy="192" rx="35" ry="6" stroke="#efffff" stroke-opacity=".75"/></g><g id="product"></g></g>
+<path d="M151 112V277M155 292Q157 300 164 304" fill="none" stroke="white" opacity=".45" stroke-width="5" stroke-linecap="round"/>
+<path d="M216 128h-18M216 144h-10M216 160h-18M216 176h-10M216 192h-18M216 208h-10M216 224h-18M216 240h-10M216 256h-18" stroke="#effaff" stroke-width="2" opacity=".75"/>
+<g id="confirm"></g></svg>
+<div id="status" role="status"></div><div class="row"><button id="add" class="primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2Q5 11 5 15A7 7 0 0 0 19 15Q19 11 12 2Z M9 15Q9 18 12 18"/></svg>أضف قطرات الكاشف</button><button id="reset">↻ أنبوب جديد</button></div>
+<button id="extra" class="accent" hidden></button></div></div>
+<article id="report" aria-live="polite"></article></section>
+<section id="reference" hidden><article><h2>جدول الكشف عن الشوارد</h2><p>اضغط على سطر لتحميل التجربة في المختبر.</p><table><thead><tr><th>الشاردة</th><th>الكاشف</th><th>الملاحظة</th><th>الراسب أو الغاز وصيغته</th><th>المعادلة الشاردية</th></tr></thead><tbody id="rows"></tbody></table></article></section>
+<section class="quiz" id="quiz" hidden><article><h2>جرّب ثم أجب</h2><div id="progress" class="mint"></div><h3 tabindex="-1" id="question"></h3><div class="answers" id="answers"></div><p class="space" role="status" id="reason"></p><button id="next" class="primary space" hidden>السؤال التالي</button></article></section>
+<footer><p><b>سلامتك أولًا:</b> الصودا وحمض كلور الماء مادتان كاويتان. ارتدِ نظارات الحماية، ولا تتذوّق أبدًا. في المختبر الحقيقي نعمل بإشراف الأستاذ.</p>
+<p class="rule"><b>القاعدة الذهبية:</b> لكل شاردة كاشفها المعتمد. نربط لون الراسب واسمه بالكاشف المستعمل لنستدلّ على الشاردة، وعند انطلاق الغاز نتحقّق من طبيعته.</p>
+<div class="center">السنة الأولى ثانوي · جذع مشترك علوم وتكنولوجيا · المادة وتحولاتها</div></footer></main>
+<dialog id="info" aria-labelledby="infoTitle"><h2 id="infoTitle" class="gold">كشف الشوارد الكيميائية بالكواشف</h2><p>النسخة: 1.0</p><p>المطور: الأستاذ محمد قادري</p><p>الإيميل للتواصل: <bdi dir="ltr">kadri68@gmail.com</bdi></p><button id="close">إغلاق</button></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+function chem(s){return '<bdi dir="ltr">'+s.replace(/\^([23]?[+−])|([0-9]+)/g,(m,q,n,i)=>q?`<sup>${q}</sup>`:/[A-Za-z)]/.test(s[i-1]||'')?`<sub>${n}</sub>`:n)+'</bdi>'}
+const reagents=[
+ ['هيدروكسيد الصوديوم (الصودا)','NaOH','Na^+ + OH^−','#66e6ce'],
+ ['نترات الفضة','AgNO3','Ag^+ + NO3^−','#c2acff'],
+ ['كلور الباريوم','BaCl2','Ba^2+ + 2Cl^−','#75bcff'],
+ ['أكسلات الأمونيوم','(NH4)2C2O4','2NH4^+ + C2O4^2−','#ffbe67'],
+ ['حمض كلور الماء','HCl','H^+ + Cl^−','#ff8893']];
+const clear='#e4f5ff55',white='#fafcff';
+const data=[
+ ['الحديد الثنائي','Fe^2+',0,'راسب أخضر فاتح','هيدروكسيد الحديد الثنائي','Fe(OH)2','Fe^2+ + 2OH^−','#99df96','#b8edc2bb','أخضر فاتح باهت'],
+ ['الحديد الثلاثي','Fe^3+',0,'راسب أحمر صدئي (آجوري)','هيدروكسيد الحديد الثلاثي','Fe(OH)3','Fe^3+ + 3OH^−','#c7492c','#e8a239','أصفر مائل إلى البرتقالي'],
+ ['النحاس الثنائي','Cu^2+',0,'راسب أزرق','هيدروكسيد النحاس الثنائي','Cu(OH)2','Cu^2+ + 2OH^−','#238cff','#299dfd','أزرق'],
+ ['الزنك','Zn^2+',0,'راسب أبيض','هيدروكسيد الزنك','Zn(OH)2','Zn^2+ + 2OH^−'],
+ ['الألومنيوم','Al^3+',0,'راسب أبيض هلامي','هيدروكسيد الألومنيوم','Al(OH)3','Al^3+ + 3OH^−'],
+ ['الكلور','Cl^−',1,'راسب أبيض','كلور الفضة','AgCl','Ag^+ + Cl^−'],
+ ['الكبريتات','SO4^2−',2,'راسب أبيض','كبريتات الباريوم','BaSO4','Ba^2+ + SO4^2−'],
+ ['الكالسيوم','Ca^2+',3,'راسب أبيض','أكسلات الكالسيوم','CaC2O4','Ca^2+ + C2O4^2−'],
+ ['الكربونات','CO3^2−',4,'انطلاق الغاز على شكل فقاعات','ثنائي أوكسيد الكربون','CO2','CO3^2− + 2H^+']
+].map(([name,s,r,obs,title,p,left,color=white,liquid=clear,tone='عديم اللون'],i)=>({name,s,r,obs,title,p,color,liquid,tone,eq:chem(left+' → '+p+(i===8?'(g) + H2O(l)':'(s)'))}));
+const label=d=>d.name+' '+chem(d.s), soluble=i=>i===3||i===4;
+$('balance').innerHTML=`<b>انحفاظ الشحنة:</b> تتعادل الشحنات في الراسب. تحتاج شاردة الحديد الثلاثي ${chem('Fe^3+')} إلى 3 شوارد من الهيدروكسيد ${chem('OH^−')}، لأنّ <bdi dir="ltr">(+3) + 3 × (−1) = 0</bdi>، فنكتب ${chem('Fe(OH)3')}.`;
+const paths=['M9 3h6M10 3v7L4 20h16l-6-10V3M7 15h10','M5 4h14v16H5zM5 9h14M5 14h14M10 4v16','M8 8a4 4 0 1 1 5 4q-1 .5-1 3M12 18v2','M5 3h14v18H5zM8 9l2 2 5-5M8 16h8'];
+const tabs=['المختبر الافتراضي','جدول الملخص','المحلول المجهول','جرّب ثم أجب'];
+function buttons(parent,items,draw,action){return items.map((item,i)=>{const b=document.createElement('button');b.innerHTML=draw(item,i);b.onclick=()=>action(i);parent.append(b);return b})}
+const nav=buttons(document.querySelector('nav'),tabs,(t,i)=>`<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"><path d="${paths[i]}"/></svg>${t}`,i=>openPage(i));
+const bottle=`<svg viewBox="0 0 40 56" aria-hidden="true"><path d="M13 11H27V19Q36 22 36 29V49Q36 53 32 53H8Q4 53 4 49V29Q4 22 13 19Z" fill="#bfe7ff28" stroke="#c9edff" stroke-width="1.6"/><rect x="10" y="3" width="20" height="10" rx="2" fill="currentColor"/><rect x="7" y="30" width="26" height="19" rx="3" fill="currentColor" opacity=".75"/><path d="M10 27V46M13 35H27M13 40H22" stroke="white" stroke-width="2" opacity=".8"/></svg>`;
+let mode=0,sample=2,r=0,phase='ready',timer,round,points=0;
+const unknown=()=>mode===2, index=()=>unknown()?round.id:sample;
+const samples=buttons($('samples'),data,d=>chem(d.s)+`<span>${d.name}</span>`,i=>{
+ if(unknown()){round.guess=i;$('feedback').textContent='';updateGame()}else{sample=i;reset()}
+});
+samples.forEach((b,i)=>b.style.setProperty('--tint',['#acf4b6','#ffad74','#70c3ff'][i]||'#dae8ff'));
+const bottles=buttons($('reagents'),reagents,a=>bottle+`<span>${a[0]}${chem(a[1])}</span>`,i=>{r=i;reset()});
+bottles.forEach((b,i)=>b.style.setProperty('--tint',reagents[i][3]));
+function mark(list,i){list.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))}
+function newRound(){let id=Math.floor(Math.random()*9);if(round&&id===round.id)id=(id+1+Math.floor(Math.random()*8))%9;
+ round={id,guess:-1,tries:0,hints:0,log:new Map(),won:false};$('feedback').textContent='';$('hintText').textContent='';r=0;reset()}
+function openPage(i){mode=i;mark(nav,i);$('lab').hidden=i===1||i===3;$('reference').hidden=i!==1;$('quiz').hidden=i!==3;
+ $('game').hidden=$('guessBox').hidden=!unknown();if(unknown()&&!round)newRound();else reset();
+ if(i===3&&!$('question').textContent)ask()}
+function reset(){clearTimeout(timer);phase='ready';const d=data[index()];
+ for(const id of ['drops','product','confirm'])$(id).innerHTML='';
+ $('product').removeAttribute('class');$('pipette').style.display='';$('fluid').style.fill=d.liquid;
+ $('extra').hidden=true;$('extra').disabled=false;$('add').disabled=false;
+ $('pickTitle').innerHTML=unknown()?'ما الشاردة المخفية؟':'<span class="step">1</span>اختر الشاردة';
+ $('sampleNote').textContent=unknown()?'اختر تخمينك بعد تجربة كاشف واحد على الأقل.':'اختر بطاقة لتغيير المحلول المائي في الأنبوب.';
+ $('formula').innerHTML='الصيغة الشاردية: '+chem('('+reagents[r][2]+')');
+ $('tag').innerHTML=unknown()?'محلول مجهول':label(d);$('status').textContent='محلول '+d.tone;
+ $('report').innerHTML='<strong>قبل الإضافة:</strong> توقّع ما ستراه عند إضافة '+reagents[r][0]+'، ثم راقب قاع الأنبوب وسطح المحلول. تغيير الكاشف يجهّز عيّنة جديدة.';
+ mark(bottles,r);mark(samples,sample);samples.forEach(b=>b.disabled=false);if(unknown())updateGame()}
+function updateGame(){const a=round;mark(samples,a.guess);samples.forEach(b=>b.disabled=a.won);
+ $('score').textContent=`محاولات التخمين: ${a.tries} · النقاط: ${points}`;
+ $('verify').disabled=a.won||a.guess<0||!a.log.size||phase==='adding';$('hint').disabled=a.hints===3||a.won;
+ $('history').innerHTML=Array.from(a.log,([j,text])=>`${reagents[j][0]}: ${text}`).join(' · ')}
+$('fresh').onclick=newRound;
+$('hint').onclick=()=>{const d=data[round.id];$('hintText').textContent=[`لاحظ لون المحلول قبل الإضافة: ${d.tone}.`,`الشاردة ${d.s.includes('+')?'موجبة':'سالبة'} الشحنة.`,`جرّب ${reagents[d.r][0]} وراقب اللون والقوام أو الفقاعات.`][round.hints++];updateGame()};
+$('verify').onclick=()=>{const a=round;a.tries++;a.won=a.guess===a.id;
+ if(a.won){const gain=Math.max(1,10-2*(a.tries-1)-a.hints);points+=gain;$('feedback').innerHTML=`أحسنت! شاردة ${label(data[a.id])}. ربحت ${gain} من النقاط.`;if(phase==='hit'||phase==='extra')report()}
+ else $('feedback').textContent='تخمين غير صحيح. قارن ملاحظاتك ثم حاول مجددًا.';updateGame()};
+const repeat=(n,fn)=>Array.from({length:n},(_,j)=>fn(j)).join('');
+function drip(){ $('drops').innerHTML=repeat(3,j=>`<path class="drop" style="animation-delay:${j*.27}s" d="M180 70Q168 88 180 88Q192 88 180 70" fill="#85dcff" stroke="#fff"/>`)}
+function bubbles(x,y){return repeat(18,j=>`<circle class="bubble" style="animation-delay:-${j*.13}s" cx="${x+(j*17%49)-24}" cy="${y-j%5}" r="${2+j%4}" fill="#aceaff44" stroke="#efffff"/>`)}
+function sediment(d,i){return `<g fill="${d.color}" id="solid"><g class="bed"><path d="M144 278Q153 270 165 276T187 274T217 276V323H144Z"/>`+repeat(45,j=>`<circle cx="${147+j*13%67}" cy="${275+j*7%29}" r="${i===4?12:3+j%4}" opacity=".72"/>`)+`</g>`+repeat(38,j=>`<circle class="grain" style="animation-delay:${j*.013}s" cx="${149+j*11%63}" cy="${278+j%21}" r="${2+j%4}"/>`)+'</g>'}
+const miss='هذا ليس الكاشف المعتمد في منهاجنا للكشف عن هذه الشاردة، فلا يظهر الراسب المميز المطلوب؛ جرّب كاشفًا آخر.';
+function add(){if(phase!=='ready')return;phase='adding';$('add').disabled=true;$('status').textContent='تسقط القطرات…';$('report').textContent='راقب المحلول…';if(unknown())updateGame();drip();timer=setTimeout(finish,1050)}
+function finish(){const i=index(),d=data[i],hit=d.r===r;phase=hit?'hit':'miss';$('drops').innerHTML='';
+ $('status').textContent=hit?d.obs:'لم تظهر العلامة المميّزة';
+ if(hit){$('fluid').style.fill=clear;$('product').innerHTML=i===8?bubbles(180,304):sediment(d,i);
+ const action=['أضف فائض الصودا','عرّض للضوء','','','مرّر الغاز في رائق الكلس'][r];$('extra').hidden=!action;$('extra').textContent=action;report()}
+ else $('report').textContent=miss;
+ if(unknown()){round.log.set(r,hit?d.obs:'لا تظهر العلامة المميّزة');updateGame()}}
+function further(i){if(soluble(i))return 'يذوب الراسب في فائض الصودا لتشكّل أنواع كيميائية ذائبة، فيصفو المحلول.';
+ if(i<3)return 'يبقى الراسب في القاع لأنّه لا يذوب في فائض الصودا في ظروف التجربة.';
+ if(i===5)return 'يسودّ الراسب تدريجيًا لتأثّره بالضوء.';
+ if(i===8)return 'تعكّر رائق الكلس، وهذا يؤكّد أنّ الغاز هو ثنائي أوكسيد الكربون '+chem('CO2')+'.';return ''}
+function report(){const i=index(),d=data[i];let text='<strong>الملاحظة:</strong> '+d.obs+'.';
+ if(phase==='extra')text+=' '+further(i);
+ if(!unknown()||round.won)text+=`<p><strong>${i===8?'الغاز':'الراسب'}:</strong> ${d.title} ${chem(d.p)}. <strong>الاستنتاج:</strong> يدلّ الاختبار على وجود شاردة ${label(d)}.</p><div class="eq">${d.eq}</div>`;
+ else text+=' اربط الملاحظة بالكاشف لتحديد الشاردة، ثم تحقّق من تخمينك.';
+ $('report').innerHTML=text}
+function extra(){if(phase!=='hit')return;const i=index();phase='extra';$('extra').disabled=true;
+ if(i<5){drip();if(soluble(i))$('product').setAttribute('class','dissolve');$('status').textContent=soluble(i)?'يذوب الراسب':'يبقى الراسب دون ذوبان'}
+ else if(i===5){$('solid').setAttribute('class','darken');$('confirm').innerHTML='<path d="M41 91L212 310L155 319Z" fill="#ffdc792f"/><circle cx="41" cy="91" r="19" fill="#ffe28a"/>';$('status').textContent='يسودّ الراسب تدريجيًا'}
+ else{$('pipette').style.display='none';$('confirm').innerHTML=`<path d="M144 92H216" stroke="#a67e56" stroke-width="18"/><path d="M260 159V311Q260 319 268 319H331Q339 319 339 311V159" fill="url(#glass)" stroke="#dff6ff" stroke-width="3"/><path d="M180 119V63Q180 50 193 50H285Q300 50 300 65V295" fill="none" stroke="#acdbef" stroke-width="7"/><rect class="cloud" x="263" y="185" width="73" height="131" rx="6" fill="white"/>${bubbles(300,298)}`;$('status').textContent='تعكّر رائق الكلس'}
+ report();if(unknown()){round.log.set(r,data[i].obs+'؛ '+further(i));updateGame()}}
+$('add').onclick=add;$('extra').onclick=extra;$('reset').onclick=reset;
+$('about').onclick=()=>$('info').showModal();$('close').onclick=()=>$('info').close();
+$('rows').innerHTML=data.map((d,i)=>`<tr><td><button>${label(d)}</button></td><td data-label="الكاشف">${reagents[d.r][0]} ${chem(reagents[d.r][1])}</td><td data-label="الملاحظة"><span class="dot" style="background:${d.color}"></span>${d.obs}${soluble(i)?' يذوب في فائض الصودا':i===5?' يسودّ بوجود الضوء':i===8?'؛ يعكّر رائق الكلس':''}</td><td data-label="الناتج">${d.title} ${chem(d.p)}</td><td data-label="المعادلة">${d.eq}</td></tr>`).join('');
+Array.from($('rows').children).forEach((tr,i)=>tr.onclick=()=>{sample=i;r=data[i].r;openPage(0);$('add').focus({preventScroll:true});$('scene').scrollIntoView({block:'center'})});
+const questions=[
+ ['ما لون الراسب الناتج عن إضافة الصودا إلى محلول يحوي شاردة النحاس الثنائي؟',['أخضر فاتح','أزرق','أحمر صدئي'],1,'راسب هيدروكسيد النحاس الثنائي أزرق.'],
+ ['بمَ نكشف عن شاردة الكبريتات؟',['كلور الباريوم','نترات الفضة','حمض كلور الماء'],0,'مع كلور الباريوم يتشكّل راسب أبيض من كبريتات الباريوم.'],
+ ['أضفنا نترات الفضة فظهر راسب أبيض اسودّ في الضوء. ما الشاردة التي كشفنا عنها؟',['الكالسيوم','الكربونات','الكلور'],2,'كلور الفضة راسب أبيض حسّاس للضوء.'],
+ ['أيّ معادلة تمثّل الكشف عن شاردة الكالسيوم؟',[data[6].eq,data[7].eq,data[5].eq],1,'تتّحد شاردة الكالسيوم مع شاردة الأكسلات لتعطيا أكسلات الكالسيوم.'],
+ [`كم شاردة هيدروكسيد ${chem('OH^−')} تلزم لمعادلة شحنة شاردة واحدة ${chem('Al^3+')}؟`,['3','2','1'],0,'تعادل 3 شحنات سالبة الشحنات الموجبة الثلاث، فنحصل على '+chem('Al(OH)3')+'.'],
+ [`ما لونا الراسبين مع الصودا، أولًا مع ${chem('Fe^2+')} ثم مع ${chem('Fe^3+')}؟`,['آجوري ثم أخضر فاتح','أزرق ثم آجوري','أخضر فاتح ثم آجوري'],2,'يعطي الحديد الثنائي راسبًا أخضر فاتحًا والحديد الثلاثي راسبًا أحمر صدئيًا.'],
+ ['كيف نؤكّد طبيعة الغاز المنطلق عند إضافة حمض كلور الماء إلى الكربونات؟',['نعرّضه للضوء','نمرّره في رائق الكلس','نضيف فائض الصودا'],1,'يعكّر غاز ثنائي أوكسيد الكربون رائق الكلس.'],
+ ['أيّ راسبين يذوبان في فائض الصودا؟',['هيدروكسيدا الزنك والألومنيوم','هيدروكسيدا الحديد الثنائي والثلاثي','هيدروكسيدا النحاس الثنائي والزنك'],0,'يذوب الراسب الأبيض للزنك والراسب الأبيض الهلامي للألومنيوم في فائض الصودا.']
+];
+let q=0,total=0;
+function ask(){const [title,options,correct,why]=questions[q];$('question').innerHTML=title;$('progress').textContent=`السؤال ${q+1} من ${questions.length} · النتيجة: ${total}`;$('reason').textContent='';$('answers').innerHTML='';$('next').hidden=true;
+ const choices=buttons($('answers'),options,x=>x,i=>{choices.forEach(b=>b.disabled=true);choices[correct].className='right';if(i===correct)total++;else choices[i].className='wrong';
+ $('reason').innerHTML=(i===correct?'أحسنت! ':'الإجابة الصحيحة: '+options[correct]+'. ')+why;
+ const end=q===questions.length-1;$('progress').textContent=(end?'النتيجة النهائية: ':'النتيجة: ')+total+' من '+questions.length;$('next').textContent=end?'إعادة الأسئلة':'السؤال التالي';$('next').hidden=false;$('next').focus()})}
+$('next').onclick=()=>{q++;if(q===questions.length){q=0;total=0}ask();$('question').focus()};
+openPage(0);
+</script>
+</html>

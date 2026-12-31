@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="format-detection" content="telephone=no,email=no">
+<title>العدسات الرقيقة وتكوين الصور | قادري برو</title>
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{color-scheme:dark;--gold:#ffcf75;--edge:#314059;--mint:#50ecc0;--rose:#ff839c;--blue:#61caff;--purple:#bb97ff;--muted:#bfccde}
+body{margin:0;background:radial-gradient(ellipse 65% 600px at 80% 0,#172844,transparent),#080f1d;color:#f7faff;font:18px/1.7 Tahoma,Arial,sans-serif;overflow-wrap:anywhere}
+main,header{width:min(1400px,94%);margin:auto}
+header,.row,nav,.legend,#traits{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.row{justify-content:space-between}
+header{padding:14px 0;border-bottom:1px solid var(--edge)}
+.brand{display:flex;align-items:center;gap:9px;font-size:24px;font-weight:bold}
+em,h3,.gold,summary{font-style:normal;color:var(--gold)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,3vw,44px);line-height:1.4}h2{font-size:25px}h3{font-size:21px}
+.intro{margin:22px 0}.intro p,.muted,label,td{color:var(--muted)}
+button,input{font:inherit;color:white;max-width:100%}button,summary{cursor:pointer;font-weight:bold}
+button{background:#1c2d46;border:1px solid #415572;border-radius:11px;padding:6px 14px;min-height:44px;line-height:1.5}
+nav button{background:transparent;border-color:transparent}nav button:last-child{border-color:#826d48;color:var(--gold)}
+button:hover{background:#304865;border-color:#95accc}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button[aria-pressed=true]{background:#413521;border-color:var(--gold);color:#ffe0a3;box-shadow:inset 0 0 0 1px #ffca6722}
+bdi,input,.formula,output{direction:ltr;unicode-bidi:isolate;font-family:Arial,sans-serif;font-variant-numeric:tabular-nums}
+bdi{font-weight:bold}section,details,aside,article,dialog{border:1px solid var(--edge);border-radius:19px;background:#101b2d;padding:20px;box-shadow:0 10px 28px #0002}
+section,details,.lab{margin:16px 0;scroll-margin:10px}
+.lab{display:grid;grid-template-columns:340px 1fr;gap:16px}
+aside{display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.types,.presets,.numbers,.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.types button{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 4px}
+.types svg{width:20px;height:30px;stroke:currentColor;stroke-width:2.3;fill:none}
+.types button[aria-pressed=true]{background:#0d504b;border-color:var(--mint);color:#fff}
+.control{border-top:1px solid var(--edge);padding-top:13px}
+.entry{display:flex;align-items:center;gap:6px;color:var(--muted)}
+input[type=number]{background:#091220;border:1px solid #485e7c;width:80px;padding:4px;border-radius:8px;text-align:center;font-weight:bold;font-size:21px}
+input[type=range]{display:block;width:100%;height:28px;margin:7px 0 0;accent-color:var(--gold);cursor:pointer}
+.control:not(:first-child) input[type=range]{accent-color:var(--mint)}
+article{padding:0;overflow:hidden;display:flex;flex-direction:column}
+article .row{padding:13px 18px}#traits span{padding:2px 12px;border-radius:20px;background:#123d3d;color:#8fffe0;font-weight:bold}
+#traits span:nth-child(2){background:#392e59;color:#e0caff}#traits span:nth-child(3){background:#473920;color:#ffda8c}
+canvas{width:100%;height:clamp(340px,29vw,435px);flex:1 0 auto;display:block;touch-action:none;cursor:grab;background:radial-gradient(ellipse at center,#12233b,#070f1c 85%);border-block:1px solid var(--edge)}canvas:active{cursor:grabbing}
+.legend{justify-content:center;gap:5px 18px;padding:12px}.legend span:before{content:'';display:inline-block;width:19px;border-top:4px solid var(--c);vertical-align:middle;margin-left:6px;border-radius:2px}.legend span:last-child:before{border-top:2px dashed #cedaf0}
+#note:not(:empty),#error:not(:empty){padding:9px;color:#ffdc97;background:#372b1c;text-align:center}
+.presets,.numbers{grid-template-columns:repeat(6,1fr);margin-top:13px}.presets button{padding:9px 4px}
+.numbers div,.cards>div{background:#0a1425;border:1px solid #283954;border-radius:12px;padding:12px;text-align:center;color:var(--muted)}
+output{display:block;color:white;font-size:clamp(21px,1.8vw,26px);font-weight:bold}
+.cards{grid-template-columns:repeat(3,1fr);margin-top:14px}.formula{font-size:21px;color:white;text-align:center;margin:6px 0;font-weight:bold}.live{color:var(--mint);font-size:19px}
+summary{font-size:23px}details p,section p,li{margin:8px 0}ol,ul{padding-inline-start:25px}
+table{width:100%;border-collapse:collapse;text-align:right}td,th{padding:12px 6px;border-bottom:1px solid var(--edge)}th{color:var(--gold)}
+#quiz{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}#quiz article{padding:16px;background:#0c1627;gap:12px}#quiz .row{padding:0;justify-content:flex-start}#quiz button{flex:auto}.yes{background:#115046;border-color:var(--mint)}.no{background:#642638;border-color:var(--rose)}
+dialog{color:white;max-width:94%;text-align:center}dialog::backdrop{background:#020713cc}dialog p{margin:12px 0}main{padding-bottom:30px}
+@media(max-width:1100px){.presets,.numbers{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:1fr}.lab{grid-template-columns:305px 1fr}aside{padding:15px}}
+@media(max-width:860px){.lab{grid-template-columns:1fr}article#plot{grid-row:1}#controls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.entry{width:100%}aside .types{max-width:450px;width:100%;align-self:center}nav{gap:4px}header{justify-content:center}nav button{padding:6px 9px}#quiz{grid-template-columns:1fr}}
+@media(max-width:620px){section,details,aside{padding:13px}#controls{grid-template-columns:1fr}.entry{width:auto}.presets,.numbers{grid-template-columns:1fr 1fr}.numbers div{padding:9px 4px}canvas{height:310px}.legend{gap:4px 12px}article .row{justify-content:center;padding:10px}#traits{gap:5px;justify-content:center}#traits span{padding:2px 8px}nav{justify-content:center}table,tbody,tr,td{display:block}thead{display:none}tr{padding:10px 0;border-bottom:1px solid var(--edge)}td{border:0;padding:2px}td:before{content:attr(data-title);color:var(--gold)}.intro{margin:15px 0}.row{gap:6px}.formula{font-size:19px}}
+</style>
+<body>
+<header>
+ <div class="brand"><svg width="44" height="46" viewBox="0 0 44 46" fill="none" stroke="#ffcf75" stroke-width="2" aria-hidden="true"><circle cx="22" cy="23" r="20"/><ellipse cx="22" cy="23" rx="6" ry="17"/><path d="M1 23H43M5 14H22L39 32M5 32H22L39 14"/></svg>قادري <em>برو</em></div>
+ <nav><button data-go="lesson">الدرس</button><button data-go="cases">جدول الحالات</button><button data-go="questions">جرّب ثم أجب</button><button id="about">حول</button></nav>
+</header>
+<dialog id="info" aria-label="حول التجربة"><p>النسخة: 1.0</p><p>المطور: الأستاذ محمد قادري</p><p>الإيميل للتواصل: kadri68@gmail.com</p><form method="dialog"><button>إغلاق</button></form></dialog>
+<main>
+<div class="intro"><div class="gold">السنة الثانية ثانوي · الظواهر الضوئية</div><h1>العدسات الرقيقة <em>وتكوين الصور</em></h1><p>اسحب السهم الأخضر أفقياً لتغيير بُعد الجسم، وشاقولياً لتغيير طوله. أين تلتقي الأشعة بعد عبور العدسة؟</p></div>
+<div class="lab" id="lab">
+ <aside><div class="row"><h2>نوع العدسة</h2><button id="reset">↺ إعادة الضبط</button></div>
+ <div class="types"><button id="plus"><svg viewBox="0 0 20 30" aria-hidden="true"><path d="M10 2V28M3 9L10 2L17 9M3 21L10 28L17 21"/></svg>مقربة</button><button id="minus"><svg viewBox="0 0 20 30" aria-hidden="true"><path d="M10 2V28M3 2L10 9L17 2M3 28L10 21L17 28"/></svg>مبعدة</button></div>
+ <div id="controls"></div><div role="alert" id="error"></div></aside>
+ <article id="plot"><div class="row"><h2>مسار الأشعة</h2><div id="traits" role="status"></div></div>
+ <canvas id="stage" aria-label="مسار الأشعة من الجسم إلى الصورة"></canvas><div id="note" role="status"></div>
+ <div class="legend"><span style="--c:var(--mint)">الجسم</span><span style="--c:var(--rose)">الصورة</span><span style="--c:var(--gold)">الموازي</span><span style="--c:var(--purple)">عبر <bdi>O</bdi></span><span id="third" style="--c:var(--blue)">عبر <bdi>F</bdi></span><span>امتداد وهمي</span></div></article>
+</div>
+<section><h2>حالات جاهزة</h2><div class="presets" id="presets"></div></section>
+<section><h2>القراءات الحية</h2><div class="numbers" id="numbers"></div>
+<div class="cards">
+ <div><h3>علاقة التوافق لديكارت</h3><div class="formula">1/OA' − 1/OA = 1/OF' = 1/f'</div><div class="formula live" id="descartes"></div></div>
+ <div><h3>التكبير</h3><div class="formula">γ = OA'/OA = A'B'/AB</div><div class="formula live" id="mag"></div></div>
+ <div><h3>التقريب بالكسيرة</h3><div class="formula">C = 1/f'</div><div class="formula live" id="power"></div></div>
+</div><p class="muted">الأطوال بالسنتيمتر، ونحوّل البعد المحرقي إلى المتر لحساب التقريب. تُدوّر القراءات عند الحاجة إلى ثلاث منازل عشرية.</p></section>
+<details open id="lesson"><summary>العدسة الرقيقة والأشعة الثلاثة الخاصة</summary>
+<p>العدسة وسط شفاف يحدّه سطحان أحدهما على الأقل كروي. نعدّها رقيقة حين يكون سمكها صغيراً جداً مقارنةً بأنصاف أقطار التكور. نمثّلها بقطعة شاقولية يقطعها المحور البصري الرئيسي في المركز البصري <bdi>O</bdi>.</p>
+<p>المحرق الجسمي الرئيسي <bdi>F</bdi> والمحرق الخيالي الرئيسي <bdi>F'</bdi> متناظران بالنسبة إلى <bdi>O</bdi>. البعد المحرقي هو الطول الموجّه <bdi>f' = OF'</bdi>.</p>
+<p><strong class="gold">العدسة المقربة</strong> تجعل الحزمة الواردة الموازية للمحور تتلاقى في <bdi>F'</bdi>. رأسا السهم نحو الخارج و<bdi>f' &gt; 0</bdi>.</p>
+<p><strong class="gold">العدسة المبعدة</strong> تجعل الحزمة نفسها تتباعد كأنها صادرة من <bdi>F'</bdi>. رأسا السهم نحو الداخل و<bdi>f' &lt; 0</bdi>.</p>
+<h3>كيف نرسم الصورة؟</h3><p>نضع قدم الجسم <bdi>A</bdi> على المحور ونرسم من رأسه <bdi>B</bdi> الأشعة الآتية:</p>
+<ul><li><strong class="gold">الشعاع الموازي للمحور</strong> يبرز مارّاً بـ<bdi>F'</bdi> للمقربة، وللمبعدة يمرّ امتداده الخلفي بـ<bdi>F'</bdi>.</li>
+<li><strong style="color:var(--purple)">الشعاع المارّ بالمركز البصري <bdi>O</bdi></strong> يعبر دون انحراف.</li>
+<li><strong style="color:var(--blue)">الشعاع الذي يمرّ هو أو امتداده بـ<bdi>F</bdi></strong> يبرز موازياً للمحور. في المبعدة نوجّه الشعاع الوارد نحو <bdi>F</bdi>.</li></ul>
+<p>تقاطع الأشعة البارزة يحدّد رأس الصورة الحقيقية <bdi>B'</bdi>، وتقاطع امتداداتها الخلفية يحدّد رأس الصورة الوهمية. نسقط <bdi>B'</bdi> عمودياً على المحور فنحصل على <bdi>A'</bdi>.</p></details>
+<details open><summary>اصطلاح الإشارات ومثال محلول</summary>
+<p>الأصل <bdi>O</bdi> والاتجاه الموجب هو اتجاه انتشار الضوء من اليسار إلى اليمين. الجسم الحقيقي يسار العدسة <bdi>OA &lt; 0</bdi>. الصورة الحقيقية يمينها <bdi>OA' &gt; 0</bdi> والوهمية في جهة الجسم <bdi>OA' &lt; 0</bdi>. نعدّ الاتجاه نحو الأعلى موجباً.</p>
+<p>التكبير السالب يدل على صورة مقلوبة والموجب على صورة معتدلة. نقارن <bdi>|γ|</bdi> بالواحد: إذا زاد عليه كانت الصورة مكبّرة، وإذا نقص عنه كانت مصغّرة، وعند التساوي يكون طولها مساوياً لطول الجسم.</p>
+<p>التقريب <bdi>C</bdi> مقلوب البعد المحرقي بالمتر، ووحدته الكسيرة <bdi>δ</bdi>. هو موجب للمقربة وسالب للمبعدة. كلما كبر <bdi>|C|</bdi> صغر <bdi>|f'|</bdi> وازداد أثر العدسة في تغيير اتجاه الأشعة.</p>
+<h3>مثال: أين نضع الشاشة لالتقاط الصورة؟</h3>
+<p>نضع جسماً طوله <bdi>6 cm</bdi> على بعد <bdi>30 cm</bdi> يسار عدسة مقربة بعدها المحرقي <bdi>10 cm</bdi>.</p>
+<ul><li>نعيّن الإشارات: <bdi>OA = −30 cm</bdi> و<bdi>OF' = +10 cm</bdi>.</li><li>نعزل مقلوب موضع الصورة: <bdi>1/OA' = 1/10 + 1/(−30) = 2/30 = 1/15 cm⁻¹</bdi>.</li><li>نأخذ المقلوب: <bdi>OA' = +15 cm</bdi>. نضع الشاشة على بعد <bdi>15 cm</bdi> يمين العدسة.</li><li>نحسب <bdi>γ = 15/(−30) = −0.5</bdi> ثم <bdi>A'B' = −0.5 × 6 = −3 cm</bdi>. الصورة مقلوبة وطولها نصف طول الجسم.</li><li>نحوّل <bdi>10 cm = 0.1 m</bdi> فنجد <bdi>C = 1/0.1 = +10 δ</bdi>.</li></ul></details>
+<section id="cases"><h2>جدول حالات الصورة</h2><p>اختر موضع الجسم لعرض الحالة في المختبر. الحالات الخمس الأولى للعدسة المقربة.</p><table><thead><tr><th>موضع الجسم</th><th>موضع الصورة</th><th>صفات الصورة</th></tr></thead><tbody id="rows"></tbody></table></section>
+<section id="questions"><div class="row"><h2>جرّب ثم أجب</h2><button data-go="lab">العودة إلى المختبر ↑</button></div><div id="quiz"></div></section>
+</main>
+<script>
+'use strict';
+function solve(d,h,f){
+ const g=d===f?null:f/(f-d);
+ const x=g===null?null:-d*g, y=g===null?null:h*g;
+ const tags=g===null?['الصورة في اللانهاية']:[x>0?'حقيقية':'وهمية',g<0?'مقلوبة':'معتدلة',d===2*f?'مساوية للجسم':Math.abs(g)>1?'مكبّرة':'مصغّرة'];
+ return {d,h,f,g,x,y,C:100/f,tags};
+}
+// Each pair gives the height at the lens and the outgoing slope.
+function rays(r){
+ const {h,d,f,y}=r;
+ return [[h,-h/f],[0,-h/d],y===null?[-h/2,-h/f]:[y,0]];
+}
+const $=id=>document.getElementById(id), iso=t=>`<bdi>${t}</bdi>`;
+const cases=[
+ [30,10,`أبعد من ${iso("2f'")}`,`بين ${iso("F'")} و${iso("2f'")} يميناً`],
+ [20,10,`عند ${iso("2f'")}`,`عند ${iso("2f'")} يميناً`],
+ [15,10,`بين ${iso("f'")} و${iso("2f'")}`,`أبعد من ${iso("2f'")} يميناً`],
+ [10,10,`عند المحرق ${iso('F')}`,'في اللانهاية'],
+ [6,10,`بين ${iso('F')} و${iso('O')}`,'في جهة الجسم، أبعد منه'],
+ [30,-10,'عدسة مبعدة',`بين ${iso("F'")} و${iso('O')}`]
+];
+let state={d:30,h:6,a:10,sign:1},view,drag,frame;
+function jump(id){const el=$(id);if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView()}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>jump(b.dataset.go));
+$('about').onclick=()=>$('info').showModal();
+function preset(i){const [d,f]=cases[i];state={d,h:6,a:Math.abs(f),sign:Math.sign(f)};refresh()}
+$('reset').onclick=()=>preset(0);
+for(const [id,s] of [['plus',1],['minus',-1]])$(id).onclick=()=>{state.sign=s;refresh()};
+cases.forEach(([d,f,title,where],i)=>{
+ const b=document.createElement('button');b.innerHTML=title;b.onclick=()=>preset(i);$('presets').append(b);
+ const tr=$('rows').insertRow();tr.innerHTML=`<td><button>${title}</button>${i===5?' لأي جسم حقيقي':''}</td><td data-title="الموضع: ">${where}</td><td data-title="الصفات: ">${i===3?'الأشعة البارزة متوازية':solve(d,6,f).tags.join('، ')}</td>`;
+ tr.querySelector('button').onclick=()=>{preset(i);jump('lab')};
+});
+const fields=[['a','البعد المحرقي',"|f'|",2,40],['d','بُعد الجسم','|OA|',1,80],['h','طول الجسم','AB',0.5,15]];
+for(const [k,label,sym,min,max] of fields){
+ const attr=`min="${min}" max="${max}" step="0.1" lang="en" aria-label="${label} بالسنتيمتر"`;
+ const box=document.createElement('div');box.className='control';
+ box.innerHTML=`<div class="row"><label for="${k}">${label} ${iso(sym)}</label><span class="entry"><input type="number" inputmode="decimal" id="${k}" ${attr}>${iso('cm')}</span></div><input type="range" id="r${k}" ${attr}>`;
+ $('controls').append(box);
+ const n=$(k),slider=$('r'+k);
+ slider.oninput=()=>{state[k]=+slider.value;refresh()};
+ let previous;
+ n.onfocus=()=>previous=state[k];
+ n.oninput=()=>{
+  if(!n.value||!n.validity.valid){$('error').innerHTML=`أدخل ${label} بين ${iso(min)} و${iso(max+' cm')} بخطوة ${iso('0.1 cm')}.`;n.setAttribute('aria-invalid','true');return}
+  state[k]=+n.value;refresh(n);
+ };
+ n.onblur=()=>{if(n.getAttribute('aria-invalid')==='true'){state[k]=previous;refresh();$('error').innerHTML=`رُفض الإدخال. مجال ${label}: ${iso(min+' – '+max+' cm')} بخطوة ${iso('0.1 cm')}.`}else n.value=state[k]};
+ n.onkeydown=e=>{if(e.key==='Enter')n.blur()};
+}
+const names=[['موضع الجسم','OA'],['البعد المحرقي',"OF'"],['موضع الصورة',"OA'"],['التكبير','γ'],['طول الصورة الموجّه',"A'B'"],['التقريب','C']];
+$('numbers').innerHTML=names.map(([t,s],i)=>`<div>${t} ${iso(s)}<output id="v${i}"></output></div>`).join('');
+const signed=v=>(v<0?'−':'+')+Number(Math.abs(v).toFixed(3));
+const eq=v=>Math.abs(v-Number(v.toFixed(3)))<1e-9?'=':'≈';
+function current(){return solve(state.d,state.h,state.a*state.sign)}
+function refresh(edit){
+ $('error').textContent='';
+ for(const [k] of fields){$(k).removeAttribute('aria-invalid');if($(k)!==edit)$(k).value=state[k];$('r'+k).value=state[k]}
+ const {d,h,f,x,y,g,C,tags}=current();
+ $('plus').setAttribute('aria-pressed',f>0);$('minus').setAttribute('aria-pressed',f<0);
+ cases.forEach(([a,b],i)=>$('presets').children[i].setAttribute('aria-pressed',d===a&&f===b&&h===6));
+ $('traits').innerHTML=tags.map(t=>`<span>${t}</span>`).join('');
+ [-d,f,x,g,y,C].forEach((v,i)=>$('v'+i).textContent=v===null?(i===2?'∞':'—'):signed(v)+([' cm',' cm',' cm','',' cm',' δ'][i]));
+ $('descartes').textContent=`1/OA' = 1/(${signed(f)}) + 1/(−${d}) `+(x===null?'= 0':`⇒ OA' ${eq(x)} ${signed(x)} cm`);
+ $('mag').textContent=g===null?'—':`γ ${eq(x)} (${signed(x)})/(−${d}) ${eq(x)==='≈'?'≈':eq(g)} ${signed(g)}`;
+ $('power').textContent=`C = 1/(${signed(f/100)}) ${eq(C)} ${signed(C)} δ`;
+ $('third').innerHTML=x===null?'شعاع مساعد':(f<0?'نحو ':d<f?'امتداده عبر ':'عبر ')+iso('F');
+ schedule();
+}
+function schedule(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw()})}
+const canvas=$('stage'),ctx=canvas.getContext('2d');
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function draw(){
+ const W=canvas.clientWidth,H=canvas.clientHeight,p=window.devicePixelRatio||1;
+ if(!W||!H)return;
+ if(canvas.width!==Math.round(W*p))canvas.width=Math.round(W*p);
+ if(canvas.height!==Math.round(H*p))canvas.height=Math.round(H*p);
+ ctx.setTransform(p,0,0,p,0,0);ctx.clearRect(0,0,W,H);ctx.direction='ltr';
+ const r=current(),{d,h,f,x,y,g}=r,a=Math.abs(f),far=Math.abs(g)>6;
+ const left=Math.max(d*1.16,Math.min(3.5*a,Math.max(a*1.2,35)),far?0:-x),right=Math.max(a*1.45,Math.min(19,2*a),far?0:x);
+ const sx=drag?drag.sx:(W-60)/(left+right*1.25),sy=drag?drag.sy:Math.min(22,(H/2-60)/Math.max(7,h,far?0:Math.abs(y)));
+ const ox=drag?drag.ox:30+left*sx,oy=H/2;
+ view={sx,sy,ox,oy};
+ const X=u=>ox+sx*u,Y=v=>oy-sy*v;
+ const outside=x!==null&&(X(x)<14||X(x)>W-14||Y(y)<18||Y(y)>H-18);
+ $('note').textContent=x===null?'الصورة في اللانهاية. الأشعة البارزة متوازية؛ استُعمل شعاع مساعد لأن المستقيم المارّ بالرأس والمحرق يوازي العدسة.':outside?'الصورة خارج مجال الرسم. تابع موضعها في القراءات أو أبعد الجسم عن المحرق.':'';
+ const mint='#50ecc0',rose='#ff839c',white='#e2eafa',cyan='#8addff';
+ function line(u,v,s,t,c,w=1,dash=false){ctx.beginPath();ctx.setLineDash(dash?[7,6]:[]);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.moveTo(u,v);ctx.lineTo(s,t);ctx.stroke()}
+ function head(u,v,angle,c,z){ctx.save();ctx.translate(u,v);ctx.rotate(angle);ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-z,-z*.45);ctx.lineTo(-z,z*.45);ctx.fill();ctx.restore()}
+ function dot(u,v,c,z){ctx.fillStyle=c;ctx.beginPath();ctx.arc(u,v,z,0,2*Math.PI);ctx.fill()}
+ for(let i=ox%32;i<W;i+=32)line(i,0,i,H,'#203049');
+ for(let j=oy%32;j<H;j+=32)line(0,j,W,j,'#203049');
+ line(8,oy,W-7,oy,'#acbed7',1.7);head(W-6,oy,0,white,12);
+ ctx.font='18px Tahoma';ctx.fillStyle=white;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText('اتجاه الضوء',12,18,93);line(110,18,155,18,white,2);head(155,18,0,white,10);
+ const glow=ctx.createLinearGradient(ox-16,0,ox+16,0);glow.addColorStop(0,'#52cdff00');glow.addColorStop(.5,'#52cdff55');glow.addColorStop(1,'#52cdff00');ctx.fillStyle=glow;ctx.fillRect(ox-16,36,32,H-72);
+ line(ox,36,ox,H-36,cyan,3);
+ for(const k of [-1,1]){const end=oy+k*(oy-36);for(const side of [-1,1])line(ox+side*10,end-(f>0?k*12:0),ox,end-(f<0?k*12:0),cyan,3)}
+ function beam(u,v,s,t,c){
+  line(u,v,s,t,c,2.4);
+  const ratio=t<0?v/(v-t):t>H?(H-v)/(t-v):1;
+  if(Math.hypot(s-u,t-v)*ratio>22)head(u+(s-u)*ratio*.58,v+(t-v)*ratio*.58,Math.atan2(t-v,s-u),c,12);
+ }
+ const bx=X(-d),by=Y(h),edge=(W-7-ox)/sx;
+ rays(r).forEach(([b,m],i)=>{
+  const c=['#ffcf75','#bb97ff','#61caff'][i];
+  beam(bx,by,ox,Y(b),c);
+  if(i===2&&f<0)line(ox,Y(b),X(-f),oy,c,1.7,true);
+  if(i===2&&f>0&&d<f)line(bx,by,X(-f),oy,c,1.7,true);
+  if(x<0){
+   const start=i===1?-d:0,stop=i===0&&f<0?f:x;
+   if(stop<start)line(X(start),Y(b+m*start),X(stop),Y(b+m*stop),c,2,true);
+  }
+  if(Y(b)>=0&&Y(b)<=H)beam(ox,Y(b),W-7,Y(b+m*edge),c);
+ });
+ ctx.font='bold 19px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.setLineDash([]);
+ const used=[];
+ function label(t,u,v,c){
+  u=clamp(u,14,W-14);v=clamp(v,14,H-14);
+  for(const dy of [0,24,-24,48,-48,72,-72])if(v+dy>10&&v+dy<H-10&&!used.some(([a,b])=>Math.abs(a-u)<25&&Math.abs(b-v-dy)<22)){v+=dy;break}
+  used.push([u,v]);ctx.strokeStyle='#091322';ctx.lineWidth=5;ctx.strokeText(t,u,v);ctx.fillStyle=c;ctx.fillText(t,u,v);
+ }
+ function arrow(u,v,c,prime){
+  const k=v<oy?-1:1,z=Math.min(16,Math.abs(oy-v));
+  line(u,oy,u,v-k*z*.7,c,5);head(u,v,k*Math.PI/2,c,z);
+  if(!prime){dot(u,v,'#50ecc033',14);dot(u,v,mint,4)}
+  label('A'+prime,u,oy-k*21,c);label('B'+prime,u,v+k*20,c);
+ }
+ arrow(bx,by,mint,'');if(x!==null&&!outside)arrow(X(x),Y(y),rose,"'");
+ for(const [pos,t] of [[0,'O'],[-f,'F'],[f,"F'"]]){const u=X(pos);dot(u,oy,'#071224',6);dot(u,oy,white,4);label(t,u+(pos===0?14:0),oy+(pos===-d?46:22),white)}
+}
+canvas.onpointerdown=e=>{
+ if(drag||!view||e.button!==0)return;
+ const {ox,oy,sx,sy}=view;
+ if(Math.abs(e.offsetX-ox+state.d*sx)>23||e.offsetY<oy-state.h*sy-23||e.offsetY>oy+23)return;
+ canvas.setPointerCapture(e.pointerId);drag={...view,...state,id:e.pointerId,u:e.clientX,v:e.clientY};
+};
+canvas.onpointermove=e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ const {u,v,d,h,sx,sy,ox,oy}=drag;
+ state.d=clamp(Math.round((d+(u-e.clientX)/sx)*10)/10,1,Math.min(80,Math.floor((ox-12)*10/sx)/10));
+ state.h=clamp(Math.round((h+(v-e.clientY)/sy)*10)/10,.5,Math.min(15,Math.floor((oy-22)*10/sy)/10));refresh();
+};
+canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=e=>{if(drag&&drag.id===e.pointerId){drag=null;schedule()}};
+window.addEventListener('resize',schedule);new ResizeObserver(schedule).observe(canvas);
+const questions=[
+ [`ثبّت الجسم عند ${iso("2f'")} ثم غيّر طوله. ما قيمة التكبير؟`,['+1','−1','−2'].map(iso),1,`تتساوى المسافتان وتختلف الإشارتان، لذا ${iso('γ = (+20)/(−20) = −1')}.`],
+ [`اضبط ${iso("f' = +10 cm")} و${iso('OA = −15 cm')}. احسب موضع الصورة ثم قارنه بالقراءة.`,['+30 cm','+6 cm','−30 cm'].map(iso),0,`${iso("1/OA' = 1/10 − 1/15 = 1/30 cm⁻¹")}، إذن الصورة على بعد ${iso('30 cm')} يمين العدسة.`],
+ [`حرّك الجسم حتى تنطبق ${iso('A')} على ${iso('F')} للمقربة. كيف تبرز الأشعة الآتية من الرأس؟`,['متلاقية','متباعدة','متوازية'],2,`عند المحرق يتلاشى ${iso("1/OA'")} فلا تتلاقى الأشعة على شاشة قريبة أو بعيدة بمسافة منتهية.`],
+ [`ضع الجسم بين ${iso('F')} و${iso('O')} للمقربة. ما الذي يتقاطع عند رأس الصورة؟`,['الأشعة البارزة','امتداداتها الخلفية'],1,'تتباعد الأشعة البارزة وتتلاقى امتداداتها في جهة الجسم، فنرى صورة وهمية معتدلة مكبّرة.'],
+ ['اختر عدسة مبعدة واضبط مقدار بعدها المحرقي على '+iso('20 cm')+'. ما تقريبها بالكسيرة؟',['−5 δ','+5 δ','−0.05 δ'].map(iso),0,`للمبعدة ${iso("f' = −0.20 m")}، ومنه ${iso('C = 1/(−0.20) = −5 δ')}.`],
+ ['غيّر بُعد الجسم أمام العدسة المبعدة. أين تبقى الصورة؟',[`بين ${iso("F'")} و${iso('O')}`,'يمين العدسة','أبعد من الجسم'],0,'يبقى التكبير موجباً وأصغر من الواحد، فتقع الصورة الوهمية بين المحرق الخيالي والمركز البصري.']
+];
+questions.forEach(([q,options,key,why],i)=>{
+ const card=document.createElement('article');card.innerHTML=`<strong><em>${iso(i+1)} · </em>${q}</strong><div class="row"></div><div role="status"></div>`;
+ const group=card.children[1];options.forEach((text,j)=>{
+  const b=document.createElement('button');b.innerHTML=text;group.append(b);
+  b.onclick=()=>{Array.from(group.children).forEach((btn,k)=>btn.className=k===key?'yes':j===k?'no':'');card.lastElementChild.innerHTML=`<strong>${j===key?'صحيح.':'الصواب: '+options[key]+'.'}</strong> ${why}`};
+ });$('quiz').append(card);
+});
+refresh();
+</script>
+</body>
+</html>

@@ -16,9 +16,30 @@
 
 ### السنة الأولى ثانوي
 - [القوة والحركات المستقيمة](year-1/force-and-rectilinear-motion.html) — مجال الميكانيك، الوحدة 2.
+- [بنية وهندسة الأنواع الكيميائية](year-1/chemical-species-structure-and-geometry.html) — المادة وتحولاتها — الوحدة 1.
+- [الجدول الدوري للعناصر](year-1/periodic-table.html) — بنية الذرة والتصنيف الدوري.
+- [الكتلة المولية وكمية المادة](year-1/molar-mass-and-amount-of-substance.html) — من المجهري إلى العياني.
+- [كشف الشوارد الكيميائية بالكواشف](year-1/ion-detection-with-reagents.html) — المادة وتحولاتها.
+- [جدول تقدم التفاعل الكيميائي](year-1/reaction-progress-table.html) — المقاربة الكمية لتحول كيميائي.
+
+### السنة الثانية ثانوي
+- [العدسات الرقيقة وتكوين الصور](year-2/thin-lenses-and-image-formation.html) — الظواهر الضوئية.
+- [قياس الناقلية](year-2/conductivity-measurement.html) — تعيين كمية المادة عن طريق قياس الناقلية.
+- [المعايرة pH-مترية](year-2/ph-metric-titration.html) — تعيين كمية المادة بواسطة المعايرة.
+- [ثنائيات الأكسدة-الإرجاع](year-2/redox-couples.html) — الأكسدة والإرجاع.
+- [التحولات الفيزيائية والتوازن الحراري](year-2/physical-transformations-and-thermal-equilibrium.html) — الطاقة الداخلية.
 
 ### السنة الثالثة ثانوي
 - [النواس البسيط واهتزاز النابض](year-3/pendulum-and-spring.html) — الاهتزازات الميكانيكية الحرة.
+- [حركة القذيفة](year-3/projectile-motion.html) — تطور جملة ميكانيكية.
+- [السقوط الشاقولي في مائع](year-3/vertical-fall-in-fluid.html) — تطور جملة ميكانيكية.
+- [حركة الأقمار الاصطناعية والكواكب](year-3/satellites-and-planets-motion.html) — تطور جملة ميكانيكية — قوانين كبلر.
+- [الدارة RC — شحن وتفريغ المكثفة](year-3/rc-circuit.html) — الظواهر الكهربائية.
+- [الدارة RL — تطبيق وقطع التيار](year-3/rl-circuit.html) — الظواهر الكهربائية.
+- [راسم الاهتزاز المهبطي](year-3/oscilloscope.html) — مشاهدة توترات RC وRL.
+- [التناقص الإشعاعي](year-3/radioactive-decay.html) — التحولات النووية.
+- [الطاقة النووية](year-3/nuclear-energy.html) — التحولات النووية.
+- [المتابعة الزمنية للتحولات الكيميائية](year-3/chemical-kinetics-monitoring.html) — الوحدة 1.
 
 ### أدوات عامة
 القسم مهيأ لأدوات تخدم المستويات كلها. الأدوات المعاد بناؤها تبقى قيد تجربة الأستاذ محمد، ولا تُنشر هنا قبل قوله «ضيف هذه التجربة».
