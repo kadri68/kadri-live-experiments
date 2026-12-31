@@ -1,0 +1,1161 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>محول الوحدات | قادري برو</title>
+<style>
+*{box-sizing:border-box;min-width:0}html{font:18px/1.65 'Segoe UI',Tahoma,Arial,sans-serif;color-scheme:dark;--bg:#0b1017;--card:#141c27;--field:#0e151e;--line:#303b49;--ink:#f4f6fa;--dim:#b2bdcc;--gold:#ffcf75;--tint:#29251e;--mint:#75ddc2;--err:#ffada5}
+html.light{color-scheme:light;--bg:#f4f5f8;--card:white;--field:#f7f9fc;--line:#ccd2db;--ink:#182231;--dim:#48586b;--gold:#885000;--tint:#fff6df;--mint:#086d58;--err:#a51c12}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-wrap:anywhere}header{border-bottom:1px solid var(--line);background:var(--card)}main,.bar,footer{width:min(1120px,94%);margin:auto}.row,.bar,.brand,button,.split,.tools{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}.bar,.split{justify-content:space-between}.bar{padding:.8rem 0}.brand{font-size:1.28rem;font-weight:750}.brand svg{width:42px;height:42px;color:var(--gold)}svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}button,input{font:inherit;color:inherit;border:1px solid var(--line);border-radius:12px;background:var(--field);min-height:48px;padding:.42rem .84rem;max-width:100%}button{cursor:pointer;justify-content:center;font-weight:600;line-height:1.45}button:hover,button.active,button[aria-pressed=true]{color:var(--gold);border-color:var(--gold);background:var(--tint)}:focus-visible{outline:3px solid var(--mint);outline-offset:3px}button:disabled{opacity:.48;cursor:default}.tools{gap:5px}.tools button{padding:.35rem .65rem}.langs{display:flex;gap:2px;margin-inline-end:.45rem}.langs button{border-color:transparent;background:none}.langs button[aria-pressed=true]{background:var(--tint)}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.8rem,4vw,2.4rem);line-height:1.35}h2{font-size:1.3rem}h3{font-size:1.08rem}.dim,label,footer{color:var(--dim)}.gold,summary,#rule{color:var(--gold)}.intro{padding:1.6rem 0 1.15rem}.search{width:min(100%,390px);justify-content:flex-start;color:var(--dim);padding:.75rem 1rem;background:var(--card)}.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}.cats button{background:var(--card);padding:.75rem .3rem}.cats .active{background:var(--tint)}.panel,details,dialog{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:clamp(.8rem,2.3vw,1.55rem);margin-top:1rem}.fields{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem}.box{display:flex;flex-direction:column;gap:.65rem}.unit{width:100%;justify-content:space-between;text-align:start;padding:.65rem 1rem}.unit span{flex:1}.value{display:flex;align-items:center;gap:.6rem;background:var(--field);border:1px solid var(--line);border-radius:14px;padding:.7rem 1rem;min-height:98px;flex-wrap:wrap}.value input,.value output{flex:1 1 65%;border:0;padding:0;font:600 clamp(1.45rem,3vw,2.05rem)/1.4 'Segoe UI',sans-serif;letter-spacing:.01em;background:none}.value input{width:100%}.value bdi{font-size:1.18rem}.answer{background:var(--tint);color:var(--gold);border-color:color-mix(in srgb,var(--gold) 40%,var(--line))}.box>.split{min-height:48px}.flat{background:none;border-color:transparent;color:var(--gold);padding:.25rem .45rem}.swap,.swap:hover{background:#ffcf75;color:#201908;border:0;border-radius:50%;width:56px;height:56px;padding:0;margin-top:2.6rem}.swap:hover{background:#ffe3a9}.swap svg{width:30px;height:30px}.rule{margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--line)}.formula,bdi,[dir=ltr]{font-variant-numeric:tabular-nums}.formula{unicode-bidi:isolate;direction:ltr;font-family:Consolas,monospace;font-size:1.05rem}.rule .formula{color:var(--mint)}#note:not(:empty),#error:not(:empty){margin-top:.7rem}#error{color:var(--err)}.examples{margin:1.35rem 0}.cards,.list{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem;margin-top:.7rem}.cards button,.list button{background:var(--card);padding:.8rem;text-align:start;justify-content:flex-start}.cards button{display:grid;grid-template-columns:auto 1fr}.cards svg{color:var(--gold);grid-row:span 2;width:32px;height:32px}.cards bdi{color:var(--dim);font-weight:400}.list button{background:var(--field);justify-content:space-between}.list button.active{background:var(--tint)}details{padding:.9rem 1.1rem}summary{font-weight:bold;font-size:1.12rem;cursor:pointer;line-height:1.9}.tables{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}table{width:100%;border-collapse:collapse;text-align:center}th,td{padding:.4rem;border-bottom:1px solid var(--line)}th,caption{color:var(--mint)}article{padding:1rem 0;border-bottom:1px solid var(--line)}article:last-child{border:0}article p{margin-top:.6rem;color:var(--mint)}footer{text-align:center;padding:2rem 0}dialog{color:var(--ink);margin:auto;width:min(760px,95vw);max-height:86dvh;overscroll-behavior:contain}dialog::backdrop{background:#02060bc9}#query{width:100%;margin-top:1rem}#bio{text-align:center;width:min(95vw,510px)}#bio p{margin:.75rem 0}.list.units{grid-template-columns:1fr 1fr}.list .dim{display:block;font-weight:400}#choices button span{flex:1}#choices bdi{color:var(--gold)}[hidden]{display:none!important}
+@media(max-width:900px){.cats{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.cards button{gap:.35rem}.fields{gap:.6rem}.tables{grid-template-columns:1fr}}
+@media(max-width:700px){.fields,.list,.list.units{grid-template-columns:1fr}.swap{margin:.2rem auto;transform:rotate(90deg);width:48px;height:48px}.intro{padding:1rem 0}.search{width:100%}.cats button{flex-direction:column;gap:.25rem;padding:.45rem .15rem}.bar{justify-content:center}.tools{justify-content:center}.value{min-height:78px}.box{gap:.35rem}.box>.split{min-height:38px}.panel{margin-top:.7rem}.rule{align-items:flex-start;flex-direction:column}.tools button{padding:.25rem .46rem}.langs{margin:0}.cards{grid-template-columns:1fr}.cards button{column-gap:1rem}details{padding:.7rem}.cats{gap:5px}.unit{padding:.6rem}.value{padding:.5rem}.value input{flex-basis:70%}}
+#step:not(:empty){padding:.65rem .8rem;background:var(--field);border-radius:10px;margin-top:.75rem;text-align:center}sup{font-size:.78em}#out{overflow-wrap:anywhere}#out.long{font-size:1.25rem}#num:focus-visible{outline-offset:1px}
+</style>
+<body><header><div class="bar"><div class="brand"><svg viewBox="0 0 40 40"><path d="M20 2 36 11V29L20 38 4 29V11Z M11 16H29L23 10M29 24H11L17 30" stroke-width="3"/></svg><span id="brand"></span></div><div class="tools"><div class="langs" dir="ltr"><button lang="ar">AR</button><button lang="en">EN</button><button lang="fr">FR</button></div><button id="theme"></button><button id="about"></button></div></div></header>
+<main><div class="split intro"><div><h1 id="title"></h1><p class="dim" id="sub"></p></div><button class="search" id="search"></button></div>
+<nav class="cats" id="cats"></nav>
+<section class="panel"><div class="fields"><div class="box"><div class="split"><label for="num" id="from"></label><button class="flat" id="clear"></button></div><button class="unit" id="source"></button><div class="value" dir="ltr"><input id="num" value="1" autocomplete="off" inputmode="text" autocapitalize="off" placeholder="1.25e3" spellcheck="false"><bdi dir="ltr" id="s1"></bdi></div></div>
+<button class="swap" id="swap"></button>
+<div class="box"><div class="split"><label for="out" id="to"></label><button class="flat" id="copy"></button></div><button class="unit" id="target"></button><div class="value answer" dir="ltr"><output id="out" for="num"></output><bdi dir="ltr" id="s2"></bdi></div></div></div>
+<p id="error" role="alert"></p><div class="split rule"><div class="row"><strong id="rule"></strong><span class="formula" id="formula"></span></div><div class="row"><span class="dim" id="factor"></span><span class="formula" id="coef"></span></div></div><div id="step" class="formula" dir="ltr"></div><p class="dim" id="note"></p></section>
+<section class="examples"><h2 id="exTitle"></h2><div class="cards" id="examples"></div></section>
+<details><summary id="siTitle"></summary><div class="tables" id="si"></div></details>
+<details open><summary id="quizTitle"></summary><div id="quiz"></div></details></main>
+<footer dir="rtl">© 2026 الأستاذ محمد قادري · غرداية، الجزائر</footer>
+<dialog id="picker" aria-labelledby="pickTitle"><div class="split"><h2 id="pickTitle"></h2><button id="closePick">×</button></div><input type="search" id="query" autocomplete="off" dir="auto"><div class="list" id="choices"></div></dialog>
+<dialog id="bio" dir="rtl" lang="ar"><h2>حول محول الوحدات</h2><p>النسخة 1.0</p><p>المطور: الأستاذ محمد قادري</p><p>الإيميل للتواصل: <bdi dir="ltr">kadri68@gmail.com</bdi></p><p class="dim">أستاذ مادة الفيزياء – ثانوية محمد الأخضر فيلالي<br>ولاية غرداية – الجزائر</p><form method="dialog"><button style="margin:auto">إغلاق</button></form></dialog>
+<script>
+'use strict';
+const data={
+ "length": {
+  "n": "الطول|Length|Longueur",
+  "u": [
+   {
+    "id": "meter",
+    "cat": "length",
+    "group": "length",
+    "n": "متر|Meter|Mètre",
+    "s": "m",
+    "f": 1
+   },
+   {
+    "id": "kilometer",
+    "cat": "length",
+    "group": "length",
+    "n": "كيلومتر|Kilometer|Kilomètre",
+    "s": "km",
+    "f": 1000
+   },
+   {
+    "id": "centimeter",
+    "cat": "length",
+    "group": "length",
+    "n": "سنتيمتر|Centimeter|Centimètre",
+    "s": "cm",
+    "f": 0.01
+   },
+   {
+    "id": "millimeter",
+    "cat": "length",
+    "group": "length",
+    "n": "مليمتر|Millimeter|Millimètre",
+    "s": "mm",
+    "f": 0.001
+   },
+   {
+    "id": "micrometer",
+    "cat": "length",
+    "group": "length",
+    "n": "ميكرومتر|Micrometer|Micromètre",
+    "s": "µm",
+    "f": 0.000001
+   },
+   {
+    "id": "nanometer",
+    "cat": "length",
+    "group": "length",
+    "n": "نانومتر|Nanometer|Nanomètre",
+    "s": "nm",
+    "f": 1e-9
+   },
+   {
+    "id": "mile",
+    "cat": "length",
+    "group": "length",
+    "n": "ميل|Mile|Mile",
+    "s": "mi",
+    "f": 1609.344
+   },
+   {
+    "id": "yard",
+    "cat": "length",
+    "group": "length",
+    "n": "ياردة|Yard|Yard",
+    "s": "yd",
+    "f": 0.9144
+   },
+   {
+    "id": "foot",
+    "cat": "length",
+    "group": "length",
+    "n": "قدم|Foot|Pied",
+    "s": "ft",
+    "f": 0.3048
+   },
+   {
+    "id": "inch",
+    "cat": "length",
+    "group": "length",
+    "n": "بوصة|Inch|Pouce",
+    "s": "in",
+    "f": 0.0254
+   },
+   {
+    "id": "nauticalMile",
+    "cat": "length",
+    "group": "length",
+    "n": "ميل بحري|Nautical Mile|Mille nautique",
+    "s": "nmi",
+    "f": 1852
+   },
+   {
+    "id": "lightYear",
+    "cat": "length",
+    "group": "length",
+    "n": "سنة ضوئية|Light Year|Année-lumière",
+    "s": "ly",
+    "f": "9460730472580800"
+   },
+   {
+    "id": "astronomicalUnit",
+    "cat": "length",
+    "group": "length",
+    "n": "وحدة فلكية|Astronomical Unit|Unité astronomique",
+    "s": "au",
+    "f": 149597870700
+   },
+   {
+    "id": "angstrom",
+    "cat": "length",
+    "group": "length",
+    "n": "أنجستروم|Ångström|Ångström",
+    "s": "Å",
+    "f": 1e-10
+   }
+  ]
+ },
+ "mass": {
+  "n": "الكتلة|Mass|Masse",
+  "u": [
+   {
+    "id": "kilogram",
+    "cat": "mass",
+    "group": "mass",
+    "n": "كيلوغرام|Kilogram|Kilogramme",
+    "s": "kg",
+    "f": 1
+   },
+   {
+    "id": "gram",
+    "cat": "mass",
+    "group": "mass",
+    "n": "غرام|Gram|Gramme",
+    "s": "g",
+    "f": 0.001
+   },
+   {
+    "id": "milligram",
+    "cat": "mass",
+    "group": "mass",
+    "n": "مليغرام|Milligram|Milligramme",
+    "s": "mg",
+    "f": 0.000001
+   },
+   {
+    "id": "microgram",
+    "cat": "mass",
+    "group": "mass",
+    "n": "ميكروغرام|Microgram|Microgramme",
+    "s": "µg",
+    "f": 1e-9
+   },
+   {
+    "id": "ton",
+    "cat": "mass",
+    "group": "mass",
+    "n": "طن متري|Metric Ton|Tonne",
+    "s": "t",
+    "f": 1000
+   },
+   {
+    "id": "pound",
+    "cat": "mass",
+    "group": "mass",
+    "n": "رطل (باوند)|Pound|Livre",
+    "s": "lb",
+    "f": 0.45359237
+   },
+   {
+    "id": "ounce",
+    "cat": "mass",
+    "group": "mass",
+    "n": "أوقية (أونصة)|Ounce|Once",
+    "s": "oz",
+    "f": 0.028349523125
+   },
+   {
+    "id": "carat",
+    "cat": "mass",
+    "group": "mass",
+    "n": "قيراط|Carat|Carat",
+    "s": "ct",
+    "f": 0.0002
+   },
+   {
+    "id": "stone",
+    "cat": "mass",
+    "group": "mass",
+    "n": "ستون (حجر)|Stone|Stone",
+    "s": "st",
+    "f": 6.35029318
+   },
+   {
+    "id": "grain",
+    "cat": "mass",
+    "group": "mass",
+    "n": "حبة|Grain|Grain",
+    "s": "gr",
+    "f": "0.45359237/7000"
+   }
+  ]
+ },
+ "volume": {
+  "n": "الحجم|Volume|Volume",
+  "u": [
+   {
+    "id": "liter",
+    "cat": "volume",
+    "group": "volume",
+    "n": "لتر|Liter|Litre",
+    "s": "L",
+    "f": 1
+   },
+   {
+    "id": "milliliter",
+    "cat": "volume",
+    "group": "volume",
+    "n": "مليلتر|Milliliter|Millilitre",
+    "s": "mL",
+    "f": 0.001
+   },
+   {
+    "id": "cubicMeter",
+    "cat": "volume",
+    "group": "volume",
+    "n": "متر مكعب|Cubic Meter|Mètre cube",
+    "s": "m³",
+    "f": 1000
+   },
+   {
+    "id": "gallonUS",
+    "cat": "volume",
+    "group": "volume",
+    "n": "غالون أمريكي|US Gallon|Gallon US",
+    "s": "gal US",
+    "f": 3.785411784
+   },
+   {
+    "id": "gallonUK",
+    "cat": "volume",
+    "group": "volume",
+    "n": "غالون بريطاني|UK Gallon|Gallon UK",
+    "s": "gal UK",
+    "f": 4.54609
+   },
+   {
+    "id": "quartUS",
+    "cat": "volume",
+    "group": "volume",
+    "n": "كوارت أمريكي|US Quart|Quart US",
+    "s": "qt US",
+    "f": 0.946352946
+   },
+   {
+    "id": "pintUS",
+    "cat": "volume",
+    "group": "volume",
+    "n": "باينت أمريكي|US Pint|Pinte US",
+    "s": "pt US",
+    "f": 0.473176473
+   },
+   {
+    "id": "cupUS",
+    "cat": "volume",
+    "group": "volume",
+    "n": "كوب أمريكي|US Cup|Tasse US",
+    "s": "cup US",
+    "f": 0.2365882365
+   },
+   {
+    "id": "fluidOunceUS",
+    "cat": "volume",
+    "group": "volume",
+    "n": "أوقية سائلة أمريكية|US Fluid Ounce|Once fluide US",
+    "s": "fl oz US",
+    "f": 0.0295735295625
+   },
+   {
+    "id": "tablespoon",
+    "cat": "volume",
+    "group": "volume",
+    "n": "ملعقة طعام|Tablespoon|Cuillère à soupe",
+    "s": "tbsp US",
+    "f": 0.01478676478125
+   },
+   {
+    "id": "teaspoon",
+    "cat": "volume",
+    "group": "volume",
+    "n": "ملعقة شاي|Teaspoon|Cuillère à café",
+    "s": "tsp US",
+    "f": 0.00492892159375
+   }
+  ]
+ },
+ "area": {
+  "n": "المساحة|Area|Superficie",
+  "u": [
+   {
+    "id": "squareMeter",
+    "cat": "area",
+    "group": "area",
+    "n": "متر مربع|Square Meter|Mètre carré",
+    "s": "m²",
+    "f": 1
+   },
+   {
+    "id": "squareKilometer",
+    "cat": "area",
+    "group": "area",
+    "n": "كيلومتر مربع|Square Kilometer|Kilomètre carré",
+    "s": "km²",
+    "f": 1000000
+   },
+   {
+    "id": "hectare",
+    "cat": "area",
+    "group": "area",
+    "n": "هكتار|Hectare|Hectare",
+    "s": "ha",
+    "f": 10000
+   },
+   {
+    "id": "acre",
+    "cat": "area",
+    "group": "area",
+    "n": "إيكر|Acre|Acre",
+    "s": "ac",
+    "f": 4046.8564224
+   },
+   {
+    "id": "squareMile",
+    "cat": "area",
+    "group": "area",
+    "n": "ميل مربع|Square Mile|Mille carré",
+    "s": "mi²",
+    "f": 2589988.110336
+   },
+   {
+    "id": "squareYard",
+    "cat": "area",
+    "group": "area",
+    "n": "ياردة مربعة|Square Yard|Yard carré",
+    "s": "yd²",
+    "f": 0.83612736
+   },
+   {
+    "id": "squareFoot",
+    "cat": "area",
+    "group": "area",
+    "n": "قدم مربع|Square Foot|Pied carré",
+    "s": "ft²",
+    "f": 0.09290304
+   },
+   {
+    "id": "squareInch",
+    "cat": "area",
+    "group": "area",
+    "n": "بوصة مربعة|Square Inch|Pouce carré",
+    "s": "in²",
+    "f": 0.00064516
+   },
+   {
+    "id": "dunam",
+    "cat": "area",
+    "group": "area",
+    "n": "دونم|Dunam|Dunam",
+    "s": "dunam",
+    "f": 1000
+   }
+  ]
+ },
+ "speed": {
+  "n": "السرعة|Speed|Vitesse",
+  "u": [
+   {
+    "id": "meterPerSecond",
+    "cat": "speed",
+    "group": "speed",
+    "n": "متر/ثانية|Meter/Second|Mètre/seconde",
+    "s": "m/s",
+    "f": 1
+   },
+   {
+    "id": "kilometerPerHour",
+    "cat": "speed",
+    "group": "speed",
+    "n": "كيلومتر/ساعة|Kilometer/Hour|Kilomètre/heure",
+    "s": "km/h",
+    "f": "1/3.6"
+   },
+   {
+    "id": "milePerHour",
+    "cat": "speed",
+    "group": "speed",
+    "n": "ميل/ساعة|Mile/Hour|Mile/heure",
+    "s": "mph",
+    "f": 0.44704
+   },
+   {
+    "id": "knot",
+    "cat": "speed",
+    "group": "speed",
+    "n": "عقدة|Knot|Nœud",
+    "s": "kn",
+    "f": "1852/3600"
+   },
+   {
+    "id": "mach",
+    "cat": "speed",
+    "group": "speed",
+    "n": "ماخ|Mach|Mach",
+    "s": "Mach",
+    "f": 343
+   },
+   {
+    "id": "speedOfLight",
+    "cat": "speed",
+    "group": "speed",
+    "n": "سرعة الضوء|Speed of Light|Vitesse de la lumière",
+    "s": "c",
+    "f": 299792458
+   }
+  ]
+ },
+ "time": {
+  "n": "الزمن|Time|Temps",
+  "u": [
+   {
+    "id": "second",
+    "cat": "time",
+    "group": "time",
+    "n": "ثانية|Second|Seconde",
+    "s": "s",
+    "f": 1
+   },
+   {
+    "id": "millisecond",
+    "cat": "time",
+    "group": "time",
+    "n": "ميلي ثانية|Millisecond|Milliseconde",
+    "s": "ms",
+    "f": 0.001
+   },
+   {
+    "id": "microsecond",
+    "cat": "time",
+    "group": "time",
+    "n": "ميكرو ثانية|Microsecond|Microseconde",
+    "s": "µs",
+    "f": 0.000001
+   },
+   {
+    "id": "nanosecond",
+    "cat": "time",
+    "group": "time",
+    "n": "نانو ثانية|Nanosecond|Nanoseconde",
+    "s": "ns",
+    "f": 1e-9
+   },
+   {
+    "id": "minute",
+    "cat": "time",
+    "group": "time",
+    "n": "دقيقة|Minute|Minute",
+    "s": "min",
+    "f": 60
+   },
+   {
+    "id": "hour",
+    "cat": "time",
+    "group": "time",
+    "n": "ساعة|Hour|Heure",
+    "s": "h",
+    "f": 3600
+   },
+   {
+    "id": "day",
+    "cat": "time",
+    "group": "time",
+    "n": "يوم|Day|Jour",
+    "s": "d",
+    "f": 86400
+   },
+   {
+    "id": "week",
+    "cat": "time",
+    "group": "time",
+    "n": "أسبوع|Week|Semaine",
+    "s": "wk",
+    "f": 604800
+   },
+   {
+    "id": "month",
+    "cat": "time",
+    "group": "time",
+    "n": "شهر (متوسط)|Month|Mois (moy.)",
+    "s": "mo",
+    "f": 2629746
+   },
+   {
+    "id": "year",
+    "cat": "time",
+    "group": "time",
+    "n": "سنة|Year|Année",
+    "s": "a",
+    "f": 31556952
+   },
+   {
+    "id": "decade",
+    "cat": "time",
+    "group": "time",
+    "n": "عقد|Decade|Décennie",
+    "s": "dec",
+    "f": 315569520
+   },
+   {
+    "id": "century",
+    "cat": "time",
+    "group": "time",
+    "n": "قرن|Century|Siècle",
+    "s": "century",
+    "f": 3155695200
+   }
+  ]
+ },
+ "temperature": {
+  "n": "درجة الحرارة|Temperature|Température",
+  "u": [
+   {
+    "id": "celsius",
+    "cat": "temperature",
+    "group": "temperature",
+    "n": "درجة مئوية|Celsius|Celsius",
+    "s": "°C",
+    "f": 1
+   },
+   {
+    "id": "fahrenheit",
+    "cat": "temperature",
+    "group": "temperature",
+    "n": "فهرنهايت|Fahrenheit|Fahrenheit",
+    "s": "°F",
+    "f": 1
+   },
+   {
+    "id": "kelvin",
+    "cat": "temperature",
+    "group": "temperature",
+    "n": "كلفن|Kelvin|Kelvin",
+    "s": "K",
+    "f": 1
+   }
+  ]
+ },
+ "pressure": {
+  "n": "الضغط|Pressure|Pression",
+  "u": [
+   {
+    "id": "pascal",
+    "cat": "pressure",
+    "group": "pressure",
+    "n": "باسكال|Pascal|Pascal",
+    "s": "Pa",
+    "f": 1
+   },
+   {
+    "id": "kilopascal",
+    "cat": "pressure",
+    "group": "pressure",
+    "n": "كيلوباسكال|Kilopascal|Kilopascal",
+    "s": "kPa",
+    "f": 1000
+   },
+   {
+    "id": "bar",
+    "cat": "pressure",
+    "group": "pressure",
+    "n": "بار|Bar|Bar",
+    "s": "bar",
+    "f": 100000
+   },
+   {
+    "id": "atmosphere",
+    "cat": "pressure",
+    "group": "pressure",
+    "n": "ضغط جوي|Atmosphere|Atmosphère",
+    "s": "atm",
+    "f": 101325
+   },
+   {
+    "id": "mmHg",
+    "cat": "pressure",
+    "group": "pressure",
+    "n": "مليمتر زئبق|Millimeter of mercury|Millimètre de mercure",
+    "s": "mmHg",
+    "f": 133.322387415
+   },
+   {
+    "id": "psi",
+    "cat": "pressure",
+    "group": "pressure",
+    "n": "باوند قوة لكل بوصة مربعة|Pound-force per square inch|Livre-force par pouce carré",
+    "s": "psi",
+    "f": "4.4482216152605/0.00064516"
+   },
+   {
+    "id": "torr",
+    "cat": "pressure",
+    "group": "pressure",
+    "n": "تور|Torr|Torr",
+    "s": "Torr",
+    "f": "101325/760"
+   }
+  ]
+ },
+ "energy": {
+  "n": "الطاقة|Energy|Énergie",
+  "u": [
+   {
+    "id": "joule",
+    "cat": "energy",
+    "group": "energy",
+    "n": "جول|Joule|Joule",
+    "s": "J",
+    "f": 1
+   },
+   {
+    "id": "kilojoule",
+    "cat": "energy",
+    "group": "energy",
+    "n": "كيلوجول|Kilojoule|Kilojoule",
+    "s": "kJ",
+    "f": 1000
+   },
+   {
+    "id": "calorie",
+    "cat": "energy",
+    "group": "energy",
+    "n": "سعرة حرارية|Calorie|Calorie",
+    "s": "cal",
+    "f": 4.184
+   },
+   {
+    "id": "kilocalorie",
+    "cat": "energy",
+    "group": "energy",
+    "n": "كيلوسعرة|Kilocalorie|Kilocalorie",
+    "s": "kcal",
+    "f": 4184
+   },
+   {
+    "id": "wattHour",
+    "cat": "energy",
+    "group": "energy",
+    "n": "واط ساعي|Watt Hour|Watt-heure",
+    "s": "Wh",
+    "f": 3600
+   },
+   {
+    "id": "kilowattHour",
+    "cat": "energy",
+    "group": "energy",
+    "n": "كيلوواط ساعي|Kilowatt Hour|Kilowatt-heure",
+    "s": "kWh",
+    "f": 3600000
+   },
+   {
+    "id": "electronVolt",
+    "cat": "energy",
+    "group": "energy",
+    "n": "إلكترون فولت|Electronvolt|Électron-volt",
+    "s": "eV",
+    "f": 1.602176634e-19
+   },
+   {
+    "id": "btu",
+    "cat": "energy",
+    "group": "energy",
+    "n": "وحدة حرارية بريطانية|BTU|BTU",
+    "s": "BTU IT",
+    "f": 1055.05585262
+   }
+  ]
+ },
+ "power": {
+  "n": "الاستطاعة|Power|Puissance",
+  "u": [
+   {
+    "id": "watt",
+    "cat": "power",
+    "group": "power",
+    "n": "واط|Watt|Watt",
+    "s": "W",
+    "f": 1
+   },
+   {
+    "id": "kilowatt",
+    "cat": "power",
+    "group": "power",
+    "n": "كيلوواط|Kilowatt|Kilowatt",
+    "s": "kW",
+    "f": 1000
+   },
+   {
+    "id": "megawatt",
+    "cat": "power",
+    "group": "power",
+    "n": "ميغاواط|Megawatt|Mégawatt",
+    "s": "MW",
+    "f": 1000000
+   },
+   {
+    "id": "horsepower",
+    "cat": "power",
+    "group": "power",
+    "n": "حصان ميكانيكي|Mechanical horsepower|Cheval mécanique",
+    "s": "hp",
+    "f": 745.6998715822702
+   },
+   {
+    "id": "milliwatt",
+    "cat": "power",
+    "group": "power",
+    "n": "ميلي واط|Milliwatt|Milliwatt",
+    "s": "mW",
+    "f": 0.001
+   }
+  ]
+ },
+ "force": {
+  "n": "القوة|Force|Force",
+  "u": [
+   {
+    "id": "newton",
+    "cat": "force",
+    "group": "force",
+    "n": "نيوتن|Newton|Newton",
+    "s": "N",
+    "f": 1
+   },
+   {
+    "id": "dyne",
+    "cat": "force",
+    "group": "force",
+    "n": "داين|Dyne|Dyne",
+    "s": "dyn",
+    "f": 0.00001
+   },
+   {
+    "id": "poundForce",
+    "cat": "force",
+    "group": "force",
+    "n": "باوند قوة|Pound-Force|Livre-force",
+    "s": "lbf",
+    "f": 4.4482216152605
+   },
+   {
+    "id": "kilogramForce",
+    "cat": "force",
+    "group": "force",
+    "n": "كيلوغرام قوة|Kilogram-Force|Kilogramme-force",
+    "s": "kgf",
+    "f": 9.80665
+   }
+  ]
+ },
+ "electricity": {
+  "n": "الكهرباء|Electricity|Électricité",
+  "u": [
+   {
+    "id": "volt",
+    "cat": "electricity",
+    "group": "voltage",
+    "g": "التوتر الكهربائي|Voltage|Tension",
+    "n": "فولت|Volt|Volt",
+    "s": "V",
+    "f": 1
+   },
+   {
+    "id": "millivolt",
+    "cat": "electricity",
+    "group": "voltage",
+    "g": "التوتر الكهربائي|Voltage|Tension",
+    "n": "ميلي فولت|Millivolt|Millivolt",
+    "s": "mV",
+    "f": 0.001
+   },
+   {
+    "id": "kilovolt",
+    "cat": "electricity",
+    "group": "voltage",
+    "g": "التوتر الكهربائي|Voltage|Tension",
+    "n": "كيلو فولت|Kilovolt|Kilovolt",
+    "s": "kV",
+    "f": 1000
+   },
+   {
+    "id": "ampere",
+    "cat": "electricity",
+    "group": "current",
+    "g": "شدة التيار الكهربائي|Current|Intensité du courant",
+    "n": "أمبير|Ampere|Ampère",
+    "s": "A",
+    "f": 1
+   },
+   {
+    "id": "milliampere",
+    "cat": "electricity",
+    "group": "current",
+    "g": "شدة التيار الكهربائي|Current|Intensité du courant",
+    "n": "ميلي أمبير|Milliampere|Milliampère",
+    "s": "mA",
+    "f": 0.001
+   },
+   {
+    "id": "microampere",
+    "cat": "electricity",
+    "group": "current",
+    "g": "شدة التيار الكهربائي|Current|Intensité du courant",
+    "n": "ميكرو أمبير|Microampere|Microampère",
+    "s": "µA",
+    "f": 0.000001
+   },
+   {
+    "id": "ohm",
+    "cat": "electricity",
+    "group": "resistance",
+    "g": "المقاومة الكهربائية|Resistance|Résistance",
+    "n": "أوم|Ohm|Ohm",
+    "s": "Ω",
+    "f": 1
+   },
+   {
+    "id": "kiloohm",
+    "cat": "electricity",
+    "group": "resistance",
+    "g": "المقاومة الكهربائية|Resistance|Résistance",
+    "n": "كيلو أوم|Kiloohm|Kiloohm",
+    "s": "kΩ",
+    "f": 1000
+   },
+   {
+    "id": "megaohm",
+    "cat": "electricity",
+    "group": "resistance",
+    "g": "المقاومة الكهربائية|Resistance|Résistance",
+    "n": "ميغا أوم|Megaohm|Mégaohm",
+    "s": "MΩ",
+    "f": 1000000
+   }
+  ]
+ },
+ "frequency": {
+  "n": "التواتر|Frequency|Fréquence",
+  "u": [
+   {
+    "id": "hertz",
+    "cat": "frequency",
+    "group": "frequency",
+    "n": "هرتز|Hertz|Hertz",
+    "s": "Hz",
+    "f": 1
+   },
+   {
+    "id": "kilohertz",
+    "cat": "frequency",
+    "group": "frequency",
+    "n": "كيلوهرتز|Kilohertz|Kilohertz",
+    "s": "kHz",
+    "f": 1000
+   },
+   {
+    "id": "megahertz",
+    "cat": "frequency",
+    "group": "frequency",
+    "n": "ميغاهرتز|Megahertz|Mégahertz",
+    "s": "MHz",
+    "f": 1000000
+   },
+   {
+    "id": "gigahertz",
+    "cat": "frequency",
+    "group": "frequency",
+    "n": "غيغاهرتز|Gigahertz|Gigahertz",
+    "s": "GHz",
+    "f": 1000000000
+   },
+   {
+    "id": "rpm",
+    "cat": "frequency",
+    "group": "frequency",
+    "n": "دورة/دقيقة|RPM|tr/min",
+    "s": "rpm",
+    "f": "1/60"
+   }
+  ]
+ },
+ "angles": {
+  "n": "الزوايا|Angles|Angles",
+  "u": [
+   {
+    "id": "degree",
+    "cat": "angles",
+    "group": "angles",
+    "n": "درجة|Degree|Degré",
+    "s": "°",
+    "f": 1
+   },
+   {
+    "id": "radian",
+    "cat": "angles",
+    "group": "angles",
+    "n": "راديان|Radian|Radian",
+    "s": "rad",
+    "f": "180/3.1415926535897932384626433832795028841971693993751"
+   },
+   {
+    "id": "gradian",
+    "cat": "angles",
+    "group": "angles",
+    "n": "غراد|Gradian|Grade",
+    "s": "gon",
+    "f": 0.9
+   },
+   {
+    "id": "minuteOfArc",
+    "cat": "angles",
+    "group": "angles",
+    "n": "دقيقة قوسية|Minute of Arc|Minute d'arc",
+    "s": "′",
+    "f": "1/60"
+   },
+   {
+    "id": "secondOfArc",
+    "cat": "angles",
+    "group": "angles",
+    "n": "ثانية قوسية|Second of Arc|Seconde d'arc",
+    "s": "″",
+    "f": "1/3600"
+   }
+  ]
+ },
+ "digitalData": {
+  "n": "البيانات الرقمية|Digital Data|Données numériques",
+  "u": [
+   {
+    "id": "bit",
+    "cat": "digitalData",
+    "group": "digitalData",
+    "n": "بت|Bit|Bit",
+    "s": "bit",
+    "f": 1
+   },
+   {
+    "id": "byte",
+    "cat": "digitalData",
+    "group": "digitalData",
+    "n": "بايت|Byte|Octet",
+    "s": "B",
+    "f": 8
+   },
+   {
+    "id": "kilobyte",
+    "cat": "digitalData",
+    "group": "digitalData",
+    "n": "كيلوبايت|Kilobyte|Kilooctet",
+    "s": "kB",
+    "f": 8000
+   },
+   {
+    "id": "megabyte",
+    "cat": "digitalData",
+    "group": "digitalData",
+    "n": "ميغابايت|Megabyte|Mégaoctet",
+    "s": "MB",
+    "f": 8000000
+   },
+   {
+    "id": "gigabyte",
+    "cat": "digitalData",
+    "group": "digitalData",
+    "n": "غيغابايت|Gigabyte|Gigaoctet",
+    "s": "GB",
+    "f": 8000000000
+   },
+   {
+    "id": "terabyte",
+    "cat": "digitalData",
+    "group": "digitalData",
+    "n": "تيرابايت|Terabyte|Téraoctet",
+    "s": "TB",
+    "f": 8000000000000
+   },
+   {
+    "id": "kibibyte",
+    "cat": "digitalData",
+    "group": "digitalData",
+    "n": "كيبيبايت|Kibibyte|Kibioctet",
+    "s": "KiB",
+    "f": 8192
+   },
+   {
+    "id": "mebibyte",
+    "cat": "digitalData",
+    "group": "digitalData",
+    "n": "ميبيبايت|Mebibyte|Mébioctet",
+    "s": "MiB",
+    "f": 8388608
+   },
+   {
+    "id": "gibibyte",
+    "cat": "digitalData",
+    "group": "digitalData",
+    "n": "غيبيبايت|Gibibyte|Gibioctet",
+    "s": "GiB",
+    "f": 8589934592
+   }
+  ]
+ },
+ "fuelConsumption": {
+  "n": "استهلاك الوقود|Fuel Consumption|Consommation",
+  "u": [
+   {
+    "id": "litersPer100km",
+    "cat": "fuelConsumption",
+    "group": "fuelConsumption",
+    "n": "لتر لكل مئة كيلومتر|Liters per hundred kilometers|Litres aux cent kilomètres",
+    "s": "L/100 km",
+    "f": 1
+   },
+   {
+    "id": "kmPerLiter",
+    "cat": "fuelConsumption",
+    "group": "fuelConsumption",
+    "n": "كيلومتر لكل لتر|Kilometers per liter|Kilomètres par litre",
+    "s": "km/L",
+    "f": 100
+   },
+   {
+    "id": "mpgUS",
+    "cat": "fuelConsumption",
+    "group": "fuelConsumption",
+    "n": "ميل لكل غالون أمريكي|Miles per US gallon|Miles par gallon US",
+    "s": "mpg US",
+    "f": "378.5411784/1.609344"
+   },
+   {
+    "id": "mpgUK",
+    "cat": "fuelConsumption",
+    "group": "fuelConsumption",
+    "n": "ميل لكل غالون بريطاني|Miles per UK gallon|Miles par gallon britannique",
+    "s": "mpg UK",
+    "f": "454.609/1.609344"
+   }
+  ]
+ }
+};
+const $=id=>document.getElementById(id), root=document.documentElement;
+const icons={sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0',moon:'M21 14A9 9 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z',info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6m0-10v.4',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',length:'M2 16 16 2l6 6L8 22Zm5-5 3 3m1-7 2 2m1-5 3 3',mass:'M6 8h12l3 13H3ZM15 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0',time:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 3',speed:'M3 19a10 10 0 1 1 18 0ZM12 15l5-7M6 13h1m5-7v1m6 6h1',temperature:'M9 14V5a3 3 0 1 1 6 0v9a5 5 0 1 1-6 0ZM12 9v9m6-12h3m-3 4h2',grid:'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z',down:'M6 9l6 6 6-6',swap:'M3 7h18l-5-5M21 17H3l5 5',copy:'M9 9h12v12H9zM15 5V3H3v12h2',energy:'M14 2 4 14h7l-1 8 10-12h-7Z'};
+const icon=k=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[k]}"/></svg>`, ltr=s=>`<bdi dir="ltr">${s}</bdi>`;
+const cats=Object.keys(data),units=Object.values(data).flatMap(c=>c.u),find=id=>units.find(u=>u.id===id);
+let lang=0,light=false,a=units[0],b=units[1],mode,copyText='';
+const tr=s=>s.split('|')[lang],txt=(id,s)=>$(id).textContent=tr(s),languages=['ar','en','fr'];
+try{const [i,l,x,y]=JSON.parse(localStorage.getItem('kadri.converter.1'));if([0,1,2].includes(i))lang=i;light=l===true;if(find(x)&&find(x).group===find(y)?.group){a=find(x);b=find(y)}}catch{}
+// Exact decimal arithmetic: numerator and positive denominator, rounded only for display.
+function dec(s){let [m,e='0']=String(s).toLowerCase().split('e'),p=Number(e)-(m.split('.')[1]||'').length,n=BigInt(m.replace('.',''));return [n*10n**BigInt(Math.max(p,0)),10n**BigInt(Math.max(-p,0))]}
+const mul=([n,d],[m,e])=>[n*m,d*e],div=([n,d],[m,e])=>m<0n?[-n*e,-m*d]:[n*e,m*d],add=([n,d],[m,e])=>[n*e+m*d,d*e],ratio=s=>{let [n,d='1']=String(s).split('/');return div(dec(n),dec(d))};
+function format([n,d]){if(!n)return '0';let sign=n<0n?'-':'';if(n<0n)n=-n;let e=n.toString().length-d.toString().length;if(e>0)d*=10n**BigInt(e);else n*=10n**BigInt(-e);if(n<d){n*=10n;e--}let digits=((n*10n**13n+d/2n)/d).toString();if(digits.length>14)e++;digits=digits.replace(/0+$/,'');let k=e+1;return sign+(e>=12||e<=-5?digits[0]+(digits.length>1?'.'+digits.slice(1):'')+'e'+e:k<=0?'0.'+'0'.repeat(-k)+digits:k>=digits.length?digits.padEnd(k,'0'):digits.slice(0,k)+'.'+digits.slice(k))}
+const temp={celsius:{fahrenheit:['9/5','32','x × 9/5 + 32'],kelvin:['1','273.15','x + 273.15']},fahrenheit:{celsius:['5/9','-160/9','(x − 32) × 5/9'],kelvin:['5/9','459.67/1.8','(x + 459.67) × 5/9']},kelvin:{celsius:['1','-273.15','x − 273.15'],fahrenheit:['9/5','-459.67','x × 9/5 − 459.67']}};
+function relation(u,v){if(u.group!==v.group)throw Error('Incompatible units');let k=dec(1),offset=dec(0),inverse=false,formula='x';if(u.id!==v.id){if(u.cat==='temperature'){const [m,c,f]=temp[u.id][v.id];k=ratio(m);offset=ratio(c);formula=f}
+else{if(u.cat==='fuelConsumption'){inverse=[u.id,v.id].includes('litersPer100km');k=inverse?ratio(u.id==='litersPer100km'?v.f:u.f):div(ratio(v.f),ratio(u.f))}else k=div(ratio(u.f),ratio(v.f));formula=inverse?'k / x':'x × k'}}return {k,offset,inverse,formula}}
+function compute(s,u,v,r=relation(u,v)){
+if(s.length>128)return {error:'الحد الأقصى 128 محرفًا.|Maximum length: 128 characters.|Maximum : 128 caractères.'};
+if(!s)return {error:'أدخل قيمة للتحويل.|Enter a value.|Saisissez une valeur.'};
+if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(s))return {error:'أدخل عددًا مثل 2.5 أو 3e-4.|Enter a number such as 2.5 or 3e-4.|Saisissez un nombre comme 2,5 ou 3e-4.'};
+if(Math.abs(Number(s.split(/e/i)[1]||0))>300)return {error:'الأس المقبول من -300 إلى 300.|Exponent range: -300 to 300.|Exposant de -300 à 300.'};
+const x=dec(s);if(u.cat==='temperature'&&add(x,dec({kelvin:0,celsius:273.15,fahrenheit:459.67}[u.id]))[0]<0n)return {error:'درجة الحرارة أدنى من الصفر المطلق.|Below absolute zero.|Sous le zéro absolu.'};
+if(u.cat==='fuelConsumption'&&x[0]<=0n)return {error:'أدخل قيمة موجبة تمامًا لاستهلاك الوقود.|Fuel values must be positive.|La consommation doit être strictement positive.'};
+const y=r.inverse?div(r.k,x):add(mul(x,r.k),r.offset),value=format(y);
+return {value,rounded:dec(value)[0]*y[1]!==y[0]*dec(value)[1]}}
+function latin(s){return s.replace(/[\u0660-\u0669\u06f0-\u06f9]/g,c=>String(c.charCodeAt(0)%16)).replace(/[،٫,]/g,'.').replace(/−/g,'-')}
+const copyLabel='نسخ النتيجة|Copy result|Copier';
+function scientific(value){let [m,e]=value.toLowerCase().split('e');return e===undefined?m:m+' × 10<sup>'+e.replace('-','−')+'</sup>'}
+function calc(){const input=$('num'),s=latin(input.value);if(input.value!==s){let pos=input.selectionStart;input.value=s;input.setSelectionRange(pos,pos)}const result=compute(s.trim(),a,b);copyText=result.value||'';$('out').innerHTML=scientific(copyText)||'—';$('out').classList.toggle('long',copyText.length>10);
+ const step=$('step');step.textContent='';
+ if(copyText){const r=relation(a,b),k=format(r.k),raw=s.trim(),number=scientific(raw),inputTerm=/^[-+]|e/i.test(raw)?'('+number+')':number;
+ const expr=r.formula.replace('x',inputTerm).replace('k',k.includes('e')?'('+scientific(k)+')':k);
+ const approx=result.rounded||r.formula.includes('k')&&add(r.k,dec('-'+k))[0]!==0n;
+ step.innerHTML='y = '+expr+(approx?' ≈ ':' = ')+scientific(copyText)+' '+b.s}
+ $('error').innerHTML=result.error?tr(result.error).replace(/-?\d+(?:\.\d+)?(?:e-?\d+)?/g,ltr):'';$('copy').disabled=!copyText;$('copy').innerHTML=icon('copy')+tr(copyLabel);input.style.fontSize=s.length>12?'1rem':''}
+function render(){root.lang=languages[lang];root.dir=lang?'ltr':'rtl';root.classList.toggle('light',light);document.querySelectorAll('.langs button').forEach((el,i)=>el.setAttribute('aria-pressed',i===lang));
+txt('brand','قادري برو|Kadri Pro|Kadri Pro');txt('title','محول الوحدات|Unit converter|Convertisseur d’unités');document.title=$('title').textContent+' | '+$('brand').textContent;txt('sub','16 فئة · 121 وحدة · يعمل دون إنترنت|16 categories · 121 units · Offline|16 catégories · 121 unités · Hors ligne');$('theme').innerHTML=icon(light?'moon':'sun');$('theme').ariaLabel=$('theme').title=tr('تبديل المظهر|Toggle theme|Changer le thème');$('about').innerHTML=icon('info')+tr('حول|About|À propos');$('search').innerHTML=icon('search')+tr('ابحث عن وحدة أو رمز…|Search units or symbols…|Chercher une unité ou un symbole…');
+txt('from','من الوحدة|From|De');txt('to','النتيجة · إلى الوحدة|Result · To|Résultat · Vers');txt('clear','مسح|Clear|Effacer');$('swap').innerHTML=icon('swap');$('swap').ariaLabel=$('swap').title=tr('تبديل الوحدتين|Swap units|Inverser les unités');txt('rule','علاقة التحويل|Conversion|Relation');txt('exTitle','أمثلة فيزيائية للتجربة|Physics examples|Exemples de physique');txt('siTitle','مضاعفات وأجزاء الوحدات في النظام الدولي|SI multiples and submultiples|Multiples et sous-multiples du SI');txt('quizTitle','جرّب ثم أجب|Try and answer|Essayez puis répondez');$('closePick').ariaLabel=tr('إغلاق|Close|Fermer');
+const quick=['length','mass','time','speed','temperature'];if(!quick.includes(a.cat))quick[4]=a.cat;
+$('cats').replaceChildren();for(const c of [...quick,'all']){let el=document.createElement('button');el.innerHTML=icon(icons[c]?c:'grid')+(data[c]?tr(data[c].n):tr('كل الفئات|All categories|Catégories'));el.classList.toggle('active',c===a.cat);el.onclick=()=>data[c]?select(data[c].u[0]):openList('cats');$('cats').append(el)}
+for(const [id,u] of [['source',a],['target',b]])$(id).innerHTML=`<span>${tr(u.n)}</span>${ltr(u.s)}${icon('down')}`;
+ $('s1').textContent=a.s;$('s2').textContent=b.s;const r=relation(a,b);$('formula').textContent=`${a.s} → ${b.s} : y = ${r.formula}`;
+txt('factor',r.inverse?'ثابت العلاقة|Constant|Constante':r.offset[0]?'الميل|Slope|Pente':'عامل التحويل|Factor|Facteur');const k=format(r.k);$('coef').innerHTML='k '+(add(r.k,dec('-'+k))[0]?'≈ ':'= ')+scientific(k);
+let note='';if(a.cat==='electricity')note=tr(a.g)+' · '+tr('تظهر في الوجهة وحدات المقدار نفسه فقط.|Only compatible targets are listed.|Seules les unités compatibles sont proposées.');
+if([a.id,b.id].includes('mach'))note=tr('سرعة الصوت التقريبية في الهواء عند |Approximate speed of sound in air at |Vitesse approximative du son dans l’air à ')+ltr('20 °C : 343 m/s');
+if(a.cat==='time'&&[a.id,b.id].some(x=>['month','year','decade','century'].includes(x)))note=tr('متوسط السنة الميلادية والشهر: |Mean Gregorian year and month: |Année et mois grégoriens moyens : ')+ltr('1 a = 365.2425 d = 12 mo');
+if(a.cat==='temperature')note=tr('الصفر المطلق: |Absolute zero: |Zéro absolu : ')+ltr('0 K = −273.15 °C = −459.67 °F');
+if(a.cat==='fuelConsumption')note=tr('الغالون الأمريكي والبريطاني: |US and UK gallons: |Gallons américain et britannique : ')+ltr('US = 3.785411784 L · UK = 4.54609 L');
+$('note').innerHTML=note;calc();if($('quiz').dataset.lang!==root.lang){learn();$('quiz').dataset.lang=root.lang}try{localStorage.setItem('kadri.converter.1',JSON.stringify([lang,light,a.id,b.id]))}catch{}}
+
+function select(u,v){a=u;b=v||(b.group===u.group&&b!==u?b:units.find(w=>w.group===u.group&&w!==u));render()}
+const clean=s=>latin(s).normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u065f\sـ]/g,'').replace(/μ/g,'u').toLowerCase();
+function openList(key){mode=key;const q=$('query');q.value='';q.hidden=mode==='cats';q.placeholder=tr('ابحث بالاسم أو الرمز|Search by name or symbol|Nom ou symbole');q.ariaLabel=q.placeholder;
+ txt('pickTitle',({cats:'اختر الفئة|Select category|Choisir la catégorie',source:'من الوحدة|From|De',target:'إلى الوحدة|To|Vers',search:'بحث في كل الوحدات|Search all units|Toutes les unités'})[mode]);list();$('picker').showModal();if(!q.hidden)q.focus()}
+function list(){const box=$('choices'),raw=$('query').value.trim(),key=clean(raw);box.replaceChildren();box.classList.toggle('units',mode!=='cats');
+ function option(html,active,fn){const btn=document.createElement('button');btn.innerHTML=html;btn.classList.toggle('active',active);btn.onclick=()=>{$('picker').close();fn()};box.append(btn)}
+ if(mode==='cats'){for(const c of cats)option(tr(data[c].n),a.cat===c,()=>select(data[c].u[0]));return}
+ const score=u=>u.s===raw?0:clean(u.s)===key?1:clean(u.n).startsWith(key)?2:3;
+ const options=units.filter(u=>(mode==='search'||(mode==='source'?u.cat===a.cat:u.group===a.group))&&clean([u.n,u.s,u.g,data[u.cat].n,u.id].join('|')).includes(key));if(key)options.sort((x,y)=>score(x)-score(y));
+ for(const u of options){let hint=u.g|| (mode==='search'?data[u.cat].n:'');option(`<span>${tr(u.n)}${hint?`<span class="dim">${tr(hint)}</span>`:''}</span>${ltr(u.s)}`,u===(mode==='target'?b:a),()=>{if(mode==='target'){b=u;render()}else select(u)})}
+ if(!options.length)txt('choices','لا توجد وحدة مطابقة.|No matching unit.|Aucune unité correspondante.');$('picker').scrollTop=0}
+for(const k of ['source','target','search'])$(k).onclick=()=>openList(k);
+$('query').oninput=()=>{const q=$('query');if(latin(q.value)!==q.value)q.value=latin(q.value);list()};$('query').onkeydown=e=>{if(e.key==='Enter')$('choices').querySelector('button')?.click()};
+$('closePick').onclick=()=>$('picker').close();$('about').onclick=()=>$('bio').showModal();$('num').oninput=calc;$('clear').onclick=()=>{$('num').value='';calc();$('num').focus()};$('swap').onclick=()=>{[a,b]=[b,a];render()};
+$('theme').onclick=()=>{light=!light;render()};document.querySelectorAll('.langs button').forEach((el,i)=>el.onclick=()=>{lang=i;render()});
+$('copy').onclick=async()=>{const text=copyText;if(!text)return;let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch{const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.top='0';document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch{}t.remove();$('copy').focus()}
+ if(text===copyText){txt('copy',ok?'تم النسخ ✓|Copied ✓|Copié ✓':'حدّد النتيجة وانسخها|Select and copy|Sélectionnez et copiez');if(!ok)getSelection().selectAllChildren($('out'))}};
+const prefixes=[
+ [30,'Q','كويتا|quetta|quetta'],[27,'R','رونا|ronna|ronna'],[24,'Y','يوتا|yotta|yotta'],[21,'Z','زيتا|zetta|zetta'],[18,'E','إكسا|exa|exa'],[15,'P','بيتا|peta|péta'],[12,'T','تيرا|tera|téra'],[9,'G','غيغا|giga|giga'],[6,'M','ميغا|mega|méga'],[3,'k','كيلو|kilo|kilo'],[2,'h','هكتو|hecto|hecto'],[1,'da','ديكا|deca|déca'],
+ [-1,'d','ديسي|deci|déci'],[-2,'c','سنتي|centi|centi'],[-3,'m','ميلي|milli|milli'],[-6,'µ','ميكرو|micro|micro'],[-9,'n','نانو|nano|nano'],[-12,'p','بيكو|pico|pico'],[-15,'f','فيمتو|femto|femto'],[-18,'a','أتو|atto|atto'],[-21,'z','زيبتو|zepto|zepto'],[-24,'y','يوكتو|yocto|yocto'],[-27,'r','رونتو|ronto|ronto'],[-30,'q','كويكتو|quecto|quecto']];
+const demo=[['speed','سرعة سيارة|Car speed|Vitesse d’une voiture',72,'kilometerPerHour','meterPerSecond'],['temperature','انصهار الجليد|Melting ice|Fusion de la glace',0,'celsius','kelvin'],['energy','طاقة كهربائية|Electrical energy|Énergie électrique',1,'kilowattHour','joule']];
+const exercises=[['حوّل طول سلك إلى المتر.|Convert a wire length to meters.|Exprimez la longueur du fil en mètres.','45 cm → m','45 × 0.01 = 0.45 m'],['ما كتلة العينة بالغرام؟|Find the mass in grams.|Quelle est la masse en grammes ?','0.25 kg → g','0.25 × 1000 = 250 g'],['ما شدة التيار بالأمبير؟|Find the current in amperes.|Quelle est l’intensité en ampères ?','350 mA → A','350 / 1000 = 0.35 A'],['ما درجة الحرارة المئوية؟|Find the temperature in Celsius.|Quelle est la température en degrés Celsius ?','68 °F → °C','(68 − 32) × 5/9 = 20 °C'],['كم كيلومترًا تقطع السيارة بلتر واحد؟|How far will one liter take the car?|Quelle distance avec un litre ?','8 L/100 km → km/L','100 / 8 = 12.5 km/L']];
+function learn(){const ex=$('examples');ex.replaceChildren();for(const [ic,name,n,x,y] of demo){const u=find(x),v=find(y),el=document.createElement('button');el.innerHTML=icon(ic)+`<span>${tr(name)}</span>`+ltr(`${n} ${u.s} → ${v.s}`);el.onclick=()=>{$('num').value=n;select(u,v);$('cats').scrollIntoView({block:'start'})};ex.append(el)}
+ $('si').innerHTML=['المضاعفات|Multiples|Multiples','الأجزاء|Submultiples|Sous-multiples'].map((label,i)=>`<table><caption>${tr(label)}</caption><thead><tr><th>${tr('السابقة|Prefix|Préfixe')}</th><th>${tr('الرمز|Symbol|Symbole')}</th><th>${tr('العامل|Factor|Facteur')}</th></tr></thead><tbody>${prefixes.slice(i*12,i*12+12).map(([e,s,n])=>`<tr><td>${tr(n)}</td><td dir="ltr">${s}</td><td dir="ltr">10<sup>${e}</sup></td></tr>`).join('')}</tbody></table>`).join('');
+ const quiz=$('quiz');quiz.replaceChildren();exercises.forEach(([q,x,y],i)=>{const el=document.createElement('article');el.innerHTML=`<div class="split"><div><h3>${i+1}. ${tr(q)}</h3>${ltr(x)}</div><button aria-expanded="false"></button></div><p class="formula" hidden>${y}</p>`;const btn=el.querySelector('button'),p=el.querySelector('p');function update(){btn.textContent=tr(p.hidden?'إظهار الجواب|Show answer|Voir la réponse':'إخفاء الجواب|Hide answer|Masquer la réponse');btn.setAttribute('aria-expanded',!p.hidden)}btn.onclick=()=>{p.hidden=!p.hidden;update()};update();quiz.append(el)})}
+render();
+</script></body></html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ar-DZ" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>موسوعة الخواص الفيزيائية للمواد</title>
+<style>
+*{box-sizing:border-box;min-width:0}html{color-scheme:dark;font:18px/1.65 Tahoma,Arial,sans-serif;--gold:#ffda86;--soft:#bccad9;--line:#324153;--blue:#83dafa;background:#09111d;color:#f4f7fc}body{margin:0;background:radial-gradient(ellipse at top right,#192b40,transparent 60%)}
+main{width:min(1360px,94%);margin:auto;padding:20px 0}header,nav,.line,.identity,.heading,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.line,.heading,footer{justify-content:space-between}header{padding-bottom:20px}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.3rem,2.4vw,1.85rem);line-height:1.5}h2{font-size:1.34rem}h3{font-size:1.1rem}.brand,strong,summary,h3{color:var(--gold)}.brand{font-weight:bold}.identity svg{width:56px;flex:none;color:var(--gold)}.identity div{flex:1;min-width:190px}bdi{direction:ltr;display:inline-block;font-family:Arial,sans-serif;font-variant-numeric:tabular-nums;max-width:100%;overflow-wrap:anywhere}
+button,select,input{font:inherit;line-height:1.5;background:#101b29;color:inherit;border:1px solid #47586d;border-radius:11px;padding:10px 13px;min-height:50px;max-width:100%}button,select,summary{cursor:pointer}button{font-weight:bold;overflow-wrap:anywhere}input,select{width:100%}input::placeholder{color:#aab9cd}button:hover,select:hover,summary:hover{border-color:var(--gold);color:var(--gold)}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.primary,.primary:hover{color:#211909;background:linear-gradient(115deg,#ffe6a9,#eabb60);border-color:transparent}.primary:hover{filter:brightness(1.1)}
+.layout{display:grid;grid-template-columns:minmax(345px,31%) 1fr;gap:20px;align-items:start}aside,article,dialog,.notice{background:#121e2d;border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 36px #0002}aside,article,dialog{padding:20px}.muted,label,footer,.notice{color:var(--soft)}.line{margin-bottom:12px}.plain{color:var(--gold);border:0;background:none;padding:5px}.fields,.pair,.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fields{margin:12px 0}.fields label:first-child{grid-column:1/-1}.fields select{margin-top:4px;padding-inline:8px}.sort{display:flex;gap:8px}.sort button{flex:none}.sort select{flex:1}.results{max-height:440px;overflow:auto;scrollbar-color:#526680 transparent;padding:4px;margin:0 -4px}.item{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;text-align:right;border-color:transparent;background:none;font-weight:normal;flex-wrap:wrap}.item+.item{margin-top:4px}.item[aria-pressed=true]{background:#362f24;border-color:#b79555;color:var(--gold);font-weight:bold}.item span:last-child{color:var(--soft)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:9px;background:var(--tone)}#count{margin:14px 0 6px;color:var(--gold)}
+.hero{background:linear-gradient(115deg,#21374d,#16283b);border-radius:15px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.hero h2{font-size:clamp(1.55rem,3vw,2.2rem)}.hero svg{width:30%;max-width:190px;flex:none}.state{color:var(--tone);font-weight:bold}.hero p{color:#d1dfeb;margin-top:6px}.tiles{margin:16px 0}.tile,.row{border:1px solid var(--line);border-radius:13px;background:#0d1826;padding:12px 16px}.tile .value{font-size:1.5rem}.value{color:var(--gold);font-weight:bold;font-size:1.22rem}.unit{color:var(--soft);font-size:1rem;font-weight:normal}.tile .line{margin:4px 0 0}.symbol{color:var(--blue)}.heading{margin:10px 0}.pair{margin:12px 0}.pair label:first-child,.row .value:first-of-type{color:var(--gold)}.pair label+label,.row .value:last-child{color:var(--blue)}.pair select{margin-top:6px;color:white}.row{display:grid;grid-template-columns:1.65fr 1fr 1fr;align-items:center;text-align:center;gap:6px;margin:7px 0;padding:10px}.row>div:first-child{text-align:right}.notes p{margin:10px 0}.notice{margin-top:18px;padding:14px 18px}.notice strong{margin-left:5px}footer{padding:18px 5px;text-align:center}dialog{width:min(700px,94%);max-height:88dvh;color:inherit;overflow:auto}dialog::backdrop{background:#020810d9}dialog .line{position:sticky;top:-20px;background:#121e2d;padding:10px 0;border-bottom:1px solid var(--line)}details,.question{padding:14px 0;border-bottom:1px solid var(--line)}summary{font-weight:bold}details p,.question p{margin:9px 0}.answer{color:var(--blue)}#about{overflow-wrap:anywhere}#empty{padding:30px 10px;text-align:center}
+@media(max-width:960px){.layout{grid-template-columns:1fr}.results{max-height:180px}.fields{grid-template-columns:repeat(3,1fr)}.fields label:first-child{grid-column:auto}header,footer{justify-content:center}}
+@media(max-width:620px){aside,article,dialog{padding:13px}.layout{gap:12px}.tiles{grid-template-columns:1fr;gap:8px}.fields{grid-template-columns:1fr 1fr}.fields label:first-child{grid-column:1/-1}.row{grid-template-columns:1fr 1fr}.row>div:first-child{text-align:center;grid-column:1/-1}.hero{padding:13px;flex-wrap:wrap}.hero>div{flex:1;min-width:150px}.pair{grid-template-columns:1fr}.heading button,nav button{flex:1 1 auto}nav{gap:7px;width:100%}nav button{padding:8px}.identity svg{width:42px}.tile{padding:10px 13px}.results{max-height:155px}dialog .line{top:-13px}.row .value{overflow-wrap:anywhere}.sort{flex-wrap:wrap}.sort select{flex-basis:170px}}
+@media(max-width:390px){.fields{grid-template-columns:1fr}.hero svg{display:none}}
+.sort{flex-wrap:wrap}.sort select{flex:1 1 235px}.sort button{flex:1 0 auto}.columnNames{position:sticky;top:0;z-index:1;background:#192b40;box-shadow:0 5px 12px #0004}.columnNames .value{font-size:1rem}.row .value{overflow-wrap:anywhere}
+@media(max-width:620px){.columnNames>div:first-child{display:none}}
+</style>
+<main>
+<header><div class="identity"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><ellipse cx="32" cy="32" rx="30" ry="12"/><ellipse cx="32" cy="32" rx="30" ry="12" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="30" ry="12" transform="rotate(-60 32 32)"/><circle cx="32" cy="32" r="4" fill="currentColor"/></svg><div><div class="brand">قادري برو · الفيزياء</div><h1>موسوعة الخواص الفيزيائية للمواد</h1></div></div>
+<nav><button id="guide">دليل الخواص</button><button id="quiz">جرّب ثم أجب</button><button id="info">حول</button></nav></header>
+<div class="layout">
+<aside><div class="line"><h2>فهرس المواد</h2><button class="plain" id="reset">إعادة ضبط</button></div>
+<input type="search" id="search" placeholder="ابحث بالاسم أو الرمز…" aria-label="البحث عن مادة" autocomplete="off">
+<div class="fields"><label>حالة العيّنة<select id="phase"><option value="">كل الحالات</option><option>صلب</option><option>سائل</option><option>غاز</option></select></label>
+<label>الناقلية الحرارية<select id="heat"></select></label><label>الناقلية الكهربائية<select id="power"></select></label></div>
+<label for="sort">ترتيب حسب</label><div class="sort"><select id="sort"></select><button id="order">↑ تصاعدي</button></div>
+<p id="count" role="status"></p><div class="results" id="list" aria-label="نتائج البحث"></div></aside>
+<article id="card"><div id="empty" hidden>لا توجد مادة مطابقة. غيّر البحث أو أعد ضبط المرشّحات.</div><div id="view">
+<div id="hero"></div><div class="heading"><h2 id="title">بطاقة المادة</h2><button id="compare" class="primary">مقارنة مادتين</button></div>
+<div class="pair" id="pair" style="display:none"><label>المادة الأولى من النتائج<select id="first"></select></label><label>المادة الثانية من الفهرس<select id="second"></select></label></div>
+<div id="values"></div><div class="notes muted" id="notes"></div></div></article></div>
+<div class="notice"><strong>شروط القراءة</strong> القيم تقريبية وتتغيّر مع درجة الحرارة والضغط والنقاوة وتركيب العيّنة. مرجع الحالة <bdi>20 °C</bdi> وضغط <bdi>1 atm</bdi> للمادة النقية أو العيّنة المحددة. تُعطى حرارتا الانصهار والتبخر عند درجتي التحول. <strong>—</strong> تعني أن القيمة غير متاحة أو لا تنطبق، وتأتي أخيرًا في الترتيب.</div>
+<footer><span>الأستاذ محمد قادري · غرداية، الجزائر</span><span>© <bdi>2026</bdi> جميع الحقوق محفوظة</span></footer>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="line"><h2 id="dialogTitle"></h2><button id="close">إغلاق</button></div><div id="content"></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), l=x=>`<bdi>${x}</bdi>`;
+// الاسم، رمز البحث، العيّنة، الكتلة الحجمية، السعة النوعية، حرارتا التحول، درجتا التحول، تصنيفا الناقلية، ملاحظات، أسماء أخرى
+const data=[
+['الجليد','H2O',0,917,2100,334,null,0,100,0,0,`قيم العيّنة الصلبة قرب ${l('0 °C')}. عند ${l('20 °C')} ينصهر الجليد فيؤول إلى ماء سائل. درجة الغليان تخص الماء الناتج.`,'ثلج'],
+['الماء','H2O',1,998.2,4182,334,2256,0,100,0,0,'الماء النقي ضعيف الناقلية الكهربائية. تزيد الشوارد الذائبة ناقليته.'],
+['بخار الماء','H2O',2,0.598,2080,null,2256,0,100,0,0,`قيم البخار المشبع قرب ${l('100 °C')}. عند ${l('20 °C')} وضغط ${l('1 atm')} يتكاثف البخار النقي. يمكن أن يوجد في الهواء بضغط جزئي منخفض. درجتا التحول تخصان الماء.`],
+['الحديد','Fe',0,7870,450,247,6090,1538,2862,1,2],
+['الألمنيوم','Al',0,2700,900,397,10500,660.3,2470,2,2,'','الألومنيوم الألمنيوم'],
+['النحاس','Cu',0,8960,385,205,4730,1084.6,2562,3,3],
+['الفضة','Ag',0,10500,235,105,2336,961.8,2162,3,3],
+['الذهب','Au',0,19300,129,64,1647,1064.2,2856,3,3],
+['الرصاص','Pb',0,11340,130,23,871,327.5,1749,1,1],
+['الزنك','Zn',0,7140,388,112,1768,419.5,907,2,2,'','التوتياء'],
+['القصدير','Sn',0,7310,230,60,2500,231.9,2602,1,1],
+['الزئبق','Hg',1,13546,140,11.4,295,-38.8,356.7,0,1,'فلز سائل ناقل للكهرباء، وناقليته الحرارية منخفضة مقارنة بالنحاس.'],
+['الهواء','',2,1.204,1005,null,null,null,null,0,0,'هواء جاف. يختلف مجال تميّعه باختلاف تركيبه، ولكل مكوّن درجة غليان خاصة.'],
+['الأكسجين','O2',2,1.331,918,13.9,213,-218.8,-183,0,0,'','ثنائي الأكسجين'],
+['الآزوت','N2',2,1.165,1040,25.7,199,-210,-195.8,0,0,'','النيتروجين ثنائي الآزوت'],
+['الهيدروجين','H2',2,0.0838,14300,58.6,446,-259.2,-252.9,0,0,'','ثنائي الهيدروجين'],
+['ثاني أكسيد الكربون','CO2',2,1.84,844,null,null,null,null,0,0,`عند الضغط الجوي يتسامى الجليد الجاف قرب ${l('−78.5 °C')} مباشرة إلى غاز. لا يظهر السائل إلا عند ضغط يبلغ ضغط النقطة الثلاثية ${l('5.18 bar')} أو يتجاوزه، وحرارتها ${l('−56.6 °C')}.`,'الجليد الجاف'],
+['الكحول','C2H5OH',1,789,2440,109,840,-114.1,78.4,0,0,'المقصود هنا الإيثانول النقي.','إيثانول'],
+['الزيت','',1,900,2000,null,null,null,null,0,0,'مثال لزيت نباتي. يختلف مجال التجمّد حسب التركيب وقد يتحلل بالتسخين.'],
+['البنزين','',1,740,2200,null,null,null,null,0,0,'وقود السيارات خليط من مركّبات تتبخر ضمن مجال من درجات الحرارة.','وقود السيارات'],
+['الزجاج','',0,2500,840,null,null,null,null,0,0,'الزجاج العادي صلب غير متبلور يلين تدريجيًا بالتسخين.'],
+['الخشب','',0,700,1700,null,null,null,null,0,0,'تتعلق القيم بالنوع والرطوبة. يتحلل عند التسخين الشديد.'],
+['البلاستيك','',0,950,1900,null,null,130,null,0,0,'مثال: متعدد الإيثيلين عالي الكتلة الحجمية. ينصهر ضمن مجال قرب الدرجة المعروضة ويتحلل قبل الغليان.','HDPE'],
+['المطاط','',0,1100,2000,null,null,null,null,0,0,'مثال لمطاط مفلكن يتحلل بالحرارة ولا ينصهر انصهارًا عاديًا.'],
+['الملح','NaCl',0,2160,880,492,null,801,1465,0,0,'كلور الصوديوم الصلب ضعيف الناقلية الكهربائية. تتحرك الشوارد في مصهوره ومحلوله المائي فينقلان التيار.','كلور الصوديوم'],
+['السكر','C12H22O11',0,1590,1250,null,null,null,null,0,0,`يترافق انصهار السكروز قرب ${l('186 °C')} مع التحلل، وتتأثر النتيجة بسرعة التسخين.`,'السكروز'],
+['الرمل','',0,1600,830,null,null,1710,null,0,0,'الكتلة الحجمية ظاهرية لرمل جاف مع الفراغات بين الحبيبات. درجة الانصهار تقريبية للسيليكا النقية.','سيليكا SiO2'],
+['الإسمنت','',0,3150,750,null,null,null,null,0,0,'الكتلة الحجمية للحبيبات دون الفراغات. الإسمنت خليط تتغير مكوّناته عند التسخين.','الأسمنت'],
+['الفحم','',0,1300,710,null,null,null,null,0,0,'مثال لفحم حجري. تتغير خواصه حسب محتواه من الكربون والرطوبة.'],
+['الكبريت','S',0,2070,705,54,null,115,444.6,0,0,'تتغير درجة الانصهار قليلًا باختلاف الشكل البلوري.'],
+['السيليكون','Si',0,2330,710,1787,null,1414,3265,2,0,'السيليكون النقي نصف ناقل. تتأثر ناقليته الكهربائية بشدة بالشوائب ودرجة الحرارة.','السليكون السيليسيوم']
+];
+const states=['صلب','سائل','غاز'],tones=['#d4bcff','#7cdcff','#84e6bb'],grades=['ضعيفة','متوسطة','جيدة','ممتازة'];
+const props=[
+['الحالة الفيزيائية عند '+l('20 °C'),'','',`تميّز الصلب والسائل والغاز عند ضغط معلوم، دون وحدة. في درس تحولات المادة نقارن درجة الحرارة بدرجتي الانصهار والغليان. عند درجة التحول يمكن أن تتعايش حالتان.`],
+['الكتلة الحجمية','ρ','kg/m³',`كتلة وحدة الحجم. نحسب كتلة جسم متجانس من حجمه بالعلاقة ${l('m = ρV')}، حيث الحجم بوحدة ${l('m³')} والكتلة بوحدة ${l('kg')}.`],
+['السعة الحرارية النوعية','cₚ','J/(kg·K)',`الطاقة اللازمة لرفع درجة حرارة ${l('1 kg')} بمقدار ${l('1 K')} عند ضغط ثابت. في الحصيلة الطاقوية دون تغير الحالة نستعمل ${l('Q = mcₚΔT')} إذا بقيت السعة ثابتة تقريبًا. فرق الدرجات له القيمة العددية نفسها بالكلفن والدرجة المئوية.`],
+['حرارة الانصهار الكتلية','Lᶠ','kJ/kg',`الطاقة اللازمة لصهر ${l('1 kg')} عند درجة الانصهار. نحسب الطاقة الممتصة من ${l('Q = mLᶠ')} بالكيلوجول للكتلة بالكيلوغرام. يحرّر التجمّد المقدار نفسه في الشروط نفسها.`],
+['حرارة التبخر الكتلية','Lᵛ','kJ/kg',`الطاقة اللازمة لتحويل ${l('1 kg')} من سائل إلى بخار عند درجة محددة. عند الغليان نحسب الطاقة من ${l('Q = mLᵛ')}. عند جمع الطاقات نراعي أن ${l('1 kJ = 1000 J')}.`],
+['درجة الانصهار','Tₘ','°C','درجة توازن الصلب والسائل لمادة نقية عند ضغط محدّد. نقرأها على الجزء الأفقي من بيان التسخين أثناء الانصهار.'],
+['درجة الغليان','Tᵦ','°C','درجة الحرارة التي يتساوى عندها ضغط البخار المشبع مع الضغط الخارجي. نستعملها لتفسير انخفاض درجة غليان الماء في المرتفعات.'],
+['الناقلية الحرارية','λ','W/(m·K)',`تصف قدرة المادة على نقل الطاقة حراريًا بالتوصيل. نقارن بها مواد العزل عند تساوي الأبعاد وفرق الحرارة. حدود التصنيف التعليمي بين المستويات الأربعة بالترتيب: ${l('10, 100, 300 W/(m·K)')}.`],
+['الناقلية الكهربائية','σ','S/m',`تصف قدرة المادة على نقل التيار الكهربائي. لناقل متجانس مقطعه ${l('A')} وطوله ${l('ℓ')} تكون ناقليته بين طرفيه ${l('G = σA/ℓ')} بالسيمنس. حدود التصنيف التقريبي: ${l('10⁶, 10⁷, 4 × 10⁷ S/m')}.`]
+];
+const questions=[
+['رتّب حسب الكتلة الحجمية. ما كتلة لتر من الماء؟',`${l('V = 0.001 m³')} ومنه ${l('m = 998.2 × 0.001 = 0.9982 kg')}.`],
+['قارن الجليد بالماء. لماذا يطفو الجليد؟',`كتلته الحجمية أصغر من كتلة الماء الحجمية: ${l('917 < 998.2 kg/m³')}.`],
+['للكتلة نفسها والطاقة الممتصة نفسها، أيّهما ترتفع درجة حرارته أكثر: النحاس أم الماء؟',`النحاس، لأن سعته الحرارية النوعية أصغر. عند ثبات الحالة ${l('ΔT = Q/(mcₚ)')}.`],
+[`كم يلزم لصهر ${l('0.5 kg')} من الجليد عند ${l('0 °C')}؟`,`${l('Q = 0.5 × 334 = 167 kJ')}.`],
+['لماذا لا تظهر درجة غليان لثاني أكسيد الكربون عند الضغط الجوي؟','لأن الصلب يتسامى مباشرة إلى غاز عند هذا الضغط، فلا يوجد سائل يغلي.']];
+const option=(v,t)=>`<option value="${v}">${t}</option>`;
+for(const id of ['heat','power']) $(id).innerHTML=option('','الكل')+grades.map((g,i)=>option(i,g)).join('');
+$('sort').innerHTML=option(-1,'الاسم')+props.map((p,i)=>option(i,i?p[0]:'الحالة الفيزيائية')).join('');
+const norm=s=>s.toLowerCase().replace(/[أإآ]/g,'ا').replace(/[\u064b-\u065fـ\s]/g,'').replace(/[₀-₉]/g,c=>c.charCodeAt(0)-8320);
+const ids=data.map((_,i)=>i),keys=data.map(m=>[m[0],m[1],m[12]||''].map(norm)),coll=new Intl.Collator('ar');
+let a=1,b=5,dual=false,dir=1,results=[];
+const val=(i,k)=>k===0?(i===0||i===2?1:data[i][2]):data[i][k+2];
+function display(i,k){const x=val(i,k);return x==null?'—':k===0?states[x]:k>=7?grades[x]:Number.isFinite(x)?l(x):'—'}
+function filter(){
+ const q=norm($('search').value),k=Number($('sort').value);
+ results=ids.filter(i=>keys[i].some(t=>t.includes(q))&&(!$('phase').value||states[data[i][2]]===$('phase').value)&&['heat','power'].every((id,j)=>$(id).value===''||Number($(id).value)===data[i][9+j]));
+ results.sort((i,j)=>{const x=val(i,k),y=val(j,k);if(k>=0&&((x==null)!==(y==null)))return x==null?1:-1;return dir*((k>=0&&x!=null?x-y:0)||coll.compare(data[i][0],data[j][0]))});
+ if(!results.includes(a))a=results[0];
+ $('count').textContent=`النتائج: ${results.length} من ${ids.length}`;
+ $('list').innerHTML=results.map(i=>`<button class="item" data-i="${i}"><span><i class="dot" style="--tone:${tones[data[i][2]]}"></i>${data[i][0]}</span><span>${k<0?states[data[i][2]]:display(i,k)+(props[k][2]&&k<7&&val(i,k)!=null?' '+l(props[k][2]):'')}</span></button>`).join('');
+ $('list').scrollTop=0;render();
+}
+function particles(s){return `<svg viewBox="0 0 180 106" aria-hidden="true"><defs><radialGradient id="ball" cx="33%" cy="26%" r="74%"><stop stop-color="white"/><stop offset=".5" stop-color="${tones[s]}"/><stop offset="1" stop-color="${['#7353ba','#19699d','#19816a'][s]}"/></radialGradient></defs>${Array.from({length:[18,19,8][s]},(_,i)=>{const x=s===2?16+i*67%150:18+28*(i%6)+(s?Math.sin(i*3.7)*6:0),y=s===2?15+i*39%78+Math.floor(i/2)*8:s?91-Math.floor(i/6)*22+Math.cos(i*4)*5:24+29*Math.floor(i/6);return `<circle cx="${x}" cy="${y}" r="10" fill="url(#ball)"/>`}).join('')}</svg>`}
+function render(){
+ const m=data[a];$('empty').hidden=!!m;$('view').hidden=!m;if(!m)return;
+ for(const el of $('list').children)el.setAttribute('aria-pressed',Number(el.dataset.i)===a);
+ if(a===b)b=a===1?5:1;
+ $('compare').textContent=dual?'العودة إلى البطاقة':'مقارنة مادتين';$('title').textContent=dual?'مقارنة الخواص':'بطاقة المادة';$('pair').style.display=dual?'grid':'none';
+ const s=m[2];$('hero').innerHTML=dual?'':`<div class="hero" style="--tone:${tones[s]}"><div><h2>${m[0]} ${m[1]?l(m[1].replace(/\d/g,n=>'₀₁₂₃₄₅₆₇₈₉'[n])):''}</h2><div class="state"><i class="dot"></i>العيّنة: ${states[s]} ${a===0?l('≈ 0 °C'):a===2?l('≈ 100 °C'):l('20 °C')}</div>${m[11]?`<p>${m[11]}</p>`:''}</div>${particles(s)}</div>`;
+ if(dual){const opts=arr=>arr.map(i=>option(i,data[i][0])).join('');$('first').innerHTML=opts(results);$('first').value=a;$('second').innerHTML=opts(ids.filter(i=>i!==a));$('second').value=b}
+ $('values').className=dual?'':'tiles';
+ $('values').innerHTML=(dual?`<div class="row columnNames"><div>الخاصية</div><span class="value">${m[0]}</span><span class="value">${data[b][0]}</span></div>`:'')+props.map(([name,sym,u],k)=>{
+ const unit=u?`<span class="unit">${l(u)}</span>`:'';
+ if(dual)return `<div class="row"><div>${name} ${k<7?unit:''}</div><span class="value">${display(a,k)}</span><span class="value">${display(b,k)}</span></div>`;
+ if(!k)return '';
+ return `<div class="tile">${name}<div class="line"><span class="value">${display(a,k)} ${k<7&&val(a,k)!=null?unit:''}</span><span class="symbol">${l(sym)}</span></div></div>`
+ }).join('');
+ $('notes').innerHTML=(dual?[a,b].map(i=>`<p><strong>${data[i][0]}</strong> · العيّنة: ${states[data[i][2]]}. ${data[i][11]||''}</p>`).join(''): `<p>الحالة عند ${l('20 °C')} وضغط ${l('1 atm')}: <strong>${display(a,0)}</strong></p>`)+`<p>الناقلية تصنيف تقريبي. وحدة الحرارية ${l('W/(m·K)')} والكهربائية ${l('S/m')}. راجع حدود التصنيف في دليل الخواص.</p>`;
+}
+$('search').oninput=filter;for(const id of ['phase','heat','power','sort'])$(id).onchange=filter;
+$('order').onclick=()=>{dir*=-1;$('order').textContent=dir===1?'↑ تصاعدي':'↓ تنازلي';filter()};
+$('reset').onclick=()=>{for(const id of ['search','phase','heat','power'])$(id).value='';$('sort').value=-1;dir=1;$('order').textContent='↑ تصاعدي';a=1;b=5;dual=false;filter()};
+$('list').onclick=e=>{const el=e.target.closest('button');if(el){a=Number(el.dataset.i);render()}};
+$('compare').onclick=()=>{dual=!dual;render()};$('first').onchange=e=>{a=Number(e.target.value);render()};$('second').onchange=e=>{b=Number(e.target.value);render()};
+function openDialog(title,html){$('dialogTitle').textContent=title;$('content').innerHTML=html;$('modal').showModal();$('modal').scrollTop=0}
+$('close').onclick=()=>$('modal').close();
+$('info').onclick=()=>openDialog('حول',`<div id="about">النسخة 1.0<br>المطور: الأستاذ محمد قادري<br>الإيميل للتواصل: <bdi>kadri68@gmail.com</bdi><hr>أستاذ مادة الفيزياء – ثانوية محمد الأخضر فيلالي<br>ولاية غرداية – الجزائر</div>`);
+$('guide').onclick=()=>openDialog('دليل الخواص',props.map(([name,sym,u,text])=>`<details><summary>${name} ${sym?l(sym+' · '+u):''}</summary><p>${text}</p></details>`).join('')+'<p>مستويات الناقلية من الأدنى إلى الأعلى: ضعيفة، متوسطة، جيدة، ممتازة. تبدأ كل فئة عند حدّها الأدنى. التصنيف للمقارنة التعليمية فقط.</p>');
+$('quiz').onclick=()=>openDialog('جرّب ثم أجب',questions.map(([q,r],i)=>`<div class="question"><p><strong>${i+1}.</strong> ${q}</p><button aria-expanded="false">إظهار الجواب</button><p hidden class="answer">${r}</p></div>`).join(''));
+$('content').onclick=e=>{const btn=e.target;if(btn.tagName!=='BUTTON')return;const ans=btn.nextElementSibling;ans.hidden=!ans.hidden;btn.textContent=ans.hidden?'إظهار الجواب':'إخفاء الجواب';btn.setAttribute('aria-expanded',!ans.hidden)};
+filter();
+</script>
+</html>

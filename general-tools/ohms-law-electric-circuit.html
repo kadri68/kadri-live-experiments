@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>قانون أوم والدارة الكهربائية | قادري برو</title>
+<style>
+:root{color-scheme:dark;--gold:#ffd177;--mint:#60e7cf;--blue:#96c8ff;--line:#304052;--soft:#bbcada;--ink:#0a111c}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:radial-gradient(ellipse at 85% 0,#192939,transparent 42rem),var(--ink);color:#f3f6fa;font:18px/1.7 'Segoe UI',Tahoma,Arial,sans-serif;overflow-wrap:anywhere}
+main,header{width:min(1300px,95%);margin:auto}header,.bar,.field,.actions,.reading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding:18px 0;border-bottom:1px solid var(--line)}.brand,h2,.gold,summary{color:var(--gold)}.brand{display:flex;gap:10px;align-items:center;font-size:22px;font-weight:bold}.brand svg{width:46px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,38px);line-height:1.45}h2{font-size:23px}h3{font-size:20px}.intro{margin:24px 0 18px}p,.muted{color:var(--soft)}
+button,input,select{font:inherit;color:inherit;border:1px solid #405166;background:#1a283a;border-radius:11px;padding:6px 14px;max-width:100%;min-height:46px}button,select,summary,input[type=range]{cursor:pointer}button{font-weight:650}button:hover,select:hover{border-color:var(--gold)}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#211b10}button:disabled{opacity:.55;cursor:default}bdi,input,.num,svg{direction:ltr;unicode-bidi:isolate;font-family:Arial,sans-serif;font-variant-numeric:tabular-nums}bdi{font-weight:bold}
+.lab,.tiles,.laws,.options{display:grid;gap:16px}.lab{grid-template-columns:minmax(340px,32%) 1fr}.panel,dialog{background:#111d2c;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 12px 32px #0002}section,details,footer{margin-top:18px}.options{grid-auto-columns:1fr;grid-auto-flow:column;gap:7px;margin:7px 0 14px}.options button{padding:7px 3px}.field{padding-top:10px;border-top:1px solid var(--line)}.entry{display:flex;align-items:center;gap:8px;direction:ltr;color:var(--gold);font-weight:bold;max-width:100%}.entry input{width:130px;background:#091320;text-align:center;color:white;padding:4px}.entry input[aria-invalid=true]{border-color:#ff9079}input[type=range]{appearance:none;display:block;width:100%;margin:2px 0 8px;padding:0;border:0;min-height:32px;background:linear-gradient(to right,var(--gold) var(--fill),#35465a var(--fill)) center/100% 5px no-repeat;accent-color:var(--gold)}input::-webkit-slider-thumb{appearance:none;border-radius:50%;background:var(--gold);width:19px;height:19px;box-shadow:0 0 0 4px #ffd17722}
+.controls h2{margin-bottom:12px}.controls>button{width:100%;margin-top:8px}.screen{display:flex;flex-direction:column;gap:14px}.board{border-radius:14px;background:radial-gradient(#35455a 1px,transparent 1.2px) 0 0/20px 20px,#091321;border:1px solid var(--line);display:grid;place-items:center;flex:1}.board svg{width:100%;max-width:790px;display:block}.wire,.flow,.probe{fill:none;stroke:#9bafc2;stroke-width:4;stroke-linejoin:round}.flow{stroke:var(--mint);stroke-width:7;stroke-linecap:round;stroke-dasharray:1 43;animation:move 1.35s linear infinite}.probe{stroke:var(--blue);stroke-width:3}@keyframes move{to{stroke-dashoffset:-44}}text{font:bold 22px Arial;text-anchor:middle;dominant-baseline:middle;fill:#fff}.reading{justify-content:space-evenly;background:#0c1624;border-radius:12px;padding:10px}.mint,#check{color:var(--mint)}.blue{color:var(--blue)}.reading bdi{font-size:22px}.actions{justify-content:flex-start}.tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:10px}.tile{border:1px solid var(--line);border-radius:15px;background:#142233;padding:14px;text-align:center;color:var(--soft)}.tile bdi{display:block;font-size:clamp(22px,2vw,28px);color:var(--gold)}.tile:nth-child(3) bdi{color:var(--mint)}#warning:not(:empty){padding:12px;background:#431f21;border:1px solid #ff927b;color:#ffcebf;border-radius:10px;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;margin:14px 0}th,td{text-align:center;border-bottom:1px solid var(--line);padding:12px 5px}th{color:var(--soft);background:#0c1726}td:first-child{color:var(--gold)}td:before{display:none}.laws{grid-template-columns:1fr 1fr;margin-top:14px}.laws article,.question{border-top:1px solid var(--line);padding:14px 0}.laws bdi{color:var(--blue);display:block}.question{margin-top:10px}.question p{color:var(--mint);margin-top:8px}.question span{flex:1 1 65%}summary{font-size:22px;font-weight:bold}dialog{color:white;width:min(460px,94%);text-align:center}dialog::backdrop{background:#03070bd9}dialog p{margin:12px 0}footer{text-align:center;padding-bottom:26px;color:var(--soft)}[hidden]{display:none!important}
+@media(max-width:960px){.lab{grid-template-columns:1fr}.controls #fields{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tiles{grid-template-columns:repeat(2,1fr)}.tile:last-child{grid-column:1/-1}}
+@media(max-width:760px){.laws{grid-template-columns:1fr}table,tbody,tr,td{display:block}thead{display:none}tr{margin:12px 0;background:#0b1521;border-radius:12px;padding:8px}td{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:6px}td:before{content:attr(data-label);display:block;color:var(--soft)}td:last-child{border:0}.panel{padding:13px}.screen{padding:10px}.tile{padding:9px}.bar select{width:100%}}
+@media(max-width:610px){.controls #fields{display:block}.intro{margin:14px 0}.reading{align-items:stretch;flex-direction:column}.reading span{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}.question button{width:100%}.options button{line-height:1.4}}
+</style>
+<header><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2 44 13V35L24 46 4 35V13Z" stroke="currentColor" stroke-width="2" fill="#302919"/><path d="M29 8 13 27H22L19 40 35 20H26Z" fill="currentColor"/></svg>قادري برو</div><button id="about">حول</button></header>
+<main>
+<div class="intro bar"><div><h1>قانون أوم والدارة الكهربائية</h1><p>غيّر قيم المقاومات وقارن قراءات الجهازين عند تبديل طريقة التوصيل.</p></div>
+<select id="preset" aria-label="أمثلة جاهزة"><option value="">أمثلة جاهزة</option><option>مقاومة واحدة</option><option>تقسيم التوتر</option><option>توزيع التيار</option><option>ثلاث مقاومات متساوية</option><option>دارة قصيرة</option></select></div>
+<div class="lab">
+<div class="panel controls"><h2>ضبط الدارة</h2>
+<div>عدد المقاومات</div><div class="options" id="count"><button>1</button><button>2</button><button>3</button></div>
+<div id="topology">طريقة التوصيل<div class="options" id="mode"><button>على التسلسل</button><button>على التفرع</button></div></div>
+<div id="fields"></div><div id="warning" role="alert"></div><button id="reset">↺ إعادة القيم الافتراضية</button></div>
+<div class="panel screen"><div class="bar"><h2>مخطط الدارة</h2><button id="motion"></button></div>
+<div class="board" id="board"></div>
+<div class="reading"><span class="mint">الأمبيرمتر <bdi id="amp"></bdi></span><span class="blue">الفولطمتر <bdi id="volt"></bdi></span></div>
+<div class="actions"><label for="target">قياس التوتر بين طرفي</label><select class="num" id="target"><option>R1</option><option>R2</option><option>R3</option></select></div>
+<p id="direction"></p></div></div>
+<section class="tiles" id="tiles" aria-label="القراءات الحية"></section>
+<section class="panel"><h2 id="heading">جدول القياسات</h2><table><thead><tr id="heads"></tr></thead><tbody id="rows"></tbody></table><div id="check"></div><p>تُقرّب القراءات إلى 6 أرقام معنوية عند الحاجة. تُحسب المجاميع قبل التقريب.</p></section>
+<details class="panel" open><summary>القوانين وطريقة القياس</summary><div class="laws">
+<article><h3>قانون أوم</h3><p>التوتر الكهربائي بين طرفي مقاومة يساوي جداء قيمتها في شدة التيار المار فيها.</p><bdi>U = R × I</bdi><bdi>I = U / R &nbsp; (R &gt; 0)</bdi></article>
+<article><h3>على التسلسل</h3><p>شدة التيار نفسها في كل مقاومة، والتوترات تتجمع.</p><bdi>I = I1 = I2 = …</bdi><bdi>E = U1 + U2 + …</bdi><bdi>Req = R1 + R2 + …</bdi></article>
+<article><h3>على التفرع</h3><p>التوتر نفسه بين طرفي كل فرع. للمقاومات الموجبة نجمع مقلوباتها.</p><bdi>E = U1 = U2 = …</bdi><bdi>1/Req = 1/R1 + 1/R2 + …</bdi></article>
+<article><h3>قانون العقدة</h3><p>مجموع شدات التيارات الداخلة إلى العقدة يساوي مجموع شدات التيارات الخارجة منها.</p><bdi>I = I1 + I2 + …</bdi></article>
+<article><h3>القدرة الكهربائية والطاقة المحولة</h3><p>قدرة المولد تساوي مجموع قدرات المقاومات. عند ثبات القدرة بالواط نضربها في المدة بالثانية لنحصل على الطاقة بالجول.</p><bdi>P = U × I &nbsp; ; &nbsp; Pgen = E × I</bdi><bdi>W = P × t</bdi></article>
+<article><h3>أجهزة القياس</h3><p>نصل الأمبيرمتر على التسلسل في الفرع الرئيسي، والفولطمتر على التفرع بين طرفي المقاومة المختارة. نفترض المولد والأسلاك والجهازين مثالية. تبيّن النقاط اتجاه التيار فقط.</p></article>
+</div></details>
+<section class="panel"><h2>جرّب ثم أجب</h2><div id="quiz"></div></section>
+<footer>الأستاذ محمد قادري · غرداية، الجزائر<br>© 2026 جميع الحقوق محفوظة</footer>
+</main>
+<dialog id="info"><h2>حول</h2><p>النسخة 1.0</p><div>المطور: الأستاذ محمد قادري</div><div>الإيميل للتواصل: <bdi>kadri68@gmail.com</bdi></div><p>أستاذ مادة الفيزياء – ثانوية محمد الأخضر فيلالي<br>ولاية غرداية – الجزائر</p><form method="dialog"><button>إغلاق</button></form></dialog>
+<script>
+'use strict';
+const sum=a=>a.reduce((s,v)=>s+v,0), limit=0.01;
+function solve(e,r,parallel,t){
+ if(!Number.isFinite(e)||e<0||e>1000||!Number.isFinite(t)||t<0||t>86400||!Array.isArray(r)||r.length<1||r.length>3||r.some(v=>!Number.isFinite(v)||v<0||v>100000))return null;
+ const req=parallel?(r.includes(0)?0:1/sum(r.map(v=>1/v))):sum(r);
+ if(req===0)return {e,req,short:true,rows:[]};
+ const i=e/req,p=e*i,w=p*t;
+ const rows=r.map(v=>{const a=parallel?e/v:i,u=parallel?e:v*a;return [v,u,a,u*a,u*a*t]});
+ if(![req,i,p,w,...rows.flat()].every(Number.isFinite))return null;
+ return {e,req,i,p,w,rows};
+}
+function fmt(v){if(!Number.isFinite(v))return '—';const n=Number(v.toPrecision(6));return n!==0&&(n<0.0001||n>=1e9)?n.toExponential():String(n)}
+const $=id=>document.getElementById(id),b=s=>`<bdi>${s}</bdi>`,value=(v,u)=>Number.isFinite(v)?fmt(v)+' '+u:'—';
+const specs=[['توتر المولد','E','V',24,.5,1000],...['R1','R2','R3'].map(k=>['المقاومة',k,'Ω',100,1,100000]),['المدة','t','s',600,1,86400]];
+let count=2,parallel=false,moving=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const examples=[[2,false,12,4,8,12,60],[1,false,9,3,8,12,30],[2,false,12,4,8,12,60],[2,true,12,4,8,12,60],[3,true,6,6,6,6,10],[2,true,6,0,8,12,10]];
+$('fields').innerHTML=specs.map(([name,k,u,max,step])=>`<div id="box${k}"><div class="field"><label for="${k}">${name} ${b(k)}</label><div class="entry"><input id="${k}" inputmode="decimal" autocomplete="off" aria-label="${name} ${k} (${u})">${b(u)}</div></div><input type="range" min="0" max="${max}" step="${step}" id="s${k}" aria-label="${name} ${k} (${u})"></div>`).join('');
+function load(index){const [n,m,...vals]=examples[index];count=n;parallel=m;specs.forEach((s,j)=>$(s[1]).value=vals[j]);$('target').selectedIndex=0;$('preset').selectedIndex=0;render()}
+for(const [,k] of specs){$('s'+k).oninput=()=>{$(k).value=Number(Number($('s'+k).value).toFixed(6));render()};$(k).oninput=()=>{$(k).value=$(k).value.replace(/[٠-٩۰-۹]/g,c=>c.charCodeAt(0)%16).replace(/[٫,]/g,'.');render()}}
+function bind(id,fn){[...$(id).children].forEach((el,j)=>el.onclick=()=>{fn(j);render()})}
+bind('count',j=>count=j+1);bind('mode',j=>parallel=!!j);
+$('reset').onclick=()=>load(0);$('preset').onchange=e=>{if(e.target.selectedIndex)load(e.target.selectedIndex)};
+$('motion').onclick=()=>{moving=!moving;render()};$('target').onchange=render;$('about').onclick=()=>$('info').showModal();
+const labels=['العنصر','المقاومة','التوتر','شدة التيار','القدرة','الطاقة'],units=['Ω','V','A','W','J'];
+$('heads').innerHTML=labels.map(s=>`<th>${s}</th>`).join('');
+function render(){
+ const par=parallel&&count>1;
+ $('topology').hidden=count===1;
+ for(const [id,index] of [['mode',+parallel],['count',count-1]])[...$(id).children].forEach((el,j)=>el.setAttribute('aria-pressed',j===index));
+ const target=$('target');[...target.options].forEach((o,j)=>o.hidden=o.disabled=j>=count);if(target.selectedIndex>=count)target.selectedIndex=0;target.disabled=count===1;
+ const pick=target.selectedIndex;
+ let error='';
+ const vals=specs.map(([name,k,u,max,step,cap],j)=>{
+ const off=j>count&&j<4;$('box'+k).hidden=off;if(off)return 0;
+ const input=$(k),slider=$('s'+k),raw=input.value.trim(),n=Number(raw);
+ const valid=/^(?:\d+(?:\.\d{0,9})?|\.\d{1,9})$/.test(raw)&&n>=0&&n<=cap;
+ input.setAttribute('aria-invalid',!valid);
+ if(!valid&&!error)error=`${name} ${b(k)}: أدخل عددًا من ${b('0')} إلى ${b(cap+' '+u)}، بحد أقصى 9 منازل عشرية.`;
+ if(valid){slider.max=n<=max?max:cap;slider.step=n%step===0?step:'any';slider.value=n}
+ slider.style.setProperty('--fill',100*slider.value/slider.max+'%');return n});
+ const r=vals.slice(1,count+1),d=error?null:solve(vals[0],r,par,vals[4]);
+ if(!d&&!error)error='تعذّر الحساب. راجع القيم.';
+ if(d?.short)error='دارة قصيرة بين طرفي المولد: المقاومة المكافئة صفر. لا يمكن تحديد شدة التيار بهذا النموذج المثالي. ارفع المقاومة قبل المتابعة.';
+ else if(d&&d.req<=limit)error='تنبيه دارة قصيرة محتملة: المقاومة المكافئة لا تتجاوز '+b('0.01 Ω')+'، وهو حدّ تنبيه تعليمي. قد تكون شدة التيار كبيرة جدًا. لا تنفّذ التجربة عمليًا.';
+ else if(d&&r.some(x=>x<=limit))error='تنبيه: مقاومة على التسلسل لا تتجاوز '+b('0.01 Ω')+' فتقارب سلكًا ناقلًا. تحدّ بقية المقاومات من شدة التيار، فلا توجد دارة قصيرة بين طرفي المولد.';
+ $('warning').innerHTML=error;
+ $('tiles').innerHTML=[['توتر المولد',d?.e,'V'],['المقاومة المكافئة',d?.req,'Ω'],['شدة التيار الكلي',d?.i,'A'],['قدرة المولد',d?.p,'W'],['الطاقة المحولة',d?.w,'J']].map(([label,x,u])=>`<div class="tile">${label}${b(value(x,u))}</div>`).join('');
+ $('heading').textContent=par?'جدول الفروع':'قياسات المقاومات في الفرع نفسه';
+ $('rows').innerHTML=r.map((v,j)=>'<tr>'+['R'+(j+1),...units.map((u,k)=>value(k===0&&d?v:d?.rows[j]?.[k],u))].map((s,k)=>`<td data-label="${labels[k]}">${b(s)}</td>`).join('')+'</tr>').join('');
+ $('check').innerHTML='';
+ if(d&&!d.short){const k=par?2:1,items=d.rows.map(row=>row[k]);$('check').innerHTML=(count===1?'توتر المقاومة':par?'عند العقدة، مجموع شدات تيارات الفروع':'مجموع التوترات')+': '+b((count>1?items.map(fmt).join(' + ')+' ≈ ':'')+value(sum(items),par?'A':'V'))+' · '+(par?'التوتر المشترك: '+b(value(d.e,'V')):'شدة التيار: '+b(value(d.i,'A')))+' · مجموع القدرات: '+b(value(sum(d.rows.map(row=>row[3])),'W'))}
+ $('amp').textContent=value(d?.i,'A');$('volt').textContent=value(d?.rows[pick]?.[1],'V');
+ $('motion').textContent=moving?'Ⅱ إيقاف الحركة':'▷ تشغيل الحركة';
+ $('direction').textContent=d?.i>0?'تبيّن الأسهم اتجاه التيار الاصطلاحي خارج المولد من القطب الموجب إلى القطب السالب.':d?.i===0?'توتر المولد معدوم، فلا يمر تيار في الدارة.':'تتوقف الحركة حتى تتاح قراءة شدة التيار.';
+ draw(par,pick,d,r);
+}
+function draw(par,pick,d,r){
+ const gold='#ffd177',mint='#60e7cf',blue='#96c8ff',active=d?.i>0;
+ const text=(x,y,s,c='white')=>`<text x="${x}" y="${y}" style="fill:${c}">${s}</text>`;
+ const disk=(x,y,s,c)=>`<circle cx="${x}" cy="${y}" r="26" fill="#112336" stroke="${c}" stroke-width="3"/>`+text(x,y+1,s,c);
+ const node=(x,y)=>`<circle cx="${x}" cy="${y}" r="6" fill="#e3edfa"/>`;
+ const path=(s,c)=>`<path class="${c}" d="${s}"/>`;
+ const wire=s=>path(s,'wire')+(active&&moving?path(s,'flow'):'');
+ const arrow=(x,y,a)=>active?`<path transform="translate(${x} ${y}) rotate(${a})" d="M-10 -10 12 0 -10 10Z" fill="${mint}"/>`:'';
+ const rect=(x,y,w,h,j)=>`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="4" fill="#392e1b" stroke="${j===pick?blue:gold}" stroke-width="3"/>`+text(x,y+1,'R'+(j+1),gold);
+ let s=wire('M55 262 V58 H'+(par?430:515)+(par?'':' V262')+' M'+(par?430:515)+' 262 H55')+disk(55,160,'E',gold)+text(24,118,'+',gold)+text(24,202,'−',gold)+disk(160,262,'A',mint)+arrow(119,58,0)+arrow(286,262,180);
+ if(par){
+ const xs=count===2?[225,430]:[180,305,430];
+ xs.forEach((x,j)=>{s+=wire(`M${x} 58 V262`)+node(x,58)+node(x,262)+arrow(x,96,90)+rect(x,160,54,74,j)});
+ s+=path('M430 58 H528 V262 H430','probe')+disk(528,160,'V',blue);
+ }else{
+ const xs=[[],[325],[240,414],[187,324,461]][count];
+ xs.forEach((x,j)=>{s+=rect(x,58,76,40,j)});
+ const x=xs[pick];s+=path(`M${x-51} 58 V164 H${x+51} V58`,'probe')+node(x-51,58)+node(x+51,58)+disk(x,164,'V',blue)+arrow(515,219,90);
+ }
+ if(d){
+ const xs=par?(count===2?[225,430]:[180,305,430]):[[],[325],[240,414],[187,324,461]][count];
+ const label=(x,y,v,u,c)=>{const str=value(v,u);return str.length<=9?text(x,y,str,c):''};
+ xs.forEach((x,j)=>s+=label(x,15,r[j],'Ω',gold));
+ s+=label(57,16,d.e,'V',gold)+label(160,309,d.i,'A',mint);
+ }
+ $('board').innerHTML=`<svg viewBox="0 -6 580 340" role="img" aria-label="دارة ${count===1?'بمقاومة واحدة':par?'على التفرع':'على التسلسل'}، الفولطمتر يقيس توتر المقاومة ${pick+1}">${s}</svg>`;
+}
+const questions=[
+ ['اختر مثال مقاومة واحدة. ما شدة التيار عند '+b('9 V')+' و'+b('3 Ω')+'؟',b('I = 9 / 3 = 3 A')],
+ ['في مثال تقسيم التوتر، ماذا يقرأ الفولطمتر بين طرفي '+b('R2')+'؟',b('U2 = 8 × 1 = 8 V')],
+ ['في مثال توزيع التيار، ما شدة التيار قبل العقدة؟',b('I = 12 / 4 + 12 / 8 = 4.5 A')],
+ ['صل ثلاث مقاومات قيمة كل منها '+b('6 Ω')+' على التفرع. ما المقاومة المكافئة؟',b('Req = 6 / 3 = 2 Ω')],
+ ['أعد القيم الافتراضية واضبط المدة على '+b('30 s')+'. ما الطاقة المحولة؟',b('W = 12 × 30 = 360 J')]
+];
+$('quiz').innerHTML=questions.map(([q,a],j)=>`<div class="question"><div class="bar"><span>${j+1}. ${q}</span><button aria-expanded="false" aria-controls="answer${j}">إظهار الجواب</button></div><p id="answer${j}" hidden>${a}</p></div>`).join('');
+$('quiz').onclick=e=>{const btn=e.target;if(btn.tagName!=='BUTTON')return;const answer=$(btn.getAttribute('aria-controls'));answer.hidden=!answer.hidden;btn.setAttribute('aria-expanded',!answer.hidden);btn.textContent=answer.hidden?'إظهار الجواب':'إخفاء الجواب'};
+load(0);
+</script>
+</html>

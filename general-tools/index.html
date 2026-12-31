@@ -12,7 +12,8 @@ h1{color:#ffd178;text-align:center;font-size:2.2rem}
 .sub{text-align:center;color:#c0cede;font-size:1.12rem}
 a.back{color:#61e3d0;font-size:1.1rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:26px}
-.card{background:#101c2c;border:2px solid #8a6d2f;border-radius:18px;padding:24px}
+.card{display:block;text-decoration:none;color:#fff;background:#101c2c;border:2px solid #8a6d2f;border-radius:18px;padding:24px}
+.card:hover{border-color:#ffd178}
 .card h2{color:#ffd178;margin:.1em 0;font-size:1.45rem}
 .tag{color:#61e3d0;font-weight:bold}
 footer{text-align:center;color:#c0cede;margin-top:42px;border-top:1px solid #314357;padding-top:18px}
@@ -24,11 +25,31 @@ footer{text-align:center;color:#c0cede;margin-top:42px;border-top:1px solid #314
 <h1>أدوات عامة</h1>
 <p class="sub">أدوات تفاعلية تخدم مستويات التعليم الثانوي كلها في الجزائر، بمصطلحات المنهاج الجزائري المعتمدة.</p>
 <div class="grid">
-<section class="card"><h2>رسم بيان فيزيائي من جدول قياسات</h2><p class="tag">قيد التجربة</p><p>رسم البيان انطلاقاً من جدول قياسات، مع الميل ومستقيم الملاءمة وقراءة الإحداثيات.</p></section>
-<section class="card"><h2>حل المعادلات من الدرجة الثانية</h2><p class="tag">قيد التجربة</p><p>المميز والحلول والتحليل إلى عوامل وجدول الإشارة والتمثيل البياني.</p></section>
-<section class="card"><h2>محول الوحدات</h2><p class="tag">قيد التجربة</p><p>تحويل وحدات المقادير الفيزيائية مع علاقة التحويل ومضاعفات الوحدات وأجزائها.</p></section>
-<section class="card"><h2>موسوعة الخواص الفيزيائية للمواد</h2><p class="tag">قيد التجربة</p><p>الكتلة الحجمية والسعة الحرارية النوعية ودرجات الانصهار والغليان والناقلية، مع المقارنة بين المواد.</p></section>
-<section class="card"><h2>قانون أوم والدارة الكهربائية</h2><p class="tag">قيد التجربة</p><p>مقاومات على التسلسل وعلى التفرع، مع التوتر وشدة التيار والقدرة في كل فرع.</p></section>
+<a class="card" href="physics-graph-plotter.html">
+<h2>رسم بيان فيزيائي من جدول قياسات</h2>
+<p class="tag">أداة عامة — البيانات</p>
+<p>رسم البيان انطلاقاً من جدول قياسات، مع الميل ومستقيم الملاءمة وقراءة الإحداثيات.</p>
+</a>
+<a class="card" href="quadratic-equation-solver.html">
+<h2>حل المعادلات من الدرجة الثانية</h2>
+<p class="tag">أداة عامة — الرياضيات</p>
+<p>المميز والحلول والتحليل إلى عوامل وجدول الإشارة والتمثيل البياني.</p>
+</a>
+<a class="card" href="unit-converter.html">
+<h2>محول الوحدات</h2>
+<p class="tag">أداة عامة — الوحدات</p>
+<p>تحويل وحدات المقادير الفيزيائية مع علاقة التحويل ومضاعفات الوحدات وأجزائها.</p>
+</a>
+<a class="card" href="materials-properties-encyclopedia.html">
+<h2>موسوعة الخواص الفيزيائية للمواد</h2>
+<p class="tag">أداة عامة — خواص المواد</p>
+<p>الكتلة الحجمية والسعة الحرارية النوعية ودرجات الانصهار والغليان والناقلية، مع المقارنة بين المواد.</p>
+</a>
+<a class="card" href="ohms-law-electric-circuit.html">
+<h2>قانون أوم والدارة الكهربائية</h2>
+<p class="tag">أداة عامة — الكهرباء</p>
+<p>مقاومات على التسلسل وعلى التفرع، مع التوتر وشدة التيار والقدرة في كل فرع.</p>
+</a>
 </div>
 <footer><p>المطور: الأستاذ محمد قادري<br>الإيميل للتواصل: kadri68@gmail.com</p></footer>
 </main>

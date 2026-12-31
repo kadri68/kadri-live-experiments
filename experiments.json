@@ -145,15 +145,39 @@
       "title": "تجارب السنة الثالثة ثانوي"
     },
     {
-      "experiments": [],
-      "id": "general-tools",
-      "planned": [
-        "رسم بيان فيزيائي من جدول قياسات",
-        "حل المعادلات من الدرجة الثانية",
-        "محول الوحدات",
-        "موسوعة الخواص الفيزيائية للمواد",
-        "قانون أوم والدارة الكهربائية"
+      "experiments": [
+        {
+          "added": "2026-12-31",
+          "file": "general-tools/physics-graph-plotter.html",
+          "title": "رسم بيان فيزيائي من جدول قياسات",
+          "topic": "أداة عامة — البيانات"
+        },
+        {
+          "added": "2026-12-31",
+          "file": "general-tools/quadratic-equation-solver.html",
+          "title": "حل المعادلات من الدرجة الثانية",
+          "topic": "أداة عامة — الرياضيات"
+        },
+        {
+          "added": "2026-12-31",
+          "file": "general-tools/unit-converter.html",
+          "title": "محول الوحدات",
+          "topic": "أداة عامة — الوحدات"
+        },
+        {
+          "added": "2026-12-31",
+          "file": "general-tools/materials-properties-encyclopedia.html",
+          "title": "موسوعة الخواص الفيزيائية للمواد",
+          "topic": "أداة عامة — خواص المواد"
+        },
+        {
+          "added": "2026-12-31",
+          "file": "general-tools/ohms-law-electric-circuit.html",
+          "title": "قانون أوم والدارة الكهربائية",
+          "topic": "أداة عامة — الكهرباء"
+        }
       ],
+      "id": "general-tools",
       "title": "أدوات عامة"
     }
   ],
